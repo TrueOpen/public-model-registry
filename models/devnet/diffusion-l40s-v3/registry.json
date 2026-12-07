@@ -1,6 +1,6 @@
 {
  "env_class": {
-  "code": "db871c2237a6f638601dd57127331e911dfdd403b6375395caae8d52b870ce1d",
+  "code": "1270ce53eb2b1a7fd92b49092d33f79922870d5ace5d245e0cbff343cd0d6991",
   "flags": {
    "attention_slicing": false,
    "cuda_matmul_allow_bf16_reduced_precision_reduction": true,
@@ -73,12 +73,12 @@
    "triton": "3.9.0"
   }
  },
- "env_class_id": "a59e70160da2109f905c831e6bcff15a186d28856990dbf4f6a317b4f1e24ce0",
+ "env_class_id": "81a54b42c470e6b37944d990469f0cab3bf72132ea053ad65175f6c22559793d",
  "format": "ivc-registry-1",
  "model_ids": {
-  "flux2-klein-4b-lora": "60edb886e4a461111314364f3681e5514c076d1e348563b8845425ad32bf2389",
-  "realvisxl-v5": "e6d68294304ce8e4b648ce64ad3ae803ad78ba968cd063c422fbb64edef51b94",
-  "realvisxl-v5-lora": "3ccd6bf8ce3fa9aefed7bcd398efd77db8b8529a0ee3c206e6fc059331dbe104"
+  "flux2-klein-4b-lora": "1599315861695a0f8c719f1fac4121819baecaf46992c700d4a30f32887f2506",
+  "realvisxl-v5": "53f997847fcb6abfdaf03509e5fba08db3b215ff9b57e7a4a4d9fe0a2c40ae48",
+  "realvisxl-v5-lora": "3e03747ff89954a8ad85eea014a03f004363d65a52e4668bc73dcbfb478a54de"
  },
  "models": {
   "flux2-klein-4b-lora": {
@@ -800,7 +800,7 @@
      "references": 0,
      "steps": 4,
      "width": 1024,
-     "work_units": 461
+     "work_units": 511
     },
     {
      "batch_cap": 1,
@@ -810,7 +810,7 @@
      "references": 0,
      "steps": 4,
      "width": 1024,
-     "work_units": 599
+     "work_units": 673
     },
     {
      "batch_cap": 1,
@@ -820,7 +820,7 @@
      "references": 1,
      "steps": 4,
      "width": 1024,
-     "work_units": 588
+     "work_units": 638
     },
     {
      "batch_cap": 1,
@@ -830,7 +830,7 @@
      "references": 1,
      "steps": 4,
      "width": 1024,
-     "work_units": 726
+     "work_units": 800
     }
    ],
    "variant": null
@@ -4166,7 +4166,7 @@
      "references": 0,
      "steps": 30,
      "width": 1024,
-     "work_units": 649
+     "work_units": 702
     },
     {
      "batch_cap": 1,
@@ -4176,7 +4176,7 @@
      "references": 0,
      "steps": 30,
      "width": 1024,
-     "work_units": 767
+     "work_units": 878
     }
    ],
    "variant": "fp16"
