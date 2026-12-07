@@ -1,0 +1,4196 @@
+{
+ "env_class": {
+  "code": "db871c2237a6f638601dd57127331e911dfdd403b6375395caae8d52b870ce1d",
+  "flags": {
+   "attention_slicing": false,
+   "cuda_matmul_allow_bf16_reduced_precision_reduction": true,
+   "cuda_matmul_allow_fp16_reduced_precision_reduction": true,
+   "cuda_matmul_allow_tf32": false,
+   "cudnn_allow_tf32": false,
+   "cudnn_benchmark": false,
+   "cudnn_deterministic": false,
+   "cudnn_enabled": false,
+   "deterministic_algorithms": false,
+   "env_must_be_unset": [
+    "CUBLAS_WORKSPACE_CONFIG",
+    "PYTORCH_CUDA_ALLOC_CONF_FORCE",
+    "TORCH_ALLOW_TF32_CUBLAS_OVERRIDE",
+    "NVIDIA_TF32_OVERRIDE"
+   ],
+   "lora_apply": "fuse-fp32-gpu-v1",
+   "noise": "cpu-generator-per-request",
+   "oom_rule": "process-poisoned",
+   "reference_preprocess": "png-rgb8-gpu-v1",
+   "sdpa": "torch-default-dispatch",
+   "sdxl_watermark": false,
+   "text_encoder_batch": 1,
+   "torch_compile": false,
+   "vae_batch": 1,
+   "vae_slicing": false,
+   "vae_tiling": false
+  },
+  "gpu": {
+   "cc": "8.9",
+   "name": "NVIDIA L40S",
+   "sm_count": 142,
+   "total_memory_gb": 44
+  },
+  "software": {
+   "accelerate": "1.16.0",
+   "cuda-bindings": "13.5.0",
+   "cuda-pathfinder": "1.9.1",
+   "cuda-toolkit": "13.2.2",
+   "cudnn": 92600,
+   "diffusers": "0.43.0",
+   "huggingface-hub": "2.6.0",
+   "kernels": "0.19.1",
+   "numpy": "2.4.6",
+   "nvidia-cublas": "13.4.1.3",
+   "nvidia-cuda-cccl": "13.3.5.0.6",
+   "nvidia-cuda-cupti": "13.2.86",
+   "nvidia-cuda-nvrtc": "13.2.86",
+   "nvidia-cuda-runtime": "13.2.86",
+   "nvidia-cudnn-cu13": "9.26.0.51",
+   "nvidia-cufft": "12.2.0.57",
+   "nvidia-cufile": "1.17.1.22",
+   "nvidia-cusolver": "12.2.0.11",
+   "nvidia-cusparse": "12.7.10.12",
+   "nvidia-cusparselt-cu13": "0.8.1",
+   "nvidia-nccl-cu13": "2.30.7",
+   "nvidia-nvjitlink": "13.5.37",
+   "nvidia-nvshmem-cu13": "3.7.2",
+   "nvidia-nvtx": "13.2.86",
+   "pillow": "10.2.0",
+   "pillow_zlib": "1.3.1",
+   "python": "3.11.10",
+   "python_zlib": "1.3.1",
+   "regex": "2026.12.6",
+   "safetensors": "0.8.0",
+   "tokenizers": "0.23.3",
+   "torch": "2.15.0",
+   "torch_cuda": "13.2",
+   "transformers": "5.26.0",
+   "triton": "3.9.0"
+  }
+ },
+ "env_class_id": "a59e70160da2109f905c831e6bcff15a186d28856990dbf4f6a317b4f1e24ce0",
+ "format": "ivc-registry-1",
+ "model_ids": {
+  "flux2-klein-4b-lora": "60edb886e4a461111314364f3681e5514c076d1e348563b8845425ad32bf2389",
+  "realvisxl-v5": "e6d68294304ce8e4b648ce64ad3ae803ad78ba968cd063c422fbb64edef51b94",
+  "realvisxl-v5-lora": "3ccd6bf8ce3fa9aefed7bcd398efd77db8b8529a0ee3c206e6fc059331dbe104"
+ },
+ "models": {
+  "flux2-klein-4b-lora": {
+   "calls_per_step": 1,
+   "cfg_rule": "none",
+   "denoiser": "transformer",
+   "dtype": "bf16",
+   "files": {
+    "model_index.json": [
+     446,
+     "51a76cb1cf3ed37423a1128c79c22faee8e6fbe7f5aaeb737f0a258930dbaac0"
+    ],
+    "scheduler/scheduler_config.json": [
+     486,
+     "067afb012cef64553a763447d1efd93daeffcc0123ca7e25b09f8de20b90762e"
+    ],
+    "text_encoder/config.json": [
+     1536,
+     "214b4c29a0d975e9fddf9994a5673f22cb2c4c5750352f9227c2c3251ebeab40"
+    ],
+    "text_encoder/generation_config.json": [
+     214,
+     "4347b1aeed2b2b78bc059920a0b7f5fec71482e1344952b76d7665d638d71f13"
+    ],
+    "text_encoder/model-00001-of-00002.safetensors": [
+     4967215360,
+     "8c0506e7f4936fa7e26183a4fd8da4e2bdbc5990ba64ae441f965d51228f36ea"
+    ],
+    "text_encoder/model-00002-of-00002.safetensors": [
+     3077766632,
+     "82f2bd839378541b0557bfabaf37c7d3d637071fdcb73302dedd7cf61162ce07"
+    ],
+    "text_encoder/model.safetensors.index.json": [
+     32855,
+     "06b3d5319b6d76d1a4a2433419180016cfd54ed62d086a5e6567a809f8c82634"
+    ],
+    "tokenizer/added_tokens.json": [
+     707,
+     "c0284b582e14987fbd3d5a2cb2bd139084371ed9acbae488829a1c900833c680"
+    ],
+    "tokenizer/chat_template.jinja": [
+     4168,
+     "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8"
+    ],
+    "tokenizer/merges.txt": [
+     1671853,
+     "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+    ],
+    "tokenizer/special_tokens_map.json": [
+     613,
+     "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd"
+    ],
+    "tokenizer/tokenizer.json": [
+     11422654,
+     "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+    ],
+    "tokenizer/tokenizer_config.json": [
+     5404,
+     "443bfa629eb16387a12edbf92a76f6a6f10b2af3b53d87ba1550adfcf45f7fa0"
+    ],
+    "tokenizer/vocab.json": [
+     2776833,
+     "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    ],
+    "transformer/config.json": [
+     541,
+     "09733c74a3da6d17dd0a0472a091a8950c7c6935889c32c16cc800ede05029de"
+    ],
+    "transformer/diffusion_pytorch_model.safetensors": [
+     7751109744,
+     "9f29f9edcfdae452a653ffb51a534ca4decd389952c225724ff3b94042612a6e"
+    ],
+    "vae/config.json": [
+     821,
+     "0d6dfb69ae95a5e2ac9836284bbb63d8b38ce67b25ba2dff380752b2a10ab948"
+    ],
+    "vae/diffusion_pytorch_model.safetensors": [
+     168120878,
+     "ca70d2202afe6415bdbcb8793ba8cd99fd159cfe6192381504d6c4d3036e0f04"
+    ]
+   },
+   "golden": {
+    "1024x1024_s4_r0_l1": {
+     "file": "golden/flux2-klein-4b-lora_1024x1024_s4_r0_l1.json",
+     "hosts": [
+      {
+       "avx2": true,
+       "avx512": true,
+       "cpu": "AMD Ryzen Threadripper 7960X 24-Cores",
+       "cpu_vendor": "AuthenticAMD",
+       "driver": "610.57.04",
+       "ecc": "Enabled",
+       "glibc": "2.35",
+       "gpu_uuid": "GPU-2fd27dc5-4d30-f1c8-3feb-72b41be8d83d",
+       "vbios": "95.02.66.00.15"
+      },
+      {
+       "avx2": true,
+       "avx512": true,
+       "cpu": "Intel(R) Xeon(R) Silver 4410Y",
+       "cpu_vendor": "GenuineIntel",
+       "driver": "595.71.05",
+       "ecc": "Enabled",
+       "glibc": "2.35",
+       "gpu_uuid": "GPU-2170e040-6ea1-9222-282a-4e81226b187b",
+       "vbios": "95.02.66.00.02"
+      }
+     ],
+     "n": 4,
+     "sha256": "58339697ec79dc1b83c8e94e4fd09dbe7d4eb16a416bd0eb829101dd7d4f4e76"
+    },
+    "1024x1024_s4_r0_l2": {
+     "file": "golden/flux2-klein-4b-lora_1024x1024_s4_r0_l2.json",
+     "hosts": [
+      {
+       "avx2": true,
+       "avx512": true,
+       "cpu": "AMD Ryzen Threadripper 7960X 24-Cores",
+       "cpu_vendor": "AuthenticAMD",
+       "driver": "610.57.04",
+       "ecc": "Enabled",
+       "glibc": "2.35",
+       "gpu_uuid": "GPU-2fd27dc5-4d30-f1c8-3feb-72b41be8d83d",
+       "vbios": "95.02.66.00.15"
+      },
+      {
+       "avx2": true,
+       "avx512": true,
+       "cpu": "Intel(R) Xeon(R) Silver 4410Y",
+       "cpu_vendor": "GenuineIntel",
+       "driver": "595.71.05",
+       "ecc": "Enabled",
+       "glibc": "2.35",
+       "gpu_uuid": "GPU-2170e040-6ea1-9222-282a-4e81226b187b",
+       "vbios": "95.02.66.00.02"
+      }
+     ],
+     "n": 4,
+     "sha256": "60ffd8cfda4e8614634612cc5b57a641e293dfa6970f2b530331e1e7ff8dde90"
+    },
+    "1024x1024_s4_r1_l1": {
+     "file": "golden/flux2-klein-4b-lora_1024x1024_s4_r1_l1.json",
+     "hosts": [
+      {
+       "avx2": true,
+       "avx512": true,
+       "cpu": "AMD Ryzen Threadripper 7960X 24-Cores",
+       "cpu_vendor": "AuthenticAMD",
+       "driver": "610.57.04",
+       "ecc": "Enabled",
+       "glibc": "2.35",
+       "gpu_uuid": "GPU-2fd27dc5-4d30-f1c8-3feb-72b41be8d83d",
+       "vbios": "95.02.66.00.15"
+      },
+      {
+       "avx2": true,
+       "avx512": true,
+       "cpu": "Intel(R) Xeon(R) Silver 4410Y",
+       "cpu_vendor": "GenuineIntel",
+       "driver": "595.71.05",
+       "ecc": "Enabled",
+       "glibc": "2.35",
+       "gpu_uuid": "GPU-2170e040-6ea1-9222-282a-4e81226b187b",
+       "vbios": "95.02.66.00.02"
+      }
+     ],
+     "n": 4,
+     "sha256": "1379491826d8402a14fd19a410f6eeabb5142c2d6488671f204408b8e5fca854"
+    },
+    "1024x1024_s4_r1_l2": {
+     "file": "golden/flux2-klein-4b-lora_1024x1024_s4_r1_l2.json",
+     "hosts": [
+      {
+       "avx2": true,
+       "avx512": true,
+       "cpu": "AMD Ryzen Threadripper 7960X 24-Cores",
+       "cpu_vendor": "AuthenticAMD",
+       "driver": "610.57.04",
+       "ecc": "Enabled",
+       "glibc": "2.35",
+       "gpu_uuid": "GPU-2fd27dc5-4d30-f1c8-3feb-72b41be8d83d",
+       "vbios": "95.02.66.00.15"
+      },
+      {
+       "avx2": true,
+       "avx512": true,
+       "cpu": "Intel(R) Xeon(R) Silver 4410Y",
+       "cpu_vendor": "GenuineIntel",
+       "driver": "595.71.05",
+       "ecc": "Enabled",
+       "glibc": "2.35",
+       "gpu_uuid": "GPU-2170e040-6ea1-9222-282a-4e81226b187b",
+       "vbios": "95.02.66.00.02"
+      }
+     ],
+     "n": 4,
+     "sha256": "3ac8a52704ccd707670a1dfa475f9a89a3796e806a750859fb77f0f3f7346b39"
+    }
+   },
+   "golden_loras": [
+    {
+     "file": "golden/loras/058274ac70584512a97f4d8616a9db7137e4e9b2ae88b121dd80f0d1f0ae66fd.safetensors",
+     "sha256": "058274ac70584512a97f4d8616a9db7137e4e9b2ae88b121dd80f0d1f0ae66fd"
+    },
+    {
+     "file": "golden/loras/94f1189e9fef7367c39a82646f8d36b3709a61811a468903b86f99bb87219de0.safetensors",
+     "sha256": "94f1189e9fef7367c39a82646f8d36b3709a61811a468903b86f99bb87219de0"
+    }
+   ],
+   "golden_refs": [
+    {
+     "file": "golden/refs/flux2-klein-4b-lora_0.png",
+     "sha256": "5509b6015ebaf2ccc7218b311ebc90ef6be09465cf179f6bf7b03a01beb03c89"
+    },
+    {
+     "file": "golden/refs/flux2-klein-4b-lora_1.png",
+     "sha256": "8e6cd6c1728942c964c19b21a799ff9dc7fdd2427cbd5199809e022194c92b15"
+    }
+   ],
+   "kind": "image",
+   "leaf_dtype": "bf16",
+   "offload": false,
+   "order_input": {
+    "form": "imgvid-ref-v1",
+    "guidance_milli_max": 1000,
+    "guidance_milli_min": 1000,
+    "lora": {
+     "apply": "fuse-fp32-gpu-v1",
+     "file": {
+      "component": "transformer",
+      "dtypes": [
+       "BF16",
+       "F16",
+       "F32"
+      ],
+      "format": "safetensors-lora-v1",
+      "max_bytes": 402653184,
+      "max_rank": 128,
+      "targets": {
+       "context_embedder": [
+        3072,
+        7680
+       ],
+       "double_stream_modulation_img.linear": [
+        18432,
+        3072
+       ],
+       "double_stream_modulation_txt.linear": [
+        18432,
+        3072
+       ],
+       "norm_out.linear": [
+        6144,
+        3072
+       ],
+       "proj_out": [
+        128,
+        3072
+       ],
+       "single_stream_modulation.linear": [
+        9216,
+        3072
+       ],
+       "single_transformer_blocks.0.attn.to_out": [
+        3072,
+        12288
+       ],
+       "single_transformer_blocks.0.attn.to_qkv_mlp_proj": [
+        27648,
+        3072
+       ],
+       "single_transformer_blocks.1.attn.to_out": [
+        3072,
+        12288
+       ],
+       "single_transformer_blocks.1.attn.to_qkv_mlp_proj": [
+        27648,
+        3072
+       ],
+       "single_transformer_blocks.10.attn.to_out": [
+        3072,
+        12288
+       ],
+       "single_transformer_blocks.10.attn.to_qkv_mlp_proj": [
+        27648,
+        3072
+       ],
+       "single_transformer_blocks.11.attn.to_out": [
+        3072,
+        12288
+       ],
+       "single_transformer_blocks.11.attn.to_qkv_mlp_proj": [
+        27648,
+        3072
+       ],
+       "single_transformer_blocks.12.attn.to_out": [
+        3072,
+        12288
+       ],
+       "single_transformer_blocks.12.attn.to_qkv_mlp_proj": [
+        27648,
+        3072
+       ],
+       "single_transformer_blocks.13.attn.to_out": [
+        3072,
+        12288
+       ],
+       "single_transformer_blocks.13.attn.to_qkv_mlp_proj": [
+        27648,
+        3072
+       ],
+       "single_transformer_blocks.14.attn.to_out": [
+        3072,
+        12288
+       ],
+       "single_transformer_blocks.14.attn.to_qkv_mlp_proj": [
+        27648,
+        3072
+       ],
+       "single_transformer_blocks.15.attn.to_out": [
+        3072,
+        12288
+       ],
+       "single_transformer_blocks.15.attn.to_qkv_mlp_proj": [
+        27648,
+        3072
+       ],
+       "single_transformer_blocks.16.attn.to_out": [
+        3072,
+        12288
+       ],
+       "single_transformer_blocks.16.attn.to_qkv_mlp_proj": [
+        27648,
+        3072
+       ],
+       "single_transformer_blocks.17.attn.to_out": [
+        3072,
+        12288
+       ],
+       "single_transformer_blocks.17.attn.to_qkv_mlp_proj": [
+        27648,
+        3072
+       ],
+       "single_transformer_blocks.18.attn.to_out": [
+        3072,
+        12288
+       ],
+       "single_transformer_blocks.18.attn.to_qkv_mlp_proj": [
+        27648,
+        3072
+       ],
+       "single_transformer_blocks.19.attn.to_out": [
+        3072,
+        12288
+       ],
+       "single_transformer_blocks.19.attn.to_qkv_mlp_proj": [
+        27648,
+        3072
+       ],
+       "single_transformer_blocks.2.attn.to_out": [
+        3072,
+        12288
+       ],
+       "single_transformer_blocks.2.attn.to_qkv_mlp_proj": [
+        27648,
+        3072
+       ],
+       "single_transformer_blocks.3.attn.to_out": [
+        3072,
+        12288
+       ],
+       "single_transformer_blocks.3.attn.to_qkv_mlp_proj": [
+        27648,
+        3072
+       ],
+       "single_transformer_blocks.4.attn.to_out": [
+        3072,
+        12288
+       ],
+       "single_transformer_blocks.4.attn.to_qkv_mlp_proj": [
+        27648,
+        3072
+       ],
+       "single_transformer_blocks.5.attn.to_out": [
+        3072,
+        12288
+       ],
+       "single_transformer_blocks.5.attn.to_qkv_mlp_proj": [
+        27648,
+        3072
+       ],
+       "single_transformer_blocks.6.attn.to_out": [
+        3072,
+        12288
+       ],
+       "single_transformer_blocks.6.attn.to_qkv_mlp_proj": [
+        27648,
+        3072
+       ],
+       "single_transformer_blocks.7.attn.to_out": [
+        3072,
+        12288
+       ],
+       "single_transformer_blocks.7.attn.to_qkv_mlp_proj": [
+        27648,
+        3072
+       ],
+       "single_transformer_blocks.8.attn.to_out": [
+        3072,
+        12288
+       ],
+       "single_transformer_blocks.8.attn.to_qkv_mlp_proj": [
+        27648,
+        3072
+       ],
+       "single_transformer_blocks.9.attn.to_out": [
+        3072,
+        12288
+       ],
+       "single_transformer_blocks.9.attn.to_qkv_mlp_proj": [
+        27648,
+        3072
+       ],
+       "time_guidance_embed.timestep_embedder.linear_1": [
+        3072,
+        256
+       ],
+       "time_guidance_embed.timestep_embedder.linear_2": [
+        3072,
+        3072
+       ],
+       "transformer_blocks.0.attn.add_k_proj": [
+        3072,
+        3072
+       ],
+       "transformer_blocks.0.attn.add_q_proj": [
+        3072,
+        3072
+       ],
+       "transformer_blocks.0.attn.add_v_proj": [
+        3072,
+        3072
+       ],
+       "transformer_blocks.0.attn.to_add_out": [
+        3072,
+        3072
+       ],
+       "transformer_blocks.0.attn.to_k": [
+        3072,
+        3072
+       ],
+       "transformer_blocks.0.attn.to_out.0": [
+        3072,
+        3072
+       ],
+       "transformer_blocks.0.attn.to_q": [
+        3072,
+        3072
+       ],
+       "transformer_blocks.0.attn.to_v": [
+        3072,
+        3072
+       ],
+       "transformer_blocks.0.ff.linear_in": [
+        18432,
+        3072
+       ],
+       "transformer_blocks.0.ff.linear_out": [
+        3072,
+        9216
+       ],
+       "transformer_blocks.0.ff_context.linear_in": [
+        18432,
+        3072
+       ],
+       "transformer_blocks.0.ff_context.linear_out": [
+        3072,
+        9216
+       ],
+       "transformer_blocks.1.attn.add_k_proj": [
+        3072,
+        3072
+       ],
+       "transformer_blocks.1.attn.add_q_proj": [
+        3072,
+        3072
+       ],
+       "transformer_blocks.1.attn.add_v_proj": [
+        3072,
+        3072
+       ],
+       "transformer_blocks.1.attn.to_add_out": [
+        3072,
+        3072
+       ],
+       "transformer_blocks.1.attn.to_k": [
+        3072,
+        3072
+       ],
+       "transformer_blocks.1.attn.to_out.0": [
+        3072,
+        3072
+       ],
+       "transformer_blocks.1.attn.to_q": [
+        3072,
+        3072
+       ],
+       "transformer_blocks.1.attn.to_v": [
+        3072,
+        3072
+       ],
+       "transformer_blocks.1.ff.linear_in": [
+        18432,
+        3072
+       ],
+       "transformer_blocks.1.ff.linear_out": [
+        3072,
+        9216
+       ],
+       "transformer_blocks.1.ff_context.linear_in": [
+        18432,
+        3072
+       ],
+       "transformer_blocks.1.ff_context.linear_out": [
+        3072,
+        9216
+       ],
+       "transformer_blocks.2.attn.add_k_proj": [
+        3072,
+        3072
+       ],
+       "transformer_blocks.2.attn.add_q_proj": [
+        3072,
+        3072
+       ],
+       "transformer_blocks.2.attn.add_v_proj": [
+        3072,
+        3072
+       ],
+       "transformer_blocks.2.attn.to_add_out": [
+        3072,
+        3072
+       ],
+       "transformer_blocks.2.attn.to_k": [
+        3072,
+        3072
+       ],
+       "transformer_blocks.2.attn.to_out.0": [
+        3072,
+        3072
+       ],
+       "transformer_blocks.2.attn.to_q": [
+        3072,
+        3072
+       ],
+       "transformer_blocks.2.attn.to_v": [
+        3072,
+        3072
+       ],
+       "transformer_blocks.2.ff.linear_in": [
+        18432,
+        3072
+       ],
+       "transformer_blocks.2.ff.linear_out": [
+        3072,
+        9216
+       ],
+       "transformer_blocks.2.ff_context.linear_in": [
+        18432,
+        3072
+       ],
+       "transformer_blocks.2.ff_context.linear_out": [
+        3072,
+        9216
+       ],
+       "transformer_blocks.3.attn.add_k_proj": [
+        3072,
+        3072
+       ],
+       "transformer_blocks.3.attn.add_q_proj": [
+        3072,
+        3072
+       ],
+       "transformer_blocks.3.attn.add_v_proj": [
+        3072,
+        3072
+       ],
+       "transformer_blocks.3.attn.to_add_out": [
+        3072,
+        3072
+       ],
+       "transformer_blocks.3.attn.to_k": [
+        3072,
+        3072
+       ],
+       "transformer_blocks.3.attn.to_out.0": [
+        3072,
+        3072
+       ],
+       "transformer_blocks.3.attn.to_q": [
+        3072,
+        3072
+       ],
+       "transformer_blocks.3.attn.to_v": [
+        3072,
+        3072
+       ],
+       "transformer_blocks.3.ff.linear_in": [
+        18432,
+        3072
+       ],
+       "transformer_blocks.3.ff.linear_out": [
+        3072,
+        9216
+       ],
+       "transformer_blocks.3.ff_context.linear_in": [
+        18432,
+        3072
+       ],
+       "transformer_blocks.3.ff_context.linear_out": [
+        3072,
+        9216
+       ],
+       "transformer_blocks.4.attn.add_k_proj": [
+        3072,
+        3072
+       ],
+       "transformer_blocks.4.attn.add_q_proj": [
+        3072,
+        3072
+       ],
+       "transformer_blocks.4.attn.add_v_proj": [
+        3072,
+        3072
+       ],
+       "transformer_blocks.4.attn.to_add_out": [
+        3072,
+        3072
+       ],
+       "transformer_blocks.4.attn.to_k": [
+        3072,
+        3072
+       ],
+       "transformer_blocks.4.attn.to_out.0": [
+        3072,
+        3072
+       ],
+       "transformer_blocks.4.attn.to_q": [
+        3072,
+        3072
+       ],
+       "transformer_blocks.4.attn.to_v": [
+        3072,
+        3072
+       ],
+       "transformer_blocks.4.ff.linear_in": [
+        18432,
+        3072
+       ],
+       "transformer_blocks.4.ff.linear_out": [
+        3072,
+        9216
+       ],
+       "transformer_blocks.4.ff_context.linear_in": [
+        18432,
+        3072
+       ],
+       "transformer_blocks.4.ff_context.linear_out": [
+        3072,
+        9216
+       ],
+       "x_embedder": [
+        3072,
+        128
+       ]
+      }
+     },
+     "form": "imgvid-lora-v1",
+     "max_loras": 2,
+     "scale_milli_max": 2000,
+     "scale_milli_min": 1
+    },
+    "negative_prompt": "empty",
+    "reference": {
+     "format": "png-rgb8",
+     "height": 1024,
+     "max_bytes": 3000000,
+     "width": 1024
+    }
+   },
+   "pipeline": "Flux2KleinPipeline",
+   "repo": "black-forest-labs/FLUX.2-klein-4B",
+   "revision": "e7b7dc27f91deacad38e78976d1f2b499d76a294",
+   "sched": {
+    "1024x1024_s4_r0_l1": {
+     "file": "sched/flux2-klein-4b-lora_1024x1024_s4_r0_l1.pt",
+     "sha256": "583928fec8d5c183209caf2a3e97589b70dc04ccc78b767f8b814fffa076e2e0"
+    },
+    "1024x1024_s4_r0_l2": {
+     "file": "sched/flux2-klein-4b-lora_1024x1024_s4_r0_l2.pt",
+     "sha256": "751da6ec79b938c98f1e2b695cf07ede00c4863f8cb351ffce995c8894dfcb79"
+    },
+    "1024x1024_s4_r1_l1": {
+     "file": "sched/flux2-klein-4b-lora_1024x1024_s4_r1_l1.pt",
+     "sha256": "f883a847163649b025ecb6423d44f07c8422897c844c0e36bcc636c8c64abb54"
+    },
+    "1024x1024_s4_r1_l2": {
+     "file": "sched/flux2-klein-4b-lora_1024x1024_s4_r1_l2.pt",
+     "sha256": "8e225905a871728aa021fb89014325ab977dfaeb73c6f60eeda686c839a6e944"
+    }
+   },
+   "scheduler": null,
+   "specs": [
+    {
+     "batch_cap": 1,
+     "frames": null,
+     "height": 1024,
+     "loras": 1,
+     "references": 0,
+     "steps": 4,
+     "width": 1024,
+     "work_units": 461
+    },
+    {
+     "batch_cap": 1,
+     "frames": null,
+     "height": 1024,
+     "loras": 2,
+     "references": 0,
+     "steps": 4,
+     "width": 1024,
+     "work_units": 599
+    },
+    {
+     "batch_cap": 1,
+     "frames": null,
+     "height": 1024,
+     "loras": 1,
+     "references": 1,
+     "steps": 4,
+     "width": 1024,
+     "work_units": 588
+    },
+    {
+     "batch_cap": 1,
+     "frames": null,
+     "height": 1024,
+     "loras": 2,
+     "references": 1,
+     "steps": 4,
+     "width": 1024,
+     "work_units": 726
+    }
+   ],
+   "variant": null
+  },
+  "realvisxl-v5": {
+   "calls_per_step": 1,
+   "cfg_rule": "batch_uc",
+   "denoiser": "unet",
+   "dtype": "fp16",
+   "files": {
+    "model_index.json": [
+     708,
+     "f15de0dfcd39efb54005fe7110fc07580dc7b90e73b2a7fb2ad4500381592e96"
+    ],
+    "scheduler/scheduler_config.json": [
+     526,
+     "4276ecb13fc42b6667fe47bac67a376e99e4c26d477e189c4630dd7037a25a9a"
+    ],
+    "text_encoder/config.json": [
+     584,
+     "c5975e04befd9ced7cb307e2b6e935449e775d1963445c139d0bae8abdfacc34"
+    ],
+    "text_encoder/model.fp16.safetensors": [
+     246144152,
+     "0a873801e35a008b17e228189a83a8b41e068ffe7bde7c1105e8c6e947758bc5"
+    ],
+    "text_encoder_2/config.json": [
+     594,
+     "a07d5cbb8a2b6c5834e67008de0aee108bd6396edfe909ef7b6c08c21d5c4c07"
+    ],
+    "text_encoder_2/model.fp16.safetensors": [
+     1389382176,
+     "dfa429b268cd3f6297927f1fd3eacac04781b17ab4caa97892a461ff41400a5e"
+    ],
+    "tokenizer/merges.txt": [
+     573514,
+     "0bc7695944744789d6fd6d0ab754bcbbb9e36f1c182df0a006d619ce70a1e052"
+    ],
+    "tokenizer/special_tokens_map.json": [
+     496,
+     "c8227988aadac941e93b5ffef08b4add8ccbdb26404a62b3e41f61eef119b252"
+    ],
+    "tokenizer/tokenizer_config.json": [
+     734,
+     "2edbd316072af0382bb999f82b007ad8af159d6277648e29b7747d72c3add791"
+    ],
+    "tokenizer/vocab.json": [
+     1109372,
+     "fd67774a869730a6b27bf53d3e434e72054f2a825873c7af3bece183bb1f791e"
+    ],
+    "tokenizer_2/merges.txt": [
+     573514,
+     "0bc7695944744789d6fd6d0ab754bcbbb9e36f1c182df0a006d619ce70a1e052"
+    ],
+    "tokenizer_2/special_tokens_map.json": [
+     484,
+     "a83f5831a70d1d21c057186d35aaa504894103d24ee905baa99bc7e83ceb70ee"
+    ],
+    "tokenizer_2/tokenizer_config.json": [
+     893,
+     "6e6c80bd367c7b39df2d7add74577ffd79d0840f3aa96e3b5893b95230743bcf"
+    ],
+    "tokenizer_2/vocab.json": [
+     1109372,
+     "fd67774a869730a6b27bf53d3e434e72054f2a825873c7af3bece183bb1f791e"
+    ],
+    "unet/config.json": [
+     1850,
+     "a7f46710bde141386d8b1249b16beabb769affd8873eb9c6def581e8a110798a"
+    ],
+    "unet/diffusion_pytorch_model.fp16.safetensors": [
+     5135149760,
+     "ea10386073d39ffdde9fda426745b3f5e9dcd2af204c128ece0f4ea84570ffee"
+    ],
+    "vae/config.json": [
+     807,
+     "5d301324288c14277bab2b284004b91b81faffc800202ddba59e401c82683959"
+    ],
+    "vae/diffusion_pytorch_model.fp16.safetensors": [
+     167335342,
+     "6353737672c94b96174cb590f711eac6edf2fcce5b6e91aa9d73c5adc589ee48"
+    ]
+   },
+   "golden": {
+    "1024x1024_s30_r0": {
+     "file": "golden/realvisxl-v5_1024x1024_s30_r0.json",
+     "hosts": [
+      {
+       "avx2": true,
+       "avx512": true,
+       "cpu": "AMD Ryzen Threadripper 7960X 24-Cores",
+       "cpu_vendor": "AuthenticAMD",
+       "driver": "610.57.04",
+       "ecc": "Enabled",
+       "glibc": "2.35",
+       "gpu_uuid": "GPU-2fd27dc5-4d30-f1c8-3feb-72b41be8d83d",
+       "vbios": "95.02.66.00.15"
+      },
+      {
+       "avx2": true,
+       "avx512": true,
+       "cpu": "Intel(R) Xeon(R) Silver 4410Y",
+       "cpu_vendor": "GenuineIntel",
+       "driver": "595.71.05",
+       "ecc": "Enabled",
+       "glibc": "2.35",
+       "gpu_uuid": "GPU-2170e040-6ea1-9222-282a-4e81226b187b",
+       "vbios": "95.02.66.00.02"
+      }
+     ],
+     "n": 4,
+     "sha256": "dede85a8961f90b570bb79104bf55f990dc570b22c61c648df6ab32a7ed1b281"
+    }
+   },
+   "golden_refs": [],
+   "kind": "image",
+   "leaf_dtype": "fp16",
+   "offload": false,
+   "order_input": null,
+   "pipeline": "StableDiffusionXLPipeline",
+   "repo": "SG161222/RealVisXL_V5.0",
+   "revision": "ac93e0dda1f6d448cae19bbfab8c5e720a5e48bc",
+   "sched": {
+    "1024x1024_s30_r0": {
+     "file": "sched/realvisxl-v5_1024x1024_s30_r0.pt",
+     "sha256": "f47653a39b727f4a7cc5ca89bddd260fc9a89c7862ca201b73a2739a117fa880"
+    }
+   },
+   "scheduler": {
+    "cls": "DPMSolverMultistepScheduler",
+    "config": {
+     "use_karras_sigmas": true
+    }
+   },
+   "specs": [
+    {
+     "batch_cap": 1,
+     "frames": null,
+     "height": 1024,
+     "steps": 30,
+     "width": 1024,
+     "work_units": 474
+    }
+   ],
+   "variant": "fp16"
+  },
+  "realvisxl-v5-lora": {
+   "calls_per_step": 1,
+   "cfg_rule": "batch_uc",
+   "denoiser": "unet",
+   "dtype": "fp16",
+   "files": {
+    "model_index.json": [
+     708,
+     "f15de0dfcd39efb54005fe7110fc07580dc7b90e73b2a7fb2ad4500381592e96"
+    ],
+    "scheduler/scheduler_config.json": [
+     526,
+     "4276ecb13fc42b6667fe47bac67a376e99e4c26d477e189c4630dd7037a25a9a"
+    ],
+    "text_encoder/config.json": [
+     584,
+     "c5975e04befd9ced7cb307e2b6e935449e775d1963445c139d0bae8abdfacc34"
+    ],
+    "text_encoder/model.fp16.safetensors": [
+     246144152,
+     "0a873801e35a008b17e228189a83a8b41e068ffe7bde7c1105e8c6e947758bc5"
+    ],
+    "text_encoder_2/config.json": [
+     594,
+     "a07d5cbb8a2b6c5834e67008de0aee108bd6396edfe909ef7b6c08c21d5c4c07"
+    ],
+    "text_encoder_2/model.fp16.safetensors": [
+     1389382176,
+     "dfa429b268cd3f6297927f1fd3eacac04781b17ab4caa97892a461ff41400a5e"
+    ],
+    "tokenizer/merges.txt": [
+     573514,
+     "0bc7695944744789d6fd6d0ab754bcbbb9e36f1c182df0a006d619ce70a1e052"
+    ],
+    "tokenizer/special_tokens_map.json": [
+     496,
+     "c8227988aadac941e93b5ffef08b4add8ccbdb26404a62b3e41f61eef119b252"
+    ],
+    "tokenizer/tokenizer_config.json": [
+     734,
+     "2edbd316072af0382bb999f82b007ad8af159d6277648e29b7747d72c3add791"
+    ],
+    "tokenizer/vocab.json": [
+     1109372,
+     "fd67774a869730a6b27bf53d3e434e72054f2a825873c7af3bece183bb1f791e"
+    ],
+    "tokenizer_2/merges.txt": [
+     573514,
+     "0bc7695944744789d6fd6d0ab754bcbbb9e36f1c182df0a006d619ce70a1e052"
+    ],
+    "tokenizer_2/special_tokens_map.json": [
+     484,
+     "a83f5831a70d1d21c057186d35aaa504894103d24ee905baa99bc7e83ceb70ee"
+    ],
+    "tokenizer_2/tokenizer_config.json": [
+     893,
+     "6e6c80bd367c7b39df2d7add74577ffd79d0840f3aa96e3b5893b95230743bcf"
+    ],
+    "tokenizer_2/vocab.json": [
+     1109372,
+     "fd67774a869730a6b27bf53d3e434e72054f2a825873c7af3bece183bb1f791e"
+    ],
+    "unet/config.json": [
+     1850,
+     "a7f46710bde141386d8b1249b16beabb769affd8873eb9c6def581e8a110798a"
+    ],
+    "unet/diffusion_pytorch_model.fp16.safetensors": [
+     5135149760,
+     "ea10386073d39ffdde9fda426745b3f5e9dcd2af204c128ece0f4ea84570ffee"
+    ],
+    "vae/config.json": [
+     807,
+     "5d301324288c14277bab2b284004b91b81faffc800202ddba59e401c82683959"
+    ],
+    "vae/diffusion_pytorch_model.fp16.safetensors": [
+     167335342,
+     "6353737672c94b96174cb590f711eac6edf2fcce5b6e91aa9d73c5adc589ee48"
+    ]
+   },
+   "golden": {
+    "1024x1024_s30_r0_l1": {
+     "file": "golden/realvisxl-v5-lora_1024x1024_s30_r0_l1.json",
+     "hosts": [
+      {
+       "avx2": true,
+       "avx512": true,
+       "cpu": "AMD Ryzen Threadripper 7960X 24-Cores",
+       "cpu_vendor": "AuthenticAMD",
+       "driver": "610.57.04",
+       "ecc": "Enabled",
+       "glibc": "2.35",
+       "gpu_uuid": "GPU-2fd27dc5-4d30-f1c8-3feb-72b41be8d83d",
+       "vbios": "95.02.66.00.15"
+      },
+      {
+       "avx2": true,
+       "avx512": true,
+       "cpu": "Intel(R) Xeon(R) Silver 4410Y",
+       "cpu_vendor": "GenuineIntel",
+       "driver": "595.71.05",
+       "ecc": "Enabled",
+       "glibc": "2.35",
+       "gpu_uuid": "GPU-2170e040-6ea1-9222-282a-4e81226b187b",
+       "vbios": "95.02.66.00.02"
+      }
+     ],
+     "n": 4,
+     "sha256": "c03bf03b0770d51a53bdfc5c1a81eba2128d8f44c22a4e35e5995754c4f25513"
+    },
+    "1024x1024_s30_r0_l2": {
+     "file": "golden/realvisxl-v5-lora_1024x1024_s30_r0_l2.json",
+     "hosts": [
+      {
+       "avx2": true,
+       "avx512": true,
+       "cpu": "AMD Ryzen Threadripper 7960X 24-Cores",
+       "cpu_vendor": "AuthenticAMD",
+       "driver": "610.57.04",
+       "ecc": "Enabled",
+       "glibc": "2.35",
+       "gpu_uuid": "GPU-2fd27dc5-4d30-f1c8-3feb-72b41be8d83d",
+       "vbios": "95.02.66.00.15"
+      },
+      {
+       "avx2": true,
+       "avx512": true,
+       "cpu": "Intel(R) Xeon(R) Silver 4410Y",
+       "cpu_vendor": "GenuineIntel",
+       "driver": "595.71.05",
+       "ecc": "Enabled",
+       "glibc": "2.35",
+       "gpu_uuid": "GPU-2170e040-6ea1-9222-282a-4e81226b187b",
+       "vbios": "95.02.66.00.02"
+      }
+     ],
+     "n": 4,
+     "sha256": "d8469607a395e8cd3ef2e817b1c17d19257676356c7801e6bcd6de61a9c99024"
+    }
+   },
+   "golden_loras": [
+    {
+     "file": "golden/loras/7952c9dc9b0e3a034888c746dca9ca5e4447b0dff6aad444bcdd69d37ef1b033.safetensors",
+     "sha256": "7952c9dc9b0e3a034888c746dca9ca5e4447b0dff6aad444bcdd69d37ef1b033"
+    },
+    {
+     "file": "golden/loras/a280c12222a7e7e022e9d21d61198ccc47a33be324867927c39b9187f713ee81.safetensors",
+     "sha256": "a280c12222a7e7e022e9d21d61198ccc47a33be324867927c39b9187f713ee81"
+    },
+    {
+     "file": "golden/loras/f6508ab5a0edfa91ce4b5d5ce916c93223cefa7a7f6a46ac213fbe50cf3aec6d.safetensors",
+     "sha256": "f6508ab5a0edfa91ce4b5d5ce916c93223cefa7a7f6a46ac213fbe50cf3aec6d"
+    }
+   ],
+   "golden_refs": [],
+   "kind": "image",
+   "leaf_dtype": "fp16",
+   "offload": false,
+   "order_input": {
+    "form": "imgvid-ref-v1",
+    "guidance_milli_max": 20000,
+    "guidance_milli_min": 1001,
+    "lora": {
+     "apply": "fuse-fp32-gpu-v1",
+     "file": {
+      "component": "unet",
+      "dtypes": [
+       "BF16",
+       "F16",
+       "F32"
+      ],
+      "format": "safetensors-lora-v1",
+      "max_bytes": 402653184,
+      "max_rank": 128,
+      "targets": {
+       "add_embedding.linear_1": [
+        1280,
+        2816
+       ],
+       "add_embedding.linear_2": [
+        1280,
+        1280
+       ],
+       "down_blocks.0.resnets.0.time_emb_proj": [
+        320,
+        1280
+       ],
+       "down_blocks.0.resnets.1.time_emb_proj": [
+        320,
+        1280
+       ],
+       "down_blocks.1.attentions.0.proj_in": [
+        640,
+        640
+       ],
+       "down_blocks.1.attentions.0.proj_out": [
+        640,
+        640
+       ],
+       "down_blocks.1.attentions.0.transformer_blocks.0.attn1.to_k": [
+        640,
+        640
+       ],
+       "down_blocks.1.attentions.0.transformer_blocks.0.attn1.to_out.0": [
+        640,
+        640
+       ],
+       "down_blocks.1.attentions.0.transformer_blocks.0.attn1.to_q": [
+        640,
+        640
+       ],
+       "down_blocks.1.attentions.0.transformer_blocks.0.attn1.to_v": [
+        640,
+        640
+       ],
+       "down_blocks.1.attentions.0.transformer_blocks.0.attn2.to_k": [
+        640,
+        2048
+       ],
+       "down_blocks.1.attentions.0.transformer_blocks.0.attn2.to_out.0": [
+        640,
+        640
+       ],
+       "down_blocks.1.attentions.0.transformer_blocks.0.attn2.to_q": [
+        640,
+        640
+       ],
+       "down_blocks.1.attentions.0.transformer_blocks.0.attn2.to_v": [
+        640,
+        2048
+       ],
+       "down_blocks.1.attentions.0.transformer_blocks.0.ff.net.0.proj": [
+        5120,
+        640
+       ],
+       "down_blocks.1.attentions.0.transformer_blocks.0.ff.net.2": [
+        640,
+        2560
+       ],
+       "down_blocks.1.attentions.0.transformer_blocks.1.attn1.to_k": [
+        640,
+        640
+       ],
+       "down_blocks.1.attentions.0.transformer_blocks.1.attn1.to_out.0": [
+        640,
+        640
+       ],
+       "down_blocks.1.attentions.0.transformer_blocks.1.attn1.to_q": [
+        640,
+        640
+       ],
+       "down_blocks.1.attentions.0.transformer_blocks.1.attn1.to_v": [
+        640,
+        640
+       ],
+       "down_blocks.1.attentions.0.transformer_blocks.1.attn2.to_k": [
+        640,
+        2048
+       ],
+       "down_blocks.1.attentions.0.transformer_blocks.1.attn2.to_out.0": [
+        640,
+        640
+       ],
+       "down_blocks.1.attentions.0.transformer_blocks.1.attn2.to_q": [
+        640,
+        640
+       ],
+       "down_blocks.1.attentions.0.transformer_blocks.1.attn2.to_v": [
+        640,
+        2048
+       ],
+       "down_blocks.1.attentions.0.transformer_blocks.1.ff.net.0.proj": [
+        5120,
+        640
+       ],
+       "down_blocks.1.attentions.0.transformer_blocks.1.ff.net.2": [
+        640,
+        2560
+       ],
+       "down_blocks.1.attentions.1.proj_in": [
+        640,
+        640
+       ],
+       "down_blocks.1.attentions.1.proj_out": [
+        640,
+        640
+       ],
+       "down_blocks.1.attentions.1.transformer_blocks.0.attn1.to_k": [
+        640,
+        640
+       ],
+       "down_blocks.1.attentions.1.transformer_blocks.0.attn1.to_out.0": [
+        640,
+        640
+       ],
+       "down_blocks.1.attentions.1.transformer_blocks.0.attn1.to_q": [
+        640,
+        640
+       ],
+       "down_blocks.1.attentions.1.transformer_blocks.0.attn1.to_v": [
+        640,
+        640
+       ],
+       "down_blocks.1.attentions.1.transformer_blocks.0.attn2.to_k": [
+        640,
+        2048
+       ],
+       "down_blocks.1.attentions.1.transformer_blocks.0.attn2.to_out.0": [
+        640,
+        640
+       ],
+       "down_blocks.1.attentions.1.transformer_blocks.0.attn2.to_q": [
+        640,
+        640
+       ],
+       "down_blocks.1.attentions.1.transformer_blocks.0.attn2.to_v": [
+        640,
+        2048
+       ],
+       "down_blocks.1.attentions.1.transformer_blocks.0.ff.net.0.proj": [
+        5120,
+        640
+       ],
+       "down_blocks.1.attentions.1.transformer_blocks.0.ff.net.2": [
+        640,
+        2560
+       ],
+       "down_blocks.1.attentions.1.transformer_blocks.1.attn1.to_k": [
+        640,
+        640
+       ],
+       "down_blocks.1.attentions.1.transformer_blocks.1.attn1.to_out.0": [
+        640,
+        640
+       ],
+       "down_blocks.1.attentions.1.transformer_blocks.1.attn1.to_q": [
+        640,
+        640
+       ],
+       "down_blocks.1.attentions.1.transformer_blocks.1.attn1.to_v": [
+        640,
+        640
+       ],
+       "down_blocks.1.attentions.1.transformer_blocks.1.attn2.to_k": [
+        640,
+        2048
+       ],
+       "down_blocks.1.attentions.1.transformer_blocks.1.attn2.to_out.0": [
+        640,
+        640
+       ],
+       "down_blocks.1.attentions.1.transformer_blocks.1.attn2.to_q": [
+        640,
+        640
+       ],
+       "down_blocks.1.attentions.1.transformer_blocks.1.attn2.to_v": [
+        640,
+        2048
+       ],
+       "down_blocks.1.attentions.1.transformer_blocks.1.ff.net.0.proj": [
+        5120,
+        640
+       ],
+       "down_blocks.1.attentions.1.transformer_blocks.1.ff.net.2": [
+        640,
+        2560
+       ],
+       "down_blocks.1.resnets.0.time_emb_proj": [
+        640,
+        1280
+       ],
+       "down_blocks.1.resnets.1.time_emb_proj": [
+        640,
+        1280
+       ],
+       "down_blocks.2.attentions.0.proj_in": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.0.proj_out": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.0.attn1.to_k": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.0.attn1.to_out.0": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.0.attn1.to_q": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.0.attn1.to_v": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.0.attn2.to_k": [
+        1280,
+        2048
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.0.attn2.to_out.0": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.0.attn2.to_q": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.0.attn2.to_v": [
+        1280,
+        2048
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.0.ff.net.0.proj": [
+        10240,
+        1280
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.0.ff.net.2": [
+        1280,
+        5120
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.1.attn1.to_k": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.1.attn1.to_out.0": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.1.attn1.to_q": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.1.attn1.to_v": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.1.attn2.to_k": [
+        1280,
+        2048
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.1.attn2.to_out.0": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.1.attn2.to_q": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.1.attn2.to_v": [
+        1280,
+        2048
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.1.ff.net.0.proj": [
+        10240,
+        1280
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.1.ff.net.2": [
+        1280,
+        5120
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.2.attn1.to_k": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.2.attn1.to_out.0": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.2.attn1.to_q": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.2.attn1.to_v": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.2.attn2.to_k": [
+        1280,
+        2048
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.2.attn2.to_out.0": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.2.attn2.to_q": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.2.attn2.to_v": [
+        1280,
+        2048
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.2.ff.net.0.proj": [
+        10240,
+        1280
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.2.ff.net.2": [
+        1280,
+        5120
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.3.attn1.to_k": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.3.attn1.to_out.0": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.3.attn1.to_q": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.3.attn1.to_v": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.3.attn2.to_k": [
+        1280,
+        2048
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.3.attn2.to_out.0": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.3.attn2.to_q": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.3.attn2.to_v": [
+        1280,
+        2048
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.3.ff.net.0.proj": [
+        10240,
+        1280
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.3.ff.net.2": [
+        1280,
+        5120
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.4.attn1.to_k": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.4.attn1.to_out.0": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.4.attn1.to_q": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.4.attn1.to_v": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.4.attn2.to_k": [
+        1280,
+        2048
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.4.attn2.to_out.0": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.4.attn2.to_q": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.4.attn2.to_v": [
+        1280,
+        2048
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.4.ff.net.0.proj": [
+        10240,
+        1280
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.4.ff.net.2": [
+        1280,
+        5120
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.5.attn1.to_k": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.5.attn1.to_out.0": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.5.attn1.to_q": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.5.attn1.to_v": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.5.attn2.to_k": [
+        1280,
+        2048
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.5.attn2.to_out.0": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.5.attn2.to_q": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.5.attn2.to_v": [
+        1280,
+        2048
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.5.ff.net.0.proj": [
+        10240,
+        1280
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.5.ff.net.2": [
+        1280,
+        5120
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.6.attn1.to_k": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.6.attn1.to_out.0": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.6.attn1.to_q": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.6.attn1.to_v": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.6.attn2.to_k": [
+        1280,
+        2048
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.6.attn2.to_out.0": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.6.attn2.to_q": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.6.attn2.to_v": [
+        1280,
+        2048
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.6.ff.net.0.proj": [
+        10240,
+        1280
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.6.ff.net.2": [
+        1280,
+        5120
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.7.attn1.to_k": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.7.attn1.to_out.0": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.7.attn1.to_q": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.7.attn1.to_v": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.7.attn2.to_k": [
+        1280,
+        2048
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.7.attn2.to_out.0": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.7.attn2.to_q": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.7.attn2.to_v": [
+        1280,
+        2048
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.7.ff.net.0.proj": [
+        10240,
+        1280
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.7.ff.net.2": [
+        1280,
+        5120
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.8.attn1.to_k": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.8.attn1.to_out.0": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.8.attn1.to_q": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.8.attn1.to_v": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.8.attn2.to_k": [
+        1280,
+        2048
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.8.attn2.to_out.0": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.8.attn2.to_q": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.8.attn2.to_v": [
+        1280,
+        2048
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.8.ff.net.0.proj": [
+        10240,
+        1280
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.8.ff.net.2": [
+        1280,
+        5120
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.9.attn1.to_k": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.9.attn1.to_out.0": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.9.attn1.to_q": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.9.attn1.to_v": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.9.attn2.to_k": [
+        1280,
+        2048
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.9.attn2.to_out.0": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.9.attn2.to_q": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.9.attn2.to_v": [
+        1280,
+        2048
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.9.ff.net.0.proj": [
+        10240,
+        1280
+       ],
+       "down_blocks.2.attentions.0.transformer_blocks.9.ff.net.2": [
+        1280,
+        5120
+       ],
+       "down_blocks.2.attentions.1.proj_in": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.1.proj_out": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.0.attn1.to_k": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.0.attn1.to_out.0": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.0.attn1.to_q": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.0.attn1.to_v": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.0.attn2.to_k": [
+        1280,
+        2048
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.0.attn2.to_out.0": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.0.attn2.to_q": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.0.attn2.to_v": [
+        1280,
+        2048
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.0.ff.net.0.proj": [
+        10240,
+        1280
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.0.ff.net.2": [
+        1280,
+        5120
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.1.attn1.to_k": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.1.attn1.to_out.0": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.1.attn1.to_q": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.1.attn1.to_v": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.1.attn2.to_k": [
+        1280,
+        2048
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.1.attn2.to_out.0": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.1.attn2.to_q": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.1.attn2.to_v": [
+        1280,
+        2048
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.1.ff.net.0.proj": [
+        10240,
+        1280
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.1.ff.net.2": [
+        1280,
+        5120
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.2.attn1.to_k": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.2.attn1.to_out.0": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.2.attn1.to_q": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.2.attn1.to_v": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.2.attn2.to_k": [
+        1280,
+        2048
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.2.attn2.to_out.0": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.2.attn2.to_q": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.2.attn2.to_v": [
+        1280,
+        2048
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.2.ff.net.0.proj": [
+        10240,
+        1280
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.2.ff.net.2": [
+        1280,
+        5120
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.3.attn1.to_k": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.3.attn1.to_out.0": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.3.attn1.to_q": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.3.attn1.to_v": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.3.attn2.to_k": [
+        1280,
+        2048
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.3.attn2.to_out.0": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.3.attn2.to_q": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.3.attn2.to_v": [
+        1280,
+        2048
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.3.ff.net.0.proj": [
+        10240,
+        1280
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.3.ff.net.2": [
+        1280,
+        5120
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.4.attn1.to_k": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.4.attn1.to_out.0": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.4.attn1.to_q": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.4.attn1.to_v": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.4.attn2.to_k": [
+        1280,
+        2048
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.4.attn2.to_out.0": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.4.attn2.to_q": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.4.attn2.to_v": [
+        1280,
+        2048
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.4.ff.net.0.proj": [
+        10240,
+        1280
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.4.ff.net.2": [
+        1280,
+        5120
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.5.attn1.to_k": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.5.attn1.to_out.0": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.5.attn1.to_q": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.5.attn1.to_v": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.5.attn2.to_k": [
+        1280,
+        2048
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.5.attn2.to_out.0": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.5.attn2.to_q": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.5.attn2.to_v": [
+        1280,
+        2048
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.5.ff.net.0.proj": [
+        10240,
+        1280
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.5.ff.net.2": [
+        1280,
+        5120
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.6.attn1.to_k": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.6.attn1.to_out.0": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.6.attn1.to_q": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.6.attn1.to_v": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.6.attn2.to_k": [
+        1280,
+        2048
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.6.attn2.to_out.0": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.6.attn2.to_q": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.6.attn2.to_v": [
+        1280,
+        2048
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.6.ff.net.0.proj": [
+        10240,
+        1280
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.6.ff.net.2": [
+        1280,
+        5120
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.7.attn1.to_k": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.7.attn1.to_out.0": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.7.attn1.to_q": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.7.attn1.to_v": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.7.attn2.to_k": [
+        1280,
+        2048
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.7.attn2.to_out.0": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.7.attn2.to_q": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.7.attn2.to_v": [
+        1280,
+        2048
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.7.ff.net.0.proj": [
+        10240,
+        1280
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.7.ff.net.2": [
+        1280,
+        5120
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.8.attn1.to_k": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.8.attn1.to_out.0": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.8.attn1.to_q": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.8.attn1.to_v": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.8.attn2.to_k": [
+        1280,
+        2048
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.8.attn2.to_out.0": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.8.attn2.to_q": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.8.attn2.to_v": [
+        1280,
+        2048
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.8.ff.net.0.proj": [
+        10240,
+        1280
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.8.ff.net.2": [
+        1280,
+        5120
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.9.attn1.to_k": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.9.attn1.to_out.0": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.9.attn1.to_q": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.9.attn1.to_v": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.9.attn2.to_k": [
+        1280,
+        2048
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.9.attn2.to_out.0": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.9.attn2.to_q": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.9.attn2.to_v": [
+        1280,
+        2048
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.9.ff.net.0.proj": [
+        10240,
+        1280
+       ],
+       "down_blocks.2.attentions.1.transformer_blocks.9.ff.net.2": [
+        1280,
+        5120
+       ],
+       "down_blocks.2.resnets.0.time_emb_proj": [
+        1280,
+        1280
+       ],
+       "down_blocks.2.resnets.1.time_emb_proj": [
+        1280,
+        1280
+       ],
+       "mid_block.attentions.0.proj_in": [
+        1280,
+        1280
+       ],
+       "mid_block.attentions.0.proj_out": [
+        1280,
+        1280
+       ],
+       "mid_block.attentions.0.transformer_blocks.0.attn1.to_k": [
+        1280,
+        1280
+       ],
+       "mid_block.attentions.0.transformer_blocks.0.attn1.to_out.0": [
+        1280,
+        1280
+       ],
+       "mid_block.attentions.0.transformer_blocks.0.attn1.to_q": [
+        1280,
+        1280
+       ],
+       "mid_block.attentions.0.transformer_blocks.0.attn1.to_v": [
+        1280,
+        1280
+       ],
+       "mid_block.attentions.0.transformer_blocks.0.attn2.to_k": [
+        1280,
+        2048
+       ],
+       "mid_block.attentions.0.transformer_blocks.0.attn2.to_out.0": [
+        1280,
+        1280
+       ],
+       "mid_block.attentions.0.transformer_blocks.0.attn2.to_q": [
+        1280,
+        1280
+       ],
+       "mid_block.attentions.0.transformer_blocks.0.attn2.to_v": [
+        1280,
+        2048
+       ],
+       "mid_block.attentions.0.transformer_blocks.0.ff.net.0.proj": [
+        10240,
+        1280
+       ],
+       "mid_block.attentions.0.transformer_blocks.0.ff.net.2": [
+        1280,
+        5120
+       ],
+       "mid_block.attentions.0.transformer_blocks.1.attn1.to_k": [
+        1280,
+        1280
+       ],
+       "mid_block.attentions.0.transformer_blocks.1.attn1.to_out.0": [
+        1280,
+        1280
+       ],
+       "mid_block.attentions.0.transformer_blocks.1.attn1.to_q": [
+        1280,
+        1280
+       ],
+       "mid_block.attentions.0.transformer_blocks.1.attn1.to_v": [
+        1280,
+        1280
+       ],
+       "mid_block.attentions.0.transformer_blocks.1.attn2.to_k": [
+        1280,
+        2048
+       ],
+       "mid_block.attentions.0.transformer_blocks.1.attn2.to_out.0": [
+        1280,
+        1280
+       ],
+       "mid_block.attentions.0.transformer_blocks.1.attn2.to_q": [
+        1280,
+        1280
+       ],
+       "mid_block.attentions.0.transformer_blocks.1.attn2.to_v": [
+        1280,
+        2048
+       ],
+       "mid_block.attentions.0.transformer_blocks.1.ff.net.0.proj": [
+        10240,
+        1280
+       ],
+       "mid_block.attentions.0.transformer_blocks.1.ff.net.2": [
+        1280,
+        5120
+       ],
+       "mid_block.attentions.0.transformer_blocks.2.attn1.to_k": [
+        1280,
+        1280
+       ],
+       "mid_block.attentions.0.transformer_blocks.2.attn1.to_out.0": [
+        1280,
+        1280
+       ],
+       "mid_block.attentions.0.transformer_blocks.2.attn1.to_q": [
+        1280,
+        1280
+       ],
+       "mid_block.attentions.0.transformer_blocks.2.attn1.to_v": [
+        1280,
+        1280
+       ],
+       "mid_block.attentions.0.transformer_blocks.2.attn2.to_k": [
+        1280,
+        2048
+       ],
+       "mid_block.attentions.0.transformer_blocks.2.attn2.to_out.0": [
+        1280,
+        1280
+       ],
+       "mid_block.attentions.0.transformer_blocks.2.attn2.to_q": [
+        1280,
+        1280
+       ],
+       "mid_block.attentions.0.transformer_blocks.2.attn2.to_v": [
+        1280,
+        2048
+       ],
+       "mid_block.attentions.0.transformer_blocks.2.ff.net.0.proj": [
+        10240,
+        1280
+       ],
+       "mid_block.attentions.0.transformer_blocks.2.ff.net.2": [
+        1280,
+        5120
+       ],
+       "mid_block.attentions.0.transformer_blocks.3.attn1.to_k": [
+        1280,
+        1280
+       ],
+       "mid_block.attentions.0.transformer_blocks.3.attn1.to_out.0": [
+        1280,
+        1280
+       ],
+       "mid_block.attentions.0.transformer_blocks.3.attn1.to_q": [
+        1280,
+        1280
+       ],
+       "mid_block.attentions.0.transformer_blocks.3.attn1.to_v": [
+        1280,
+        1280
+       ],
+       "mid_block.attentions.0.transformer_blocks.3.attn2.to_k": [
+        1280,
+        2048
+       ],
+       "mid_block.attentions.0.transformer_blocks.3.attn2.to_out.0": [
+        1280,
+        1280
+       ],
+       "mid_block.attentions.0.transformer_blocks.3.attn2.to_q": [
+        1280,
+        1280
+       ],
+       "mid_block.attentions.0.transformer_blocks.3.attn2.to_v": [
+        1280,
+        2048
+       ],
+       "mid_block.attentions.0.transformer_blocks.3.ff.net.0.proj": [
+        10240,
+        1280
+       ],
+       "mid_block.attentions.0.transformer_blocks.3.ff.net.2": [
+        1280,
+        5120
+       ],
+       "mid_block.attentions.0.transformer_blocks.4.attn1.to_k": [
+        1280,
+        1280
+       ],
+       "mid_block.attentions.0.transformer_blocks.4.attn1.to_out.0": [
+        1280,
+        1280
+       ],
+       "mid_block.attentions.0.transformer_blocks.4.attn1.to_q": [
+        1280,
+        1280
+       ],
+       "mid_block.attentions.0.transformer_blocks.4.attn1.to_v": [
+        1280,
+        1280
+       ],
+       "mid_block.attentions.0.transformer_blocks.4.attn2.to_k": [
+        1280,
+        2048
+       ],
+       "mid_block.attentions.0.transformer_blocks.4.attn2.to_out.0": [
+        1280,
+        1280
+       ],
+       "mid_block.attentions.0.transformer_blocks.4.attn2.to_q": [
+        1280,
+        1280
+       ],
+       "mid_block.attentions.0.transformer_blocks.4.attn2.to_v": [
+        1280,
+        2048
+       ],
+       "mid_block.attentions.0.transformer_blocks.4.ff.net.0.proj": [
+        10240,
+        1280
+       ],
+       "mid_block.attentions.0.transformer_blocks.4.ff.net.2": [
+        1280,
+        5120
+       ],
+       "mid_block.attentions.0.transformer_blocks.5.attn1.to_k": [
+        1280,
+        1280
+       ],
+       "mid_block.attentions.0.transformer_blocks.5.attn1.to_out.0": [
+        1280,
+        1280
+       ],
+       "mid_block.attentions.0.transformer_blocks.5.attn1.to_q": [
+        1280,
+        1280
+       ],
+       "mid_block.attentions.0.transformer_blocks.5.attn1.to_v": [
+        1280,
+        1280
+       ],
+       "mid_block.attentions.0.transformer_blocks.5.attn2.to_k": [
+        1280,
+        2048
+       ],
+       "mid_block.attentions.0.transformer_blocks.5.attn2.to_out.0": [
+        1280,
+        1280
+       ],
+       "mid_block.attentions.0.transformer_blocks.5.attn2.to_q": [
+        1280,
+        1280
+       ],
+       "mid_block.attentions.0.transformer_blocks.5.attn2.to_v": [
+        1280,
+        2048
+       ],
+       "mid_block.attentions.0.transformer_blocks.5.ff.net.0.proj": [
+        10240,
+        1280
+       ],
+       "mid_block.attentions.0.transformer_blocks.5.ff.net.2": [
+        1280,
+        5120
+       ],
+       "mid_block.attentions.0.transformer_blocks.6.attn1.to_k": [
+        1280,
+        1280
+       ],
+       "mid_block.attentions.0.transformer_blocks.6.attn1.to_out.0": [
+        1280,
+        1280
+       ],
+       "mid_block.attentions.0.transformer_blocks.6.attn1.to_q": [
+        1280,
+        1280
+       ],
+       "mid_block.attentions.0.transformer_blocks.6.attn1.to_v": [
+        1280,
+        1280
+       ],
+       "mid_block.attentions.0.transformer_blocks.6.attn2.to_k": [
+        1280,
+        2048
+       ],
+       "mid_block.attentions.0.transformer_blocks.6.attn2.to_out.0": [
+        1280,
+        1280
+       ],
+       "mid_block.attentions.0.transformer_blocks.6.attn2.to_q": [
+        1280,
+        1280
+       ],
+       "mid_block.attentions.0.transformer_blocks.6.attn2.to_v": [
+        1280,
+        2048
+       ],
+       "mid_block.attentions.0.transformer_blocks.6.ff.net.0.proj": [
+        10240,
+        1280
+       ],
+       "mid_block.attentions.0.transformer_blocks.6.ff.net.2": [
+        1280,
+        5120
+       ],
+       "mid_block.attentions.0.transformer_blocks.7.attn1.to_k": [
+        1280,
+        1280
+       ],
+       "mid_block.attentions.0.transformer_blocks.7.attn1.to_out.0": [
+        1280,
+        1280
+       ],
+       "mid_block.attentions.0.transformer_blocks.7.attn1.to_q": [
+        1280,
+        1280
+       ],
+       "mid_block.attentions.0.transformer_blocks.7.attn1.to_v": [
+        1280,
+        1280
+       ],
+       "mid_block.attentions.0.transformer_blocks.7.attn2.to_k": [
+        1280,
+        2048
+       ],
+       "mid_block.attentions.0.transformer_blocks.7.attn2.to_out.0": [
+        1280,
+        1280
+       ],
+       "mid_block.attentions.0.transformer_blocks.7.attn2.to_q": [
+        1280,
+        1280
+       ],
+       "mid_block.attentions.0.transformer_blocks.7.attn2.to_v": [
+        1280,
+        2048
+       ],
+       "mid_block.attentions.0.transformer_blocks.7.ff.net.0.proj": [
+        10240,
+        1280
+       ],
+       "mid_block.attentions.0.transformer_blocks.7.ff.net.2": [
+        1280,
+        5120
+       ],
+       "mid_block.attentions.0.transformer_blocks.8.attn1.to_k": [
+        1280,
+        1280
+       ],
+       "mid_block.attentions.0.transformer_blocks.8.attn1.to_out.0": [
+        1280,
+        1280
+       ],
+       "mid_block.attentions.0.transformer_blocks.8.attn1.to_q": [
+        1280,
+        1280
+       ],
+       "mid_block.attentions.0.transformer_blocks.8.attn1.to_v": [
+        1280,
+        1280
+       ],
+       "mid_block.attentions.0.transformer_blocks.8.attn2.to_k": [
+        1280,
+        2048
+       ],
+       "mid_block.attentions.0.transformer_blocks.8.attn2.to_out.0": [
+        1280,
+        1280
+       ],
+       "mid_block.attentions.0.transformer_blocks.8.attn2.to_q": [
+        1280,
+        1280
+       ],
+       "mid_block.attentions.0.transformer_blocks.8.attn2.to_v": [
+        1280,
+        2048
+       ],
+       "mid_block.attentions.0.transformer_blocks.8.ff.net.0.proj": [
+        10240,
+        1280
+       ],
+       "mid_block.attentions.0.transformer_blocks.8.ff.net.2": [
+        1280,
+        5120
+       ],
+       "mid_block.attentions.0.transformer_blocks.9.attn1.to_k": [
+        1280,
+        1280
+       ],
+       "mid_block.attentions.0.transformer_blocks.9.attn1.to_out.0": [
+        1280,
+        1280
+       ],
+       "mid_block.attentions.0.transformer_blocks.9.attn1.to_q": [
+        1280,
+        1280
+       ],
+       "mid_block.attentions.0.transformer_blocks.9.attn1.to_v": [
+        1280,
+        1280
+       ],
+       "mid_block.attentions.0.transformer_blocks.9.attn2.to_k": [
+        1280,
+        2048
+       ],
+       "mid_block.attentions.0.transformer_blocks.9.attn2.to_out.0": [
+        1280,
+        1280
+       ],
+       "mid_block.attentions.0.transformer_blocks.9.attn2.to_q": [
+        1280,
+        1280
+       ],
+       "mid_block.attentions.0.transformer_blocks.9.attn2.to_v": [
+        1280,
+        2048
+       ],
+       "mid_block.attentions.0.transformer_blocks.9.ff.net.0.proj": [
+        10240,
+        1280
+       ],
+       "mid_block.attentions.0.transformer_blocks.9.ff.net.2": [
+        1280,
+        5120
+       ],
+       "mid_block.resnets.0.time_emb_proj": [
+        1280,
+        1280
+       ],
+       "mid_block.resnets.1.time_emb_proj": [
+        1280,
+        1280
+       ],
+       "time_embedding.linear_1": [
+        1280,
+        320
+       ],
+       "time_embedding.linear_2": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.0.proj_in": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.0.proj_out": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.0.attn1.to_k": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.0.attn1.to_out.0": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.0.attn1.to_q": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.0.attn1.to_v": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.0.attn2.to_k": [
+        1280,
+        2048
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.0.attn2.to_out.0": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.0.attn2.to_q": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.0.attn2.to_v": [
+        1280,
+        2048
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.0.ff.net.0.proj": [
+        10240,
+        1280
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.0.ff.net.2": [
+        1280,
+        5120
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.1.attn1.to_k": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.1.attn1.to_out.0": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.1.attn1.to_q": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.1.attn1.to_v": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.1.attn2.to_k": [
+        1280,
+        2048
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.1.attn2.to_out.0": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.1.attn2.to_q": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.1.attn2.to_v": [
+        1280,
+        2048
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.1.ff.net.0.proj": [
+        10240,
+        1280
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.1.ff.net.2": [
+        1280,
+        5120
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.2.attn1.to_k": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.2.attn1.to_out.0": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.2.attn1.to_q": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.2.attn1.to_v": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.2.attn2.to_k": [
+        1280,
+        2048
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.2.attn2.to_out.0": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.2.attn2.to_q": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.2.attn2.to_v": [
+        1280,
+        2048
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.2.ff.net.0.proj": [
+        10240,
+        1280
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.2.ff.net.2": [
+        1280,
+        5120
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.3.attn1.to_k": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.3.attn1.to_out.0": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.3.attn1.to_q": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.3.attn1.to_v": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.3.attn2.to_k": [
+        1280,
+        2048
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.3.attn2.to_out.0": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.3.attn2.to_q": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.3.attn2.to_v": [
+        1280,
+        2048
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.3.ff.net.0.proj": [
+        10240,
+        1280
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.3.ff.net.2": [
+        1280,
+        5120
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.4.attn1.to_k": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.4.attn1.to_out.0": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.4.attn1.to_q": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.4.attn1.to_v": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.4.attn2.to_k": [
+        1280,
+        2048
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.4.attn2.to_out.0": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.4.attn2.to_q": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.4.attn2.to_v": [
+        1280,
+        2048
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.4.ff.net.0.proj": [
+        10240,
+        1280
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.4.ff.net.2": [
+        1280,
+        5120
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.5.attn1.to_k": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.5.attn1.to_out.0": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.5.attn1.to_q": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.5.attn1.to_v": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.5.attn2.to_k": [
+        1280,
+        2048
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.5.attn2.to_out.0": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.5.attn2.to_q": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.5.attn2.to_v": [
+        1280,
+        2048
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.5.ff.net.0.proj": [
+        10240,
+        1280
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.5.ff.net.2": [
+        1280,
+        5120
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.6.attn1.to_k": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.6.attn1.to_out.0": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.6.attn1.to_q": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.6.attn1.to_v": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.6.attn2.to_k": [
+        1280,
+        2048
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.6.attn2.to_out.0": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.6.attn2.to_q": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.6.attn2.to_v": [
+        1280,
+        2048
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.6.ff.net.0.proj": [
+        10240,
+        1280
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.6.ff.net.2": [
+        1280,
+        5120
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.7.attn1.to_k": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.7.attn1.to_out.0": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.7.attn1.to_q": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.7.attn1.to_v": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.7.attn2.to_k": [
+        1280,
+        2048
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.7.attn2.to_out.0": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.7.attn2.to_q": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.7.attn2.to_v": [
+        1280,
+        2048
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.7.ff.net.0.proj": [
+        10240,
+        1280
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.7.ff.net.2": [
+        1280,
+        5120
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.8.attn1.to_k": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.8.attn1.to_out.0": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.8.attn1.to_q": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.8.attn1.to_v": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.8.attn2.to_k": [
+        1280,
+        2048
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.8.attn2.to_out.0": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.8.attn2.to_q": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.8.attn2.to_v": [
+        1280,
+        2048
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.8.ff.net.0.proj": [
+        10240,
+        1280
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.8.ff.net.2": [
+        1280,
+        5120
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.9.attn1.to_k": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.9.attn1.to_out.0": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.9.attn1.to_q": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.9.attn1.to_v": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.9.attn2.to_k": [
+        1280,
+        2048
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.9.attn2.to_out.0": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.9.attn2.to_q": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.9.attn2.to_v": [
+        1280,
+        2048
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.9.ff.net.0.proj": [
+        10240,
+        1280
+       ],
+       "up_blocks.0.attentions.0.transformer_blocks.9.ff.net.2": [
+        1280,
+        5120
+       ],
+       "up_blocks.0.attentions.1.proj_in": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.1.proj_out": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.0.attn1.to_k": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.0.attn1.to_out.0": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.0.attn1.to_q": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.0.attn1.to_v": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.0.attn2.to_k": [
+        1280,
+        2048
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.0.attn2.to_out.0": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.0.attn2.to_q": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.0.attn2.to_v": [
+        1280,
+        2048
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.0.ff.net.0.proj": [
+        10240,
+        1280
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.0.ff.net.2": [
+        1280,
+        5120
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.1.attn1.to_k": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.1.attn1.to_out.0": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.1.attn1.to_q": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.1.attn1.to_v": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.1.attn2.to_k": [
+        1280,
+        2048
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.1.attn2.to_out.0": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.1.attn2.to_q": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.1.attn2.to_v": [
+        1280,
+        2048
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.1.ff.net.0.proj": [
+        10240,
+        1280
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.1.ff.net.2": [
+        1280,
+        5120
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.2.attn1.to_k": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.2.attn1.to_out.0": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.2.attn1.to_q": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.2.attn1.to_v": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.2.attn2.to_k": [
+        1280,
+        2048
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.2.attn2.to_out.0": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.2.attn2.to_q": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.2.attn2.to_v": [
+        1280,
+        2048
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.2.ff.net.0.proj": [
+        10240,
+        1280
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.2.ff.net.2": [
+        1280,
+        5120
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.3.attn1.to_k": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.3.attn1.to_out.0": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.3.attn1.to_q": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.3.attn1.to_v": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.3.attn2.to_k": [
+        1280,
+        2048
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.3.attn2.to_out.0": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.3.attn2.to_q": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.3.attn2.to_v": [
+        1280,
+        2048
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.3.ff.net.0.proj": [
+        10240,
+        1280
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.3.ff.net.2": [
+        1280,
+        5120
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.4.attn1.to_k": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.4.attn1.to_out.0": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.4.attn1.to_q": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.4.attn1.to_v": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.4.attn2.to_k": [
+        1280,
+        2048
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.4.attn2.to_out.0": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.4.attn2.to_q": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.4.attn2.to_v": [
+        1280,
+        2048
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.4.ff.net.0.proj": [
+        10240,
+        1280
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.4.ff.net.2": [
+        1280,
+        5120
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.5.attn1.to_k": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.5.attn1.to_out.0": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.5.attn1.to_q": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.5.attn1.to_v": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.5.attn2.to_k": [
+        1280,
+        2048
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.5.attn2.to_out.0": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.5.attn2.to_q": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.5.attn2.to_v": [
+        1280,
+        2048
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.5.ff.net.0.proj": [
+        10240,
+        1280
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.5.ff.net.2": [
+        1280,
+        5120
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.6.attn1.to_k": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.6.attn1.to_out.0": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.6.attn1.to_q": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.6.attn1.to_v": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.6.attn2.to_k": [
+        1280,
+        2048
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.6.attn2.to_out.0": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.6.attn2.to_q": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.6.attn2.to_v": [
+        1280,
+        2048
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.6.ff.net.0.proj": [
+        10240,
+        1280
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.6.ff.net.2": [
+        1280,
+        5120
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.7.attn1.to_k": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.7.attn1.to_out.0": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.7.attn1.to_q": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.7.attn1.to_v": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.7.attn2.to_k": [
+        1280,
+        2048
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.7.attn2.to_out.0": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.7.attn2.to_q": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.7.attn2.to_v": [
+        1280,
+        2048
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.7.ff.net.0.proj": [
+        10240,
+        1280
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.7.ff.net.2": [
+        1280,
+        5120
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.8.attn1.to_k": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.8.attn1.to_out.0": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.8.attn1.to_q": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.8.attn1.to_v": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.8.attn2.to_k": [
+        1280,
+        2048
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.8.attn2.to_out.0": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.8.attn2.to_q": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.8.attn2.to_v": [
+        1280,
+        2048
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.8.ff.net.0.proj": [
+        10240,
+        1280
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.8.ff.net.2": [
+        1280,
+        5120
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.9.attn1.to_k": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.9.attn1.to_out.0": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.9.attn1.to_q": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.9.attn1.to_v": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.9.attn2.to_k": [
+        1280,
+        2048
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.9.attn2.to_out.0": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.9.attn2.to_q": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.9.attn2.to_v": [
+        1280,
+        2048
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.9.ff.net.0.proj": [
+        10240,
+        1280
+       ],
+       "up_blocks.0.attentions.1.transformer_blocks.9.ff.net.2": [
+        1280,
+        5120
+       ],
+       "up_blocks.0.attentions.2.proj_in": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.2.proj_out": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.0.attn1.to_k": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.0.attn1.to_out.0": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.0.attn1.to_q": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.0.attn1.to_v": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.0.attn2.to_k": [
+        1280,
+        2048
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.0.attn2.to_out.0": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.0.attn2.to_q": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.0.attn2.to_v": [
+        1280,
+        2048
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.0.ff.net.0.proj": [
+        10240,
+        1280
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.0.ff.net.2": [
+        1280,
+        5120
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.1.attn1.to_k": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.1.attn1.to_out.0": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.1.attn1.to_q": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.1.attn1.to_v": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.1.attn2.to_k": [
+        1280,
+        2048
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.1.attn2.to_out.0": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.1.attn2.to_q": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.1.attn2.to_v": [
+        1280,
+        2048
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.1.ff.net.0.proj": [
+        10240,
+        1280
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.1.ff.net.2": [
+        1280,
+        5120
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.2.attn1.to_k": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.2.attn1.to_out.0": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.2.attn1.to_q": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.2.attn1.to_v": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.2.attn2.to_k": [
+        1280,
+        2048
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.2.attn2.to_out.0": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.2.attn2.to_q": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.2.attn2.to_v": [
+        1280,
+        2048
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.2.ff.net.0.proj": [
+        10240,
+        1280
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.2.ff.net.2": [
+        1280,
+        5120
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.3.attn1.to_k": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.3.attn1.to_out.0": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.3.attn1.to_q": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.3.attn1.to_v": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.3.attn2.to_k": [
+        1280,
+        2048
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.3.attn2.to_out.0": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.3.attn2.to_q": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.3.attn2.to_v": [
+        1280,
+        2048
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.3.ff.net.0.proj": [
+        10240,
+        1280
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.3.ff.net.2": [
+        1280,
+        5120
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.4.attn1.to_k": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.4.attn1.to_out.0": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.4.attn1.to_q": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.4.attn1.to_v": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.4.attn2.to_k": [
+        1280,
+        2048
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.4.attn2.to_out.0": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.4.attn2.to_q": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.4.attn2.to_v": [
+        1280,
+        2048
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.4.ff.net.0.proj": [
+        10240,
+        1280
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.4.ff.net.2": [
+        1280,
+        5120
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.5.attn1.to_k": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.5.attn1.to_out.0": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.5.attn1.to_q": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.5.attn1.to_v": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.5.attn2.to_k": [
+        1280,
+        2048
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.5.attn2.to_out.0": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.5.attn2.to_q": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.5.attn2.to_v": [
+        1280,
+        2048
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.5.ff.net.0.proj": [
+        10240,
+        1280
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.5.ff.net.2": [
+        1280,
+        5120
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.6.attn1.to_k": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.6.attn1.to_out.0": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.6.attn1.to_q": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.6.attn1.to_v": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.6.attn2.to_k": [
+        1280,
+        2048
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.6.attn2.to_out.0": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.6.attn2.to_q": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.6.attn2.to_v": [
+        1280,
+        2048
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.6.ff.net.0.proj": [
+        10240,
+        1280
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.6.ff.net.2": [
+        1280,
+        5120
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.7.attn1.to_k": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.7.attn1.to_out.0": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.7.attn1.to_q": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.7.attn1.to_v": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.7.attn2.to_k": [
+        1280,
+        2048
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.7.attn2.to_out.0": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.7.attn2.to_q": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.7.attn2.to_v": [
+        1280,
+        2048
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.7.ff.net.0.proj": [
+        10240,
+        1280
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.7.ff.net.2": [
+        1280,
+        5120
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.8.attn1.to_k": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.8.attn1.to_out.0": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.8.attn1.to_q": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.8.attn1.to_v": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.8.attn2.to_k": [
+        1280,
+        2048
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.8.attn2.to_out.0": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.8.attn2.to_q": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.8.attn2.to_v": [
+        1280,
+        2048
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.8.ff.net.0.proj": [
+        10240,
+        1280
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.8.ff.net.2": [
+        1280,
+        5120
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.9.attn1.to_k": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.9.attn1.to_out.0": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.9.attn1.to_q": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.9.attn1.to_v": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.9.attn2.to_k": [
+        1280,
+        2048
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.9.attn2.to_out.0": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.9.attn2.to_q": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.9.attn2.to_v": [
+        1280,
+        2048
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.9.ff.net.0.proj": [
+        10240,
+        1280
+       ],
+       "up_blocks.0.attentions.2.transformer_blocks.9.ff.net.2": [
+        1280,
+        5120
+       ],
+       "up_blocks.0.resnets.0.time_emb_proj": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.resnets.1.time_emb_proj": [
+        1280,
+        1280
+       ],
+       "up_blocks.0.resnets.2.time_emb_proj": [
+        1280,
+        1280
+       ],
+       "up_blocks.1.attentions.0.proj_in": [
+        640,
+        640
+       ],
+       "up_blocks.1.attentions.0.proj_out": [
+        640,
+        640
+       ],
+       "up_blocks.1.attentions.0.transformer_blocks.0.attn1.to_k": [
+        640,
+        640
+       ],
+       "up_blocks.1.attentions.0.transformer_blocks.0.attn1.to_out.0": [
+        640,
+        640
+       ],
+       "up_blocks.1.attentions.0.transformer_blocks.0.attn1.to_q": [
+        640,
+        640
+       ],
+       "up_blocks.1.attentions.0.transformer_blocks.0.attn1.to_v": [
+        640,
+        640
+       ],
+       "up_blocks.1.attentions.0.transformer_blocks.0.attn2.to_k": [
+        640,
+        2048
+       ],
+       "up_blocks.1.attentions.0.transformer_blocks.0.attn2.to_out.0": [
+        640,
+        640
+       ],
+       "up_blocks.1.attentions.0.transformer_blocks.0.attn2.to_q": [
+        640,
+        640
+       ],
+       "up_blocks.1.attentions.0.transformer_blocks.0.attn2.to_v": [
+        640,
+        2048
+       ],
+       "up_blocks.1.attentions.0.transformer_blocks.0.ff.net.0.proj": [
+        5120,
+        640
+       ],
+       "up_blocks.1.attentions.0.transformer_blocks.0.ff.net.2": [
+        640,
+        2560
+       ],
+       "up_blocks.1.attentions.0.transformer_blocks.1.attn1.to_k": [
+        640,
+        640
+       ],
+       "up_blocks.1.attentions.0.transformer_blocks.1.attn1.to_out.0": [
+        640,
+        640
+       ],
+       "up_blocks.1.attentions.0.transformer_blocks.1.attn1.to_q": [
+        640,
+        640
+       ],
+       "up_blocks.1.attentions.0.transformer_blocks.1.attn1.to_v": [
+        640,
+        640
+       ],
+       "up_blocks.1.attentions.0.transformer_blocks.1.attn2.to_k": [
+        640,
+        2048
+       ],
+       "up_blocks.1.attentions.0.transformer_blocks.1.attn2.to_out.0": [
+        640,
+        640
+       ],
+       "up_blocks.1.attentions.0.transformer_blocks.1.attn2.to_q": [
+        640,
+        640
+       ],
+       "up_blocks.1.attentions.0.transformer_blocks.1.attn2.to_v": [
+        640,
+        2048
+       ],
+       "up_blocks.1.attentions.0.transformer_blocks.1.ff.net.0.proj": [
+        5120,
+        640
+       ],
+       "up_blocks.1.attentions.0.transformer_blocks.1.ff.net.2": [
+        640,
+        2560
+       ],
+       "up_blocks.1.attentions.1.proj_in": [
+        640,
+        640
+       ],
+       "up_blocks.1.attentions.1.proj_out": [
+        640,
+        640
+       ],
+       "up_blocks.1.attentions.1.transformer_blocks.0.attn1.to_k": [
+        640,
+        640
+       ],
+       "up_blocks.1.attentions.1.transformer_blocks.0.attn1.to_out.0": [
+        640,
+        640
+       ],
+       "up_blocks.1.attentions.1.transformer_blocks.0.attn1.to_q": [
+        640,
+        640
+       ],
+       "up_blocks.1.attentions.1.transformer_blocks.0.attn1.to_v": [
+        640,
+        640
+       ],
+       "up_blocks.1.attentions.1.transformer_blocks.0.attn2.to_k": [
+        640,
+        2048
+       ],
+       "up_blocks.1.attentions.1.transformer_blocks.0.attn2.to_out.0": [
+        640,
+        640
+       ],
+       "up_blocks.1.attentions.1.transformer_blocks.0.attn2.to_q": [
+        640,
+        640
+       ],
+       "up_blocks.1.attentions.1.transformer_blocks.0.attn2.to_v": [
+        640,
+        2048
+       ],
+       "up_blocks.1.attentions.1.transformer_blocks.0.ff.net.0.proj": [
+        5120,
+        640
+       ],
+       "up_blocks.1.attentions.1.transformer_blocks.0.ff.net.2": [
+        640,
+        2560
+       ],
+       "up_blocks.1.attentions.1.transformer_blocks.1.attn1.to_k": [
+        640,
+        640
+       ],
+       "up_blocks.1.attentions.1.transformer_blocks.1.attn1.to_out.0": [
+        640,
+        640
+       ],
+       "up_blocks.1.attentions.1.transformer_blocks.1.attn1.to_q": [
+        640,
+        640
+       ],
+       "up_blocks.1.attentions.1.transformer_blocks.1.attn1.to_v": [
+        640,
+        640
+       ],
+       "up_blocks.1.attentions.1.transformer_blocks.1.attn2.to_k": [
+        640,
+        2048
+       ],
+       "up_blocks.1.attentions.1.transformer_blocks.1.attn2.to_out.0": [
+        640,
+        640
+       ],
+       "up_blocks.1.attentions.1.transformer_blocks.1.attn2.to_q": [
+        640,
+        640
+       ],
+       "up_blocks.1.attentions.1.transformer_blocks.1.attn2.to_v": [
+        640,
+        2048
+       ],
+       "up_blocks.1.attentions.1.transformer_blocks.1.ff.net.0.proj": [
+        5120,
+        640
+       ],
+       "up_blocks.1.attentions.1.transformer_blocks.1.ff.net.2": [
+        640,
+        2560
+       ],
+       "up_blocks.1.attentions.2.proj_in": [
+        640,
+        640
+       ],
+       "up_blocks.1.attentions.2.proj_out": [
+        640,
+        640
+       ],
+       "up_blocks.1.attentions.2.transformer_blocks.0.attn1.to_k": [
+        640,
+        640
+       ],
+       "up_blocks.1.attentions.2.transformer_blocks.0.attn1.to_out.0": [
+        640,
+        640
+       ],
+       "up_blocks.1.attentions.2.transformer_blocks.0.attn1.to_q": [
+        640,
+        640
+       ],
+       "up_blocks.1.attentions.2.transformer_blocks.0.attn1.to_v": [
+        640,
+        640
+       ],
+       "up_blocks.1.attentions.2.transformer_blocks.0.attn2.to_k": [
+        640,
+        2048
+       ],
+       "up_blocks.1.attentions.2.transformer_blocks.0.attn2.to_out.0": [
+        640,
+        640
+       ],
+       "up_blocks.1.attentions.2.transformer_blocks.0.attn2.to_q": [
+        640,
+        640
+       ],
+       "up_blocks.1.attentions.2.transformer_blocks.0.attn2.to_v": [
+        640,
+        2048
+       ],
+       "up_blocks.1.attentions.2.transformer_blocks.0.ff.net.0.proj": [
+        5120,
+        640
+       ],
+       "up_blocks.1.attentions.2.transformer_blocks.0.ff.net.2": [
+        640,
+        2560
+       ],
+       "up_blocks.1.attentions.2.transformer_blocks.1.attn1.to_k": [
+        640,
+        640
+       ],
+       "up_blocks.1.attentions.2.transformer_blocks.1.attn1.to_out.0": [
+        640,
+        640
+       ],
+       "up_blocks.1.attentions.2.transformer_blocks.1.attn1.to_q": [
+        640,
+        640
+       ],
+       "up_blocks.1.attentions.2.transformer_blocks.1.attn1.to_v": [
+        640,
+        640
+       ],
+       "up_blocks.1.attentions.2.transformer_blocks.1.attn2.to_k": [
+        640,
+        2048
+       ],
+       "up_blocks.1.attentions.2.transformer_blocks.1.attn2.to_out.0": [
+        640,
+        640
+       ],
+       "up_blocks.1.attentions.2.transformer_blocks.1.attn2.to_q": [
+        640,
+        640
+       ],
+       "up_blocks.1.attentions.2.transformer_blocks.1.attn2.to_v": [
+        640,
+        2048
+       ],
+       "up_blocks.1.attentions.2.transformer_blocks.1.ff.net.0.proj": [
+        5120,
+        640
+       ],
+       "up_blocks.1.attentions.2.transformer_blocks.1.ff.net.2": [
+        640,
+        2560
+       ],
+       "up_blocks.1.resnets.0.time_emb_proj": [
+        640,
+        1280
+       ],
+       "up_blocks.1.resnets.1.time_emb_proj": [
+        640,
+        1280
+       ],
+       "up_blocks.1.resnets.2.time_emb_proj": [
+        640,
+        1280
+       ],
+       "up_blocks.2.resnets.0.time_emb_proj": [
+        320,
+        1280
+       ],
+       "up_blocks.2.resnets.1.time_emb_proj": [
+        320,
+        1280
+       ],
+       "up_blocks.2.resnets.2.time_emb_proj": [
+        320,
+        1280
+       ]
+      }
+     },
+     "form": "imgvid-lora-v1",
+     "max_loras": 2,
+     "scale_milli_max": 2000,
+     "scale_milli_min": 1
+    },
+    "negative_prompt": "any",
+    "reference": {
+     "format": "png-rgb8",
+     "height": 1024,
+     "max_bytes": 3000000,
+     "width": 1024
+    }
+   },
+   "pipeline": "StableDiffusionXLPipeline",
+   "repo": "SG161222/RealVisXL_V5.0",
+   "revision": "ac93e0dda1f6d448cae19bbfab8c5e720a5e48bc",
+   "sched": {
+    "1024x1024_s30_r0_l1": {
+     "file": "sched/realvisxl-v5-lora_1024x1024_s30_r0_l1.pt",
+     "sha256": "f090830a264f4f8a1decb6bd37185b9954c5b036cce599aedcb5ea8ad2cd5da7"
+    },
+    "1024x1024_s30_r0_l2": {
+     "file": "sched/realvisxl-v5-lora_1024x1024_s30_r0_l2.pt",
+     "sha256": "7dc618342ad1700dfe554d4709c69b3c45a0deb1e3e1d0b4f519a2e382c176e0"
+    }
+   },
+   "scheduler": {
+    "cls": "DPMSolverMultistepScheduler",
+    "config": {
+     "use_karras_sigmas": true
+    }
+   },
+   "specs": [
+    {
+     "batch_cap": 1,
+     "frames": null,
+     "height": 1024,
+     "loras": 1,
+     "references": 0,
+     "steps": 30,
+     "width": 1024,
+     "work_units": 649
+    },
+    {
+     "batch_cap": 1,
+     "frames": null,
+     "height": 1024,
+     "loras": 2,
+     "references": 0,
+     "steps": 30,
+     "width": 1024,
+     "work_units": 767
+    }
+   ],
+   "variant": "fp16"
+  }
+ },
+ "registered_on": {
+  "avx2": true,
+  "avx512": true,
+  "cpu": "AMD Ryzen Threadripper 7960X 24-Cores",
+  "cpu_vendor": "AuthenticAMD",
+  "driver": "610.57.04",
+  "ecc": "Enabled",
+  "glibc": "2.35",
+  "gpu_uuid": "GPU-2fd27dc5-4d30-f1c8-3feb-72b41be8d83d",
+  "vbios": "95.02.66.00.15"
+ }
+}
