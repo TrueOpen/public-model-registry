@@ -1,6 +1,6 @@
 {
  "env_class": {
-  "code": "31d9cfeed155baf9ec3546072538c19368562213afa0a8a109c454ace112ad16",
+  "code": "0ea5ded6509172d504710c49478ad900a8e2bcf2521dffef30421d913d490ac6",
   "flags": {
    "batch": 1,
    "cuda_matmul_allow_bf16_reduced_precision_reduction": true,
@@ -60,12 +60,12 @@
    "triton": "3.9.0"
   }
  },
- "env_class_id": "7d49ac25746d27bf3dc35bc326b41bfd57fb7cb0e3c8fa24bddb618ae35204b3",
+ "env_class_id": "5a1ead56ed3d39a287bb0a13a2811da55987c6cd25db3556168fb0507885f202",
  "format": "ivc-registry-1",
  "model_ids": {
-  "qwen3tts-clone": "ad9e9251ee2649bb482a0d05bee93e48f463a9678950eda11618e098fbfe9f05",
-  "qwen3tts-custom": "e8e65d4743eabf5b1f596b27c62bc1beb39bb815cb7428602465c6838738cefa",
-  "qwen3tts-design": "be90a00a5b2ecae2133d0e8767d9cbb606478ad8ea6de207a899f22924197923"
+  "qwen3tts-clone": "75e154e46b83e39d8bc90139797c74c45190040c41894f9864a12046d776bea4",
+  "qwen3tts-custom": "21bce2b57ff0adda3f08a3196f5dfa87bde3e4250f6f0fb36a27ba8d84cbddf1",
+  "qwen3tts-design": "a49d5a5e0c7beb8df99c9e65de2089a8e6f008cc02fc29f7d5eb626aafef8abb"
  },
  "models": {
   "qwen3tts-clone": {
