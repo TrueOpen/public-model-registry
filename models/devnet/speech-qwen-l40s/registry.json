@@ -1,0 +1,833 @@
+{
+ "env_class": {
+  "code": "0ea5ded6509172d504710c49478ad900a8e2bcf2521dffef30421d913d490ac6",
+  "flags": {
+   "batch": 1,
+   "cuda_matmul_allow_bf16_reduced_precision_reduction": true,
+   "cuda_matmul_allow_fp16_reduced_precision_reduction": true,
+   "cuda_matmul_allow_tf32": false,
+   "cudnn_allow_tf32": false,
+   "cudnn_benchmark": false,
+   "cudnn_deterministic": false,
+   "cudnn_enabled": false,
+   "deterministic_algorithms": false,
+   "env_must_be_unset": [
+    "CUBLAS_WORKSPACE_CONFIG",
+    "PYTORCH_CUDA_ALLOC_CONF_FORCE",
+    "TORCH_ALLOW_TF32_CUBLAS_OVERRIDE",
+    "NVIDIA_TF32_OVERRIDE"
+   ],
+   "oom_rule": "process-poisoned",
+   "sdpa_cudnn": false,
+   "sdpa_flash": false,
+   "sdpa_math": true,
+   "sdpa_mem_efficient": false,
+   "torch_compile": false
+  },
+  "gpu": {
+   "cc": "8.9",
+   "name": "NVIDIA L40S",
+   "sm_count": 142,
+   "total_memory_gb": 44
+  },
+  "software": {
+   "accelerate": "1.12.0",
+   "cudnn": 92600,
+   "huggingface-hub": "0.36.2",
+   "numpy": "2.4.6",
+   "nvidia-cublas": "13.4.1.3",
+   "nvidia-cuda-cccl": "13.3.5.0.6",
+   "nvidia-cuda-cupti": "13.2.86",
+   "nvidia-cuda-nvrtc": "13.2.86",
+   "nvidia-cuda-runtime": "13.2.86",
+   "nvidia-cudnn-cu13": "9.26.0.51",
+   "nvidia-cufft": "12.2.0.57",
+   "nvidia-cufile": "1.17.1.22",
+   "nvidia-cusolver": "12.2.0.11",
+   "nvidia-cusparse": "12.7.10.12",
+   "nvidia-cusparselt-cu13": "0.8.1",
+   "nvidia-nccl-cu13": "2.30.7",
+   "nvidia-nvjitlink": "13.5.37",
+   "nvidia-nvshmem-cu13": "3.7.2",
+   "nvidia-nvtx": "13.2.86",
+   "python": "3.11.10",
+   "qwen-tts": "0.1.1",
+   "safetensors": "0.8.0",
+   "tokenizers": "0.22.2",
+   "torch": "2.15.0",
+   "torch_cuda": "13.2",
+   "transformers": "4.57.3",
+   "triton": "3.9.0"
+  }
+ },
+ "env_class_id": "5a1ead56ed3d39a287bb0a13a2811da55987c6cd25db3556168fb0507885f202",
+ "format": "ivc-registry-1",
+ "model_ids": {
+  "qwen3tts-clone": "75e154e46b83e39d8bc90139797c74c45190040c41894f9864a12046d776bea4",
+  "qwen3tts-custom": "21bce2b57ff0adda3f08a3196f5dfa87bde3e4250f6f0fb36a27ba8d84cbddf1",
+  "qwen3tts-design": "a49d5a5e0c7beb8df99c9e65de2089a8e6f008cc02fc29f7d5eb626aafef8abb"
+ },
+ "models": {
+  "qwen3tts-clone": {
+   "decode": {
+    "chunk_frames": 25,
+    "left_context_frames": 72
+   },
+   "decoder_dtype": "fp32",
+   "delivery": "wav-pcm16le-44",
+   "dtype": "bf16",
+   "engine": "qwen3tts",
+   "files": {
+    "config.json": [
+     4494,
+     "b4f01752d15a488abde3e1ab44723ae4f4b9e68a4037257b098b3737893cc1f9"
+    ],
+    "generation_config.json": [
+     245,
+     "f1b90b4513f3b34c62851049e2492d7b4c5940daf1276f89c82b8ef04127f3aa"
+    ],
+    "merges.txt": [
+     1671839,
+     "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3"
+    ],
+    "model.safetensors": [
+     3857413744,
+     "38fc7fc51c5e776e840414b6fd443962e9411b9654888fd7913e4da643cb857c"
+    ],
+    "preprocessor_config.json": [
+     127,
+     "efdde1022ea9d76928bf7a9cd53139138f5ba2e466e837f08f6105ab1af1c119"
+    ],
+    "speech_tokenizer/config.json": [
+     2336,
+     "ee65bb901c876664ab8707c487157aa1a6ee57c65969b28fb5ec9dc211e68167"
+    ],
+    "speech_tokenizer/configuration.json": [
+     76,
+     "6bc26d64eb5024b4d1dab5a52371958b429256d6c9d59787f1f5294a54e0cebd"
+    ],
+    "speech_tokenizer/model.safetensors": [
+     682293092,
+     "836b7b357f5ea43e889936a3709af68dfe3751881acefe4ecf0dbd30ba571258"
+    ],
+    "speech_tokenizer/preprocessor_config.json": [
+     234,
+     "fcb3805e597e786d4067706e602f6688524640f8d3396790e2e09b5942fcbdfb"
+    ],
+    "tokenizer_config.json": [
+     7344,
+     "dc3c31c3bdaedd5016382bb3cbe07323026775ad51f5a4fb564505992ae4a670"
+    ],
+    "vocab.json": [
+     2776833,
+     "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    ]
+   },
+   "golden": {
+    "file": "golden/qwen3tts-clone.json",
+    "hosts": [
+     {
+      "avx2": true,
+      "avx512": true,
+      "cpu": "Intel(R) Xeon(R) Silver 4410Y",
+      "cpu_vendor": "GenuineIntel",
+      "driver": "595.71.05",
+      "ecc": "Enabled",
+      "glibc": "2.35",
+      "gpu_uuid": "GPU-2170e040-6ea1-9222-282a-4e81226b187b",
+      "vbios": "95.02.66.00.02"
+     },
+     {
+      "avx2": true,
+      "avx512": true,
+      "cpu": "AMD Ryzen Threadripper 7960X 24-Cores",
+      "cpu_vendor": "AuthenticAMD",
+      "driver": "610.57.04",
+      "ecc": "Enabled",
+      "glibc": "2.35",
+      "gpu_uuid": "GPU-2fd27dc5-4d30-f1c8-3feb-72b41be8d83d",
+      "vbios": "95.02.66.00.15"
+     }
+    ],
+    "n": 6,
+    "sha256": "9fd63d9ebe683167e44c96170ff5b32c2c518be6ac204eaf957f3153b8fb49c4"
+   },
+   "kind": "speech",
+   "line": "B",
+   "prompt": {
+    "non_streaming_mode": false
+   },
+   "repo": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+   "revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+   "sampler": {
+    "domain": "AUD-GUMBEL-1",
+    "eos_id": 2150,
+    "min_frames": 2,
+    "repetition_penalty_ppm": 1050000,
+    "rule": "gumbel-philox4x32-10-topk-ties-v1",
+    "suppress_last": 1024,
+    "talker_vocab": 3072,
+    "temperature_milli": 900,
+    "top_k": 50,
+    "u": "((x >> 9) + 0.5) / 2^23"
+   },
+   "samples_per_frame": 1920,
+   "specs": [
+    {
+     "batch_cap": 1,
+     "max_frames": 88,
+     "max_units": 16,
+     "work_units": 896
+    },
+    {
+     "batch_cap": 1,
+     "max_frames": 100,
+     "max_units": 20,
+     "work_units": 1019
+    },
+    {
+     "batch_cap": 1,
+     "max_frames": 115,
+     "max_units": 25,
+     "work_units": 1171
+    },
+    {
+     "batch_cap": 1,
+     "max_frames": 136,
+     "max_units": 32,
+     "work_units": 1383
+    },
+    {
+     "batch_cap": 1,
+     "max_frames": 160,
+     "max_units": 40,
+     "work_units": 1627
+    },
+    {
+     "batch_cap": 1,
+     "max_frames": 190,
+     "max_units": 50,
+     "work_units": 1933
+    },
+    {
+     "batch_cap": 1,
+     "max_frames": 232,
+     "max_units": 64,
+     "work_units": 2359
+    },
+    {
+     "batch_cap": 1,
+     "max_frames": 280,
+     "max_units": 80,
+     "work_units": 2844
+    },
+    {
+     "batch_cap": 1,
+     "max_frames": 340,
+     "max_units": 100,
+     "work_units": 3461
+    },
+    {
+     "batch_cap": 1,
+     "max_frames": 424,
+     "max_units": 128,
+     "work_units": 4308
+    },
+    {
+     "batch_cap": 1,
+     "max_frames": 520,
+     "max_units": 160,
+     "work_units": 5264
+    },
+    {
+     "batch_cap": 1,
+     "max_frames": 640,
+     "max_units": 200,
+     "work_units": 6459
+    },
+    {
+     "batch_cap": 1,
+     "max_frames": 808,
+     "max_units": 256,
+     "work_units": 8171
+    },
+    {
+     "batch_cap": 1,
+     "max_frames": 1000,
+     "max_units": 320,
+     "work_units": 10081
+    },
+    {
+     "batch_cap": 1,
+     "max_frames": 1240,
+     "max_units": 400,
+     "work_units": 12505
+    },
+    {
+     "batch_cap": 1,
+     "max_frames": 1576,
+     "max_units": 512,
+     "work_units": 15918
+    },
+    {
+     "batch_cap": 1,
+     "max_frames": 1960,
+     "max_units": 640,
+     "work_units": 19858
+    },
+    {
+     "batch_cap": 1,
+     "max_frames": 2440,
+     "max_units": 800,
+     "work_units": 24672
+    },
+    {
+     "batch_cap": 1,
+     "max_frames": 3112,
+     "max_units": 1024,
+     "work_units": 31596
+    }
+   ],
+   "speech": {
+    "channels": 1,
+    "chunk_samples": 48000,
+    "codebook_size": 2048,
+    "input": "qwen-clone",
+    "instruct_max_units": 600,
+    "languages": [
+     "Auto",
+     "Chinese",
+     "English",
+     "French",
+     "German",
+     "Italian",
+     "Japanese",
+     "Korean",
+     "Portuguese",
+     "Russian",
+     "Spanish"
+    ],
+    "ref_frames": [
+     25,
+     150
+    ],
+    "ref_text_max_units": 600,
+    "sample_rate": 24000,
+    "spk_emb_abs_max": 64,
+    "spk_emb_dim": 2048,
+    "units": "weighted-v1",
+    "voices": []
+   },
+   "variant": "base"
+  },
+  "qwen3tts-custom": {
+   "decode": {
+    "chunk_frames": 25,
+    "left_context_frames": 72
+   },
+   "decoder_dtype": "fp32",
+   "delivery": "wav-pcm16le-44",
+   "dtype": "bf16",
+   "engine": "qwen3tts",
+   "files": {
+    "config.json": [
+     4908,
+     "17a07f527a1c25ea30b4e023a184482a23d3e279d697b1dc81b1bde498d29cf9"
+    ],
+    "generation_config.json": [
+     245,
+     "f1b90b4513f3b34c62851049e2492d7b4c5940daf1276f89c82b8ef04127f3aa"
+    ],
+    "merges.txt": [
+     1671839,
+     "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3"
+    ],
+    "model.safetensors": [
+     3833402552,
+     "38b1d5971bdbd982b561cccec982669a53b0537c3cf5e9bd4778ed07bb2f5137"
+    ],
+    "preprocessor_config.json": [
+     127,
+     "efdde1022ea9d76928bf7a9cd53139138f5ba2e466e837f08f6105ab1af1c119"
+    ],
+    "speech_tokenizer/config.json": [
+     2336,
+     "ee65bb901c876664ab8707c487157aa1a6ee57c65969b28fb5ec9dc211e68167"
+    ],
+    "speech_tokenizer/configuration.json": [
+     76,
+     "6bc26d64eb5024b4d1dab5a52371958b429256d6c9d59787f1f5294a54e0cebd"
+    ],
+    "speech_tokenizer/model.safetensors": [
+     682293092,
+     "836b7b357f5ea43e889936a3709af68dfe3751881acefe4ecf0dbd30ba571258"
+    ],
+    "speech_tokenizer/preprocessor_config.json": [
+     234,
+     "fcb3805e597e786d4067706e602f6688524640f8d3396790e2e09b5942fcbdfb"
+    ],
+    "tokenizer_config.json": [
+     7344,
+     "dc3c31c3bdaedd5016382bb3cbe07323026775ad51f5a4fb564505992ae4a670"
+    ],
+    "vocab.json": [
+     2776833,
+     "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    ]
+   },
+   "golden": {
+    "file": "golden/qwen3tts-custom.json",
+    "hosts": [
+     {
+      "avx2": true,
+      "avx512": true,
+      "cpu": "Intel(R) Xeon(R) Silver 4410Y",
+      "cpu_vendor": "GenuineIntel",
+      "driver": "595.71.05",
+      "ecc": "Enabled",
+      "glibc": "2.35",
+      "gpu_uuid": "GPU-2170e040-6ea1-9222-282a-4e81226b187b",
+      "vbios": "95.02.66.00.02"
+     },
+     {
+      "avx2": true,
+      "avx512": true,
+      "cpu": "AMD Ryzen Threadripper 7960X 24-Cores",
+      "cpu_vendor": "AuthenticAMD",
+      "driver": "610.57.04",
+      "ecc": "Enabled",
+      "glibc": "2.35",
+      "gpu_uuid": "GPU-2fd27dc5-4d30-f1c8-3feb-72b41be8d83d",
+      "vbios": "95.02.66.00.15"
+     }
+    ],
+    "n": 6,
+    "sha256": "a7b9aca16e0527f8fc8da07108073419f4e3f61e79524ce20bcda4c8b4e40211"
+   },
+   "kind": "speech",
+   "line": "B",
+   "prompt": {
+    "non_streaming_mode": true
+   },
+   "repo": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+   "revision": "0c0e3051f131929182e2c023b9537f8b1c68adfe",
+   "sampler": {
+    "domain": "AUD-GUMBEL-1",
+    "eos_id": 2150,
+    "min_frames": 2,
+    "repetition_penalty_ppm": 1050000,
+    "rule": "gumbel-philox4x32-10-topk-ties-v1",
+    "suppress_last": 1024,
+    "talker_vocab": 3072,
+    "temperature_milli": 900,
+    "top_k": 50,
+    "u": "((x >> 9) + 0.5) / 2^23"
+   },
+   "samples_per_frame": 1920,
+   "specs": [
+    {
+     "batch_cap": 1,
+     "max_frames": 88,
+     "max_units": 16,
+     "work_units": 946
+    },
+    {
+     "batch_cap": 1,
+     "max_frames": 100,
+     "max_units": 20,
+     "work_units": 1076
+    },
+    {
+     "batch_cap": 1,
+     "max_frames": 115,
+     "max_units": 25,
+     "work_units": 1245
+    },
+    {
+     "batch_cap": 1,
+     "max_frames": 136,
+     "max_units": 32,
+     "work_units": 1460
+    },
+    {
+     "batch_cap": 1,
+     "max_frames": 160,
+     "max_units": 40,
+     "work_units": 1714
+    },
+    {
+     "batch_cap": 1,
+     "max_frames": 190,
+     "max_units": 50,
+     "work_units": 2032
+    },
+    {
+     "batch_cap": 1,
+     "max_frames": 232,
+     "max_units": 64,
+     "work_units": 2481
+    },
+    {
+     "batch_cap": 1,
+     "max_frames": 280,
+     "max_units": 80,
+     "work_units": 2982
+    },
+    {
+     "batch_cap": 1,
+     "max_frames": 340,
+     "max_units": 100,
+     "work_units": 3621
+    },
+    {
+     "batch_cap": 1,
+     "max_frames": 424,
+     "max_units": 128,
+     "work_units": 4512
+    },
+    {
+     "batch_cap": 1,
+     "max_frames": 520,
+     "max_units": 160,
+     "work_units": 5558
+    },
+    {
+     "batch_cap": 1,
+     "max_frames": 640,
+     "max_units": 200,
+     "work_units": 6830
+    },
+    {
+     "batch_cap": 1,
+     "max_frames": 808,
+     "max_units": 256,
+     "work_units": 8637
+    },
+    {
+     "batch_cap": 1,
+     "max_frames": 1000,
+     "max_units": 320,
+     "work_units": 10658
+    },
+    {
+     "batch_cap": 1,
+     "max_frames": 1240,
+     "max_units": 400,
+     "work_units": 13250
+    },
+    {
+     "batch_cap": 1,
+     "max_frames": 1576,
+     "max_units": 512,
+     "work_units": 16896
+    },
+    {
+     "batch_cap": 1,
+     "max_frames": 1960,
+     "max_units": 640,
+     "work_units": 21379
+    },
+    {
+     "batch_cap": 1,
+     "max_frames": 2440,
+     "max_units": 800,
+     "work_units": 26280
+    },
+    {
+     "batch_cap": 1,
+     "max_frames": 3112,
+     "max_units": 1024,
+     "work_units": 33750
+    }
+   ],
+   "speech": {
+    "channels": 1,
+    "chunk_samples": 48000,
+    "input": "qwen-custom",
+    "instruct_max_units": 600,
+    "languages": [
+     "Auto",
+     "Chinese",
+     "English",
+     "French",
+     "German",
+     "Italian",
+     "Japanese",
+     "Korean",
+     "Portuguese",
+     "Russian",
+     "Spanish"
+    ],
+    "sample_rate": 24000,
+    "units": "weighted-v1",
+    "voices": [
+     "Aiden",
+     "Dylan",
+     "Eric",
+     "Ono_Anna",
+     "Ryan",
+     "Serena",
+     "Sohee",
+     "Uncle_Fu",
+     "Vivian"
+    ]
+   },
+   "variant": "custom_voice"
+  },
+  "qwen3tts-design": {
+   "decode": {
+    "chunk_frames": 25,
+    "left_context_frames": 72
+   },
+   "decoder_dtype": "fp32",
+   "delivery": "wav-pcm16le-44",
+   "dtype": "bf16",
+   "engine": "qwen3tts",
+   "files": {
+    "config.json": [
+     4421,
+     "aecd2cc4c1fe9edef1cb7ca7c401685a43879ad43f3f9e883f1c6760b61731e0"
+    ],
+    "generation_config.json": [
+     245,
+     "f1b90b4513f3b34c62851049e2492d7b4c5940daf1276f89c82b8ef04127f3aa"
+    ],
+    "merges.txt": [
+     1671839,
+     "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3"
+    ],
+    "model.safetensors": [
+     3833402552,
+     "391e8db219f292c515297cdceeb43e4eae67cdde35fa57e79a6a8a532fca0522"
+    ],
+    "preprocessor_config.json": [
+     127,
+     "efdde1022ea9d76928bf7a9cd53139138f5ba2e466e837f08f6105ab1af1c119"
+    ],
+    "speech_tokenizer/config.json": [
+     2336,
+     "ee65bb901c876664ab8707c487157aa1a6ee57c65969b28fb5ec9dc211e68167"
+    ],
+    "speech_tokenizer/configuration.json": [
+     76,
+     "6bc26d64eb5024b4d1dab5a52371958b429256d6c9d59787f1f5294a54e0cebd"
+    ],
+    "speech_tokenizer/model.safetensors": [
+     682293092,
+     "836b7b357f5ea43e889936a3709af68dfe3751881acefe4ecf0dbd30ba571258"
+    ],
+    "speech_tokenizer/preprocessor_config.json": [
+     234,
+     "fcb3805e597e786d4067706e602f6688524640f8d3396790e2e09b5942fcbdfb"
+    ],
+    "tokenizer_config.json": [
+     7344,
+     "dc3c31c3bdaedd5016382bb3cbe07323026775ad51f5a4fb564505992ae4a670"
+    ],
+    "vocab.json": [
+     2776833,
+     "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    ]
+   },
+   "golden": {
+    "file": "golden/qwen3tts-design.json",
+    "hosts": [
+     {
+      "avx2": true,
+      "avx512": true,
+      "cpu": "Intel(R) Xeon(R) Silver 4410Y",
+      "cpu_vendor": "GenuineIntel",
+      "driver": "595.71.05",
+      "ecc": "Enabled",
+      "glibc": "2.35",
+      "gpu_uuid": "GPU-2170e040-6ea1-9222-282a-4e81226b187b",
+      "vbios": "95.02.66.00.02"
+     },
+     {
+      "avx2": true,
+      "avx512": true,
+      "cpu": "AMD Ryzen Threadripper 7960X 24-Cores",
+      "cpu_vendor": "AuthenticAMD",
+      "driver": "610.57.04",
+      "ecc": "Enabled",
+      "glibc": "2.35",
+      "gpu_uuid": "GPU-2fd27dc5-4d30-f1c8-3feb-72b41be8d83d",
+      "vbios": "95.02.66.00.15"
+     }
+    ],
+    "n": 6,
+    "sha256": "a777d156d445fd3e286161b673a24f1e3bd7590abcff1560fb408a6c30a5ab96"
+   },
+   "kind": "speech",
+   "line": "B",
+   "prompt": {
+    "non_streaming_mode": true
+   },
+   "repo": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+   "revision": "5ecdb67327fd37bb2e042aab12ff7391903235d3",
+   "sampler": {
+    "domain": "AUD-GUMBEL-1",
+    "eos_id": 2150,
+    "min_frames": 2,
+    "repetition_penalty_ppm": 1050000,
+    "rule": "gumbel-philox4x32-10-topk-ties-v1",
+    "suppress_last": 1024,
+    "talker_vocab": 3072,
+    "temperature_milli": 900,
+    "top_k": 50,
+    "u": "((x >> 9) + 0.5) / 2^23"
+   },
+   "samples_per_frame": 1920,
+   "specs": [
+    {
+     "batch_cap": 1,
+     "max_frames": 88,
+     "max_units": 16,
+     "work_units": 928
+    },
+    {
+     "batch_cap": 1,
+     "max_frames": 100,
+     "max_units": 20,
+     "work_units": 1049
+    },
+    {
+     "batch_cap": 1,
+     "max_frames": 115,
+     "max_units": 25,
+     "work_units": 1208
+    },
+    {
+     "batch_cap": 1,
+     "max_frames": 136,
+     "max_units": 32,
+     "work_units": 1423
+    },
+    {
+     "batch_cap": 1,
+     "max_frames": 160,
+     "max_units": 40,
+     "work_units": 1680
+    },
+    {
+     "batch_cap": 1,
+     "max_frames": 190,
+     "max_units": 50,
+     "work_units": 1989
+    },
+    {
+     "batch_cap": 1,
+     "max_frames": 232,
+     "max_units": 64,
+     "work_units": 2424
+    },
+    {
+     "batch_cap": 1,
+     "max_frames": 280,
+     "max_units": 80,
+     "work_units": 2925
+    },
+    {
+     "batch_cap": 1,
+     "max_frames": 340,
+     "max_units": 100,
+     "work_units": 3545
+    },
+    {
+     "batch_cap": 1,
+     "max_frames": 424,
+     "max_units": 128,
+     "work_units": 4437
+    },
+    {
+     "batch_cap": 1,
+     "max_frames": 520,
+     "max_units": 160,
+     "work_units": 5454
+    },
+    {
+     "batch_cap": 1,
+     "max_frames": 640,
+     "max_units": 200,
+     "work_units": 6717
+    },
+    {
+     "batch_cap": 1,
+     "max_frames": 808,
+     "max_units": 256,
+     "work_units": 8491
+    },
+    {
+     "batch_cap": 1,
+     "max_frames": 1000,
+     "max_units": 320,
+     "work_units": 10524
+    },
+    {
+     "batch_cap": 1,
+     "max_frames": 1240,
+     "max_units": 400,
+     "work_units": 13089
+    },
+    {
+     "batch_cap": 1,
+     "max_frames": 1576,
+     "max_units": 512,
+     "work_units": 16925
+    },
+    {
+     "batch_cap": 1,
+     "max_frames": 1960,
+     "max_units": 640,
+     "work_units": 20992
+    },
+    {
+     "batch_cap": 1,
+     "max_frames": 2440,
+     "max_units": 800,
+     "work_units": 26003
+    },
+    {
+     "batch_cap": 1,
+     "max_frames": 3112,
+     "max_units": 1024,
+     "work_units": 33444
+    }
+   ],
+   "speech": {
+    "channels": 1,
+    "chunk_samples": 48000,
+    "input": "qwen-design",
+    "instruct_max_units": 600,
+    "languages": [
+     "Auto",
+     "Chinese",
+     "English",
+     "French",
+     "German",
+     "Italian",
+     "Japanese",
+     "Korean",
+     "Portuguese",
+     "Russian",
+     "Spanish"
+    ],
+    "sample_rate": 24000,
+    "units": "weighted-v1",
+    "voices": []
+   },
+   "variant": "voice_design"
+  }
+ },
+ "registered_on": {
+  "avx2": true,
+  "avx512": true,
+  "cpu": "Intel(R) Xeon(R) Silver 4410Y",
+  "cpu_vendor": "GenuineIntel",
+  "driver": "595.71.05",
+  "ecc": "Enabled",
+  "glibc": "2.35",
+  "gpu_uuid": "GPU-2170e040-6ea1-9222-282a-4e81226b187b",
+  "vbios": "95.02.66.00.02"
+ }
+}
