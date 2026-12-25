@@ -1,0 +1,1029 @@
+{
+  "env_class": {
+    "accelerate": "1.16.0",
+    "compute_capability": "8.9",
+    "diffusers": "0.39.0",
+    "gpu_name": "NVIDIA GeForce RTX 4090",
+    "hardware": {
+      "compute_capability": "8.9",
+      "cpu_arch": "x86_64",
+      "cpu_model": "AMD EPYC 7443P 24-Core Processor",
+      "gpu_name": "NVIDIA GeForce RTX 4090",
+      "max_concurrency": 1,
+      "max_queue_depth": 8,
+      "min_free_vram_bps": 800,
+      "sm_arch": "sm_89",
+      "total_vram_mib_max": 25000,
+      "total_vram_mib_min": 24000,
+      "total_vram_mib_range": [
+        24000,
+        25000
+      ],
+      "vram_budget_mb": 20480
+    },
+    "image_digest": "venv:requirements-prodspec-ab8e7a44.lock.txt+worker@14f49e5",
+    "ivc_code_sha256": "e3d4412168c2809c56677f7cffef0270e0d9b92db5154992b9d0d81d42325b59",
+    "numpy": "2.5.4",
+    "nvidia_cublas_cu12": "12.8.4.1",
+    "nvidia_cudnn_cu12": "9.19.0.56",
+    "opencv_python_headless": "5.1.0.95",
+    "peft": "0.22.0",
+    "pillow": "13.0.0",
+    "pip_freeze_sha256": "bd0f76919fd5806a735540e258543e3147523510eb574ca19999309fa89affb0",
+    "runtime_flags": {
+      "bf16_reduced_precision_reduction": true,
+      "cuda_matmul_allow_tf32": false,
+      "cudnn_allow_tf32": true,
+      "cudnn_benchmark": false,
+      "cudnn_deterministic": false,
+      "cudnn_enabled": true,
+      "cudnn_sdp_enabled": true,
+      "deterministic_algorithms": false,
+      "flash_sdp_enabled": true,
+      "forbidden_env_vars": [
+        "CUBLAS_WORKSPACE_CONFIG",
+        "PYTORCH_CUDA_ALLOC_CONF_FORCE",
+        "TORCH_ALLOW_TF32_CUBLAS_OVERRIDE",
+        "NVIDIA_TF32_OVERRIDE"
+      ],
+      "fp16_reduced_precision_reduction": true,
+      "math_sdp_enabled": true,
+      "mem_efficient_sdp_enabled": true
+    },
+    "safetensors": "0.8.0",
+    "scheduler_sigma_tables_sha256": "9b18d3a8d95bbc9f7af36392441ed025abe48d5da827a29e6a24f3457f7f7e8c",
+    "software": {
+      "accelerate": "1.16.0",
+      "cuda": "12.8",
+      "diffusers": "0.39.0",
+      "numpy": "2.5.4",
+      "nvidia_cublas_cu12": "12.8.4.1",
+      "nvidia_cudnn_cu12": "9.19.0.56",
+      "opencv_python_headless": "5.1.0.95",
+      "peft": "0.22.0",
+      "pillow": "13.0.0",
+      "python": "3.12.3",
+      "safetensors": "0.8.0",
+      "torch": "2.11.0+cu128",
+      "torchvision": "0.26.0+cu128",
+      "transformers": "4.57.3",
+      "triton": "3.6.0"
+    },
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "total_vram_mib_range": [
+      24000,
+      25000
+    ],
+    "transformers": "4.57.3",
+    "triton": "3.6.0",
+    "worker_src_sha256": "f9c25c17e87fc6fac2146725c49704531b9555f861cdc7fa830ab22489591bdf"
+  },
+  "env_class_id": "6dcdcff5971e5e9368733cc68b5052da3f69a59b9c2ed928759524cc07c049e8",
+  "format": "ivc-registry-1",
+  "model_ids": {
+    "illustrious-xl": "af7eb319b1b8f064e188a05e2d3fb7b2348cc475137ee3e7c020650b79ea0c52"
+  },
+  "models": {
+    "illustrious-xl": {
+      "anchor_tree_version": "ivc1_p1_v21",
+      "calibration_image_scope": "bf16, VAE slicing+tiling, no LoRA; diffusers 0.39.0 / transformers 4.57.3 / torch 2.11.0+cu128; pip_freeze bd0f76919fd5; 12 sizes x 6 step counts; reference Verifiers on the SAME machine as the Worker (scheduler sigma table is CPU-dependent; this class: AMD EPYC 7443P 24-Core Processor)",
+      "calls_per_step": 2,
+      "default_negative_prompt": "lowres, bad anatomy, blurry, watermark",
+      "default_strength_milli": 750,
+      "dtype": "bf16",
+      "face_detailer": false,
+      "files": {
+        "Illustrious-XL-v2.0.safetensors": [
+          6938040674,
+          "c2a1a3eaa13d4c107dc7e00c3fe830cab427aa026362740ea094745b3422a331"
+        ],
+        "model_index.json": [
+          609,
+          "6d7b93508390ab91ac5bfbe4aeb4dc2d83f7bb1b05fb069d714b5b0c75f70d44"
+        ],
+        "scheduler/scheduler_config.json": [
+          479,
+          "af3e45a949aff8b8341ab8b811429ec03fee857a700a1d9477363e4fff9666e2"
+        ],
+        "text_encoder/config.json": [
+          565,
+          "39b8b2e4b1949e36969caa425b6c81c68bace99198dd9078ce05d16ad401fe7f"
+        ],
+        "text_encoder_2/config.json": [
+          575,
+          "a892d1c3a69a7e9247a24de2bc1d5891e3109a54696e53be20093af671072c34"
+        ],
+        "tokenizer/merges.txt": [
+          524619,
+          "9fd691f7c8039210e0fced15865466c65820d09b63988b0174bfe25de299051a"
+        ],
+        "tokenizer/special_tokens_map.json": [
+          472,
+          "c4864a9376a8401918425bed71fc14fc0e81f9b59ec45c1cf96cccb2df508eac"
+        ],
+        "tokenizer/tokenizer_config.json": [
+          737,
+          "19d7b034cb0cc3ce9766c2231373ab8aa8991fc72e2c8f76558bfaae3de0d563"
+        ],
+        "tokenizer/vocab.json": [
+          1059962,
+          "e089ad92ba36837a0d31433e555c8f45fe601ab5c221d4f607ded32d9f7a4349"
+        ],
+        "tokenizer_2/merges.txt": [
+          524619,
+          "9fd691f7c8039210e0fced15865466c65820d09b63988b0174bfe25de299051a"
+        ],
+        "tokenizer_2/special_tokens_map.json": [
+          460,
+          "f118ab3a983206e4f32583448de6bd6aae4ee21869135cef1f5848a753cdaab6"
+        ],
+        "tokenizer_2/tokenizer_config.json": [
+          725,
+          "c9d23941f76a41cbd50eda9290f57be7828f0a7a677939e9ef181f7e12bd1bdf"
+        ],
+        "tokenizer_2/vocab.json": [
+          1059962,
+          "e089ad92ba36837a0d31433e555c8f45fe601ab5c221d4f607ded32d9f7a4349"
+        ],
+        "unet/config.json": [
+          1680,
+          "30ebc70750223e59006f7f2b4e1e6c102570aa19a9c4ae3e1fbe7591332dbae6"
+        ],
+        "vae/config.json": [
+          642,
+          "0b331c8ac22ded5f9997a144a575c1d113d6169aff262c353f39015bd24a6264"
+        ]
+      },
+      "guidance_milli": 7000,
+      "guidance_milli_max": 7000,
+      "guidance_milli_min": 7000,
+      "kind": "image",
+      "lora_whitelist": [],
+      "max_batch_size": 1,
+      "max_opening_bytes": 50331648,
+      "max_stage_bundle_bytes": 75497472,
+      "max_steps": 50,
+      "model_number": "M14",
+      "order_input": {
+        "allow_null_negative_prompt": true,
+        "allow_strength_milli": false,
+        "default_strength_milli": 750,
+        "form": "imgvid-ref-v1",
+        "guidance_milli_max": 7000,
+        "guidance_milli_min": 7000,
+        "negative_prompt": "nullable",
+        "reference": {
+          "format": "image-10mb",
+          "height": 0,
+          "max_bytes": 0,
+          "width": 0
+        },
+        "reference_roles": []
+      },
+      "p1_thresholds": {
+        "den_cap": "0.200000",
+        "init_img2img_exact_equal": true,
+        "init_txt2img_exact_equal": true,
+        "px_cap_lsb": "16.000000",
+        "scheduler_rollout_exact_equal": true,
+        "tau_den_hard": "0.002000",
+        "tau_den_pass": "0.001000",
+        "tau_init_img2img_hard": "0.004000",
+        "tau_init_img2img_pass": "0.001000",
+        "tau_init_txt2img_hard": "0.002000",
+        "tau_init_txt2img_pass": "0.000500",
+        "tau_px_hard": "0.250000",
+        "tau_px_linf_hard": "3.000000",
+        "tau_px_outlier_frac_hard": "0.001000",
+        "tau_px_pass": "0.050000",
+        "tau_sched_rollout_hard": "0.002000",
+        "tau_sched_rollout_pass": "0.000500"
+      },
+      "pin_hard_ttl_sec": 237600,
+      "pipeline": "StableDiffusionXLPipeline",
+      "reference_roles": [],
+      "repo": "OnomaAIResearch/Illustrious-XL-v2.0",
+      "repo_id": "OnomaAIResearch/Illustrious-XL-v2.0",
+      "revision": "69459c1fe6f46db41ab31e6114f05acc0e06bcaa",
+      "scheduler": "dpmpp_2m_karras",
+      "specs": [
+        {
+          "batch_cap": 1,
+          "frames": null,
+          "height": 1024,
+          "loras": 0,
+          "n": 1,
+          "references": 0,
+          "steps": 24,
+          "width": 1024,
+          "work_units": 3000
+        },
+        {
+          "batch_cap": 1,
+          "frames": null,
+          "height": 1024,
+          "loras": 0,
+          "n": 1,
+          "references": 0,
+          "steps": 20,
+          "width": 1024,
+          "work_units": 3009
+        },
+        {
+          "batch_cap": 1,
+          "frames": null,
+          "height": 1024,
+          "loras": 0,
+          "n": 1,
+          "references": 0,
+          "steps": 28,
+          "width": 1024,
+          "work_units": 3018
+        },
+        {
+          "batch_cap": 1,
+          "frames": null,
+          "height": 1024,
+          "loras": 0,
+          "n": 1,
+          "references": 0,
+          "steps": 30,
+          "width": 1024,
+          "work_units": 3214
+        },
+        {
+          "batch_cap": 1,
+          "frames": null,
+          "height": 1024,
+          "loras": 0,
+          "n": 1,
+          "references": 0,
+          "steps": 40,
+          "width": 1024,
+          "work_units": 4286
+        },
+        {
+          "batch_cap": 1,
+          "frames": null,
+          "height": 1024,
+          "loras": 0,
+          "n": 1,
+          "references": 0,
+          "steps": 50,
+          "width": 1024,
+          "work_units": 5357
+        },
+        {
+          "batch_cap": 1,
+          "frames": null,
+          "height": 896,
+          "loras": 0,
+          "n": 1,
+          "references": 0,
+          "steps": 24,
+          "width": 1152,
+          "work_units": 3001
+        },
+        {
+          "batch_cap": 1,
+          "frames": null,
+          "height": 896,
+          "loras": 0,
+          "n": 1,
+          "references": 0,
+          "steps": 20,
+          "width": 1152,
+          "work_units": 3010
+        },
+        {
+          "batch_cap": 1,
+          "frames": null,
+          "height": 896,
+          "loras": 0,
+          "n": 1,
+          "references": 0,
+          "steps": 28,
+          "width": 1152,
+          "work_units": 3019
+        },
+        {
+          "batch_cap": 1,
+          "frames": null,
+          "height": 896,
+          "loras": 0,
+          "n": 1,
+          "references": 0,
+          "steps": 30,
+          "width": 1152,
+          "work_units": 3215
+        },
+        {
+          "batch_cap": 1,
+          "frames": null,
+          "height": 896,
+          "loras": 0,
+          "n": 1,
+          "references": 0,
+          "steps": 40,
+          "width": 1152,
+          "work_units": 4287
+        },
+        {
+          "batch_cap": 1,
+          "frames": null,
+          "height": 896,
+          "loras": 0,
+          "n": 1,
+          "references": 0,
+          "steps": 50,
+          "width": 1152,
+          "work_units": 5358
+        },
+        {
+          "batch_cap": 1,
+          "frames": null,
+          "height": 1152,
+          "loras": 0,
+          "n": 1,
+          "references": 0,
+          "steps": 24,
+          "width": 896,
+          "work_units": 3002
+        },
+        {
+          "batch_cap": 1,
+          "frames": null,
+          "height": 1152,
+          "loras": 0,
+          "n": 1,
+          "references": 0,
+          "steps": 20,
+          "width": 896,
+          "work_units": 3011
+        },
+        {
+          "batch_cap": 1,
+          "frames": null,
+          "height": 1152,
+          "loras": 0,
+          "n": 1,
+          "references": 0,
+          "steps": 28,
+          "width": 896,
+          "work_units": 3020
+        },
+        {
+          "batch_cap": 1,
+          "frames": null,
+          "height": 1152,
+          "loras": 0,
+          "n": 1,
+          "references": 0,
+          "steps": 30,
+          "width": 896,
+          "work_units": 3216
+        },
+        {
+          "batch_cap": 1,
+          "frames": null,
+          "height": 1152,
+          "loras": 0,
+          "n": 1,
+          "references": 0,
+          "steps": 40,
+          "width": 896,
+          "work_units": 4288
+        },
+        {
+          "batch_cap": 1,
+          "frames": null,
+          "height": 1152,
+          "loras": 0,
+          "n": 1,
+          "references": 0,
+          "steps": 50,
+          "width": 896,
+          "work_units": 5359
+        },
+        {
+          "batch_cap": 1,
+          "frames": null,
+          "height": 832,
+          "loras": 0,
+          "n": 1,
+          "references": 0,
+          "steps": 24,
+          "width": 1216,
+          "work_units": 3003
+        },
+        {
+          "batch_cap": 1,
+          "frames": null,
+          "height": 832,
+          "loras": 0,
+          "n": 1,
+          "references": 0,
+          "steps": 20,
+          "width": 1216,
+          "work_units": 3012
+        },
+        {
+          "batch_cap": 1,
+          "frames": null,
+          "height": 832,
+          "loras": 0,
+          "n": 1,
+          "references": 0,
+          "steps": 28,
+          "width": 1216,
+          "work_units": 3021
+        },
+        {
+          "batch_cap": 1,
+          "frames": null,
+          "height": 832,
+          "loras": 0,
+          "n": 1,
+          "references": 0,
+          "steps": 30,
+          "width": 1216,
+          "work_units": 3217
+        },
+        {
+          "batch_cap": 1,
+          "frames": null,
+          "height": 832,
+          "loras": 0,
+          "n": 1,
+          "references": 0,
+          "steps": 40,
+          "width": 1216,
+          "work_units": 4289
+        },
+        {
+          "batch_cap": 1,
+          "frames": null,
+          "height": 832,
+          "loras": 0,
+          "n": 1,
+          "references": 0,
+          "steps": 50,
+          "width": 1216,
+          "work_units": 5360
+        },
+        {
+          "batch_cap": 1,
+          "frames": null,
+          "height": 1216,
+          "loras": 0,
+          "n": 1,
+          "references": 0,
+          "steps": 24,
+          "width": 832,
+          "work_units": 3004
+        },
+        {
+          "batch_cap": 1,
+          "frames": null,
+          "height": 1216,
+          "loras": 0,
+          "n": 1,
+          "references": 0,
+          "steps": 20,
+          "width": 832,
+          "work_units": 3013
+        },
+        {
+          "batch_cap": 1,
+          "frames": null,
+          "height": 1216,
+          "loras": 0,
+          "n": 1,
+          "references": 0,
+          "steps": 28,
+          "width": 832,
+          "work_units": 3022
+        },
+        {
+          "batch_cap": 1,
+          "frames": null,
+          "height": 1216,
+          "loras": 0,
+          "n": 1,
+          "references": 0,
+          "steps": 30,
+          "width": 832,
+          "work_units": 3218
+        },
+        {
+          "batch_cap": 1,
+          "frames": null,
+          "height": 1216,
+          "loras": 0,
+          "n": 1,
+          "references": 0,
+          "steps": 40,
+          "width": 832,
+          "work_units": 4290
+        },
+        {
+          "batch_cap": 1,
+          "frames": null,
+          "height": 1216,
+          "loras": 0,
+          "n": 1,
+          "references": 0,
+          "steps": 50,
+          "width": 832,
+          "work_units": 5361
+        },
+        {
+          "batch_cap": 1,
+          "frames": null,
+          "height": 768,
+          "loras": 0,
+          "n": 1,
+          "references": 0,
+          "steps": 24,
+          "width": 1344,
+          "work_units": 3005
+        },
+        {
+          "batch_cap": 1,
+          "frames": null,
+          "height": 768,
+          "loras": 0,
+          "n": 1,
+          "references": 0,
+          "steps": 20,
+          "width": 1344,
+          "work_units": 3014
+        },
+        {
+          "batch_cap": 1,
+          "frames": null,
+          "height": 768,
+          "loras": 0,
+          "n": 1,
+          "references": 0,
+          "steps": 28,
+          "width": 1344,
+          "work_units": 3023
+        },
+        {
+          "batch_cap": 1,
+          "frames": null,
+          "height": 768,
+          "loras": 0,
+          "n": 1,
+          "references": 0,
+          "steps": 30,
+          "width": 1344,
+          "work_units": 3219
+        },
+        {
+          "batch_cap": 1,
+          "frames": null,
+          "height": 768,
+          "loras": 0,
+          "n": 1,
+          "references": 0,
+          "steps": 40,
+          "width": 1344,
+          "work_units": 4291
+        },
+        {
+          "batch_cap": 1,
+          "frames": null,
+          "height": 768,
+          "loras": 0,
+          "n": 1,
+          "references": 0,
+          "steps": 50,
+          "width": 1344,
+          "work_units": 5362
+        },
+        {
+          "batch_cap": 1,
+          "frames": null,
+          "height": 1344,
+          "loras": 0,
+          "n": 1,
+          "references": 0,
+          "steps": 24,
+          "width": 768,
+          "work_units": 3006
+        },
+        {
+          "batch_cap": 1,
+          "frames": null,
+          "height": 1344,
+          "loras": 0,
+          "n": 1,
+          "references": 0,
+          "steps": 20,
+          "width": 768,
+          "work_units": 3015
+        },
+        {
+          "batch_cap": 1,
+          "frames": null,
+          "height": 1344,
+          "loras": 0,
+          "n": 1,
+          "references": 0,
+          "steps": 28,
+          "width": 768,
+          "work_units": 3024
+        },
+        {
+          "batch_cap": 1,
+          "frames": null,
+          "height": 1344,
+          "loras": 0,
+          "n": 1,
+          "references": 0,
+          "steps": 30,
+          "width": 768,
+          "work_units": 3220
+        },
+        {
+          "batch_cap": 1,
+          "frames": null,
+          "height": 1344,
+          "loras": 0,
+          "n": 1,
+          "references": 0,
+          "steps": 40,
+          "width": 768,
+          "work_units": 4292
+        },
+        {
+          "batch_cap": 1,
+          "frames": null,
+          "height": 1344,
+          "loras": 0,
+          "n": 1,
+          "references": 0,
+          "steps": 50,
+          "width": 768,
+          "work_units": 5363
+        },
+        {
+          "batch_cap": 1,
+          "frames": null,
+          "height": 640,
+          "loras": 0,
+          "n": 1,
+          "references": 0,
+          "steps": 24,
+          "width": 1536,
+          "work_units": 3007
+        },
+        {
+          "batch_cap": 1,
+          "frames": null,
+          "height": 640,
+          "loras": 0,
+          "n": 1,
+          "references": 0,
+          "steps": 20,
+          "width": 1536,
+          "work_units": 3016
+        },
+        {
+          "batch_cap": 1,
+          "frames": null,
+          "height": 640,
+          "loras": 0,
+          "n": 1,
+          "references": 0,
+          "steps": 28,
+          "width": 1536,
+          "work_units": 3025
+        },
+        {
+          "batch_cap": 1,
+          "frames": null,
+          "height": 640,
+          "loras": 0,
+          "n": 1,
+          "references": 0,
+          "steps": 30,
+          "width": 1536,
+          "work_units": 3221
+        },
+        {
+          "batch_cap": 1,
+          "frames": null,
+          "height": 640,
+          "loras": 0,
+          "n": 1,
+          "references": 0,
+          "steps": 40,
+          "width": 1536,
+          "work_units": 4293
+        },
+        {
+          "batch_cap": 1,
+          "frames": null,
+          "height": 640,
+          "loras": 0,
+          "n": 1,
+          "references": 0,
+          "steps": 50,
+          "width": 1536,
+          "work_units": 5364
+        },
+        {
+          "batch_cap": 1,
+          "frames": null,
+          "height": 1536,
+          "loras": 0,
+          "n": 1,
+          "references": 0,
+          "steps": 24,
+          "width": 640,
+          "work_units": 3008
+        },
+        {
+          "batch_cap": 1,
+          "frames": null,
+          "height": 1536,
+          "loras": 0,
+          "n": 1,
+          "references": 0,
+          "steps": 20,
+          "width": 640,
+          "work_units": 3017
+        },
+        {
+          "batch_cap": 1,
+          "frames": null,
+          "height": 1536,
+          "loras": 0,
+          "n": 1,
+          "references": 0,
+          "steps": 28,
+          "width": 640,
+          "work_units": 3026
+        },
+        {
+          "batch_cap": 1,
+          "frames": null,
+          "height": 1536,
+          "loras": 0,
+          "n": 1,
+          "references": 0,
+          "steps": 30,
+          "width": 640,
+          "work_units": 3222
+        },
+        {
+          "batch_cap": 1,
+          "frames": null,
+          "height": 1536,
+          "loras": 0,
+          "n": 1,
+          "references": 0,
+          "steps": 40,
+          "width": 640,
+          "work_units": 4294
+        },
+        {
+          "batch_cap": 1,
+          "frames": null,
+          "height": 1536,
+          "loras": 0,
+          "n": 1,
+          "references": 0,
+          "steps": 50,
+          "width": 640,
+          "work_units": 5365
+        },
+        {
+          "batch_cap": 1,
+          "frames": null,
+          "height": 1024,
+          "loras": 0,
+          "n": 1,
+          "references": 0,
+          "steps": 24,
+          "width": 1536,
+          "work_units": 4500
+        },
+        {
+          "batch_cap": 1,
+          "frames": null,
+          "height": 1024,
+          "loras": 0,
+          "n": 1,
+          "references": 0,
+          "steps": 20,
+          "width": 1536,
+          "work_units": 4502
+        },
+        {
+          "batch_cap": 1,
+          "frames": null,
+          "height": 1024,
+          "loras": 0,
+          "n": 1,
+          "references": 0,
+          "steps": 28,
+          "width": 1536,
+          "work_units": 4504
+        },
+        {
+          "batch_cap": 1,
+          "frames": null,
+          "height": 1024,
+          "loras": 0,
+          "n": 1,
+          "references": 0,
+          "steps": 30,
+          "width": 1536,
+          "work_units": 4821
+        },
+        {
+          "batch_cap": 1,
+          "frames": null,
+          "height": 1024,
+          "loras": 0,
+          "n": 1,
+          "references": 0,
+          "steps": 40,
+          "width": 1536,
+          "work_units": 6429
+        },
+        {
+          "batch_cap": 1,
+          "frames": null,
+          "height": 1024,
+          "loras": 0,
+          "n": 1,
+          "references": 0,
+          "steps": 50,
+          "width": 1536,
+          "work_units": 8036
+        },
+        {
+          "batch_cap": 1,
+          "frames": null,
+          "height": 1536,
+          "loras": 0,
+          "n": 1,
+          "references": 0,
+          "steps": 24,
+          "width": 1024,
+          "work_units": 4501
+        },
+        {
+          "batch_cap": 1,
+          "frames": null,
+          "height": 1536,
+          "loras": 0,
+          "n": 1,
+          "references": 0,
+          "steps": 20,
+          "width": 1024,
+          "work_units": 4503
+        },
+        {
+          "batch_cap": 1,
+          "frames": null,
+          "height": 1536,
+          "loras": 0,
+          "n": 1,
+          "references": 0,
+          "steps": 28,
+          "width": 1024,
+          "work_units": 4505
+        },
+        {
+          "batch_cap": 1,
+          "frames": null,
+          "height": 1536,
+          "loras": 0,
+          "n": 1,
+          "references": 0,
+          "steps": 30,
+          "width": 1024,
+          "work_units": 4822
+        },
+        {
+          "batch_cap": 1,
+          "frames": null,
+          "height": 1536,
+          "loras": 0,
+          "n": 1,
+          "references": 0,
+          "steps": 40,
+          "width": 1024,
+          "work_units": 6430
+        },
+        {
+          "batch_cap": 1,
+          "frames": null,
+          "height": 1536,
+          "loras": 0,
+          "n": 1,
+          "references": 0,
+          "steps": 50,
+          "width": 1024,
+          "work_units": 8037
+        },
+        {
+          "batch_cap": 1,
+          "frames": null,
+          "height": 1536,
+          "loras": 0,
+          "n": 1,
+          "references": 0,
+          "steps": 24,
+          "width": 1536,
+          "work_units": 6750
+        },
+        {
+          "batch_cap": 1,
+          "frames": null,
+          "height": 1536,
+          "loras": 0,
+          "n": 1,
+          "references": 0,
+          "steps": 20,
+          "width": 1536,
+          "work_units": 6751
+        },
+        {
+          "batch_cap": 1,
+          "frames": null,
+          "height": 1536,
+          "loras": 0,
+          "n": 1,
+          "references": 0,
+          "steps": 28,
+          "width": 1536,
+          "work_units": 6752
+        },
+        {
+          "batch_cap": 1,
+          "frames": null,
+          "height": 1536,
+          "loras": 0,
+          "n": 1,
+          "references": 0,
+          "steps": 30,
+          "width": 1536,
+          "work_units": 7232
+        },
+        {
+          "batch_cap": 1,
+          "frames": null,
+          "height": 1536,
+          "loras": 0,
+          "n": 1,
+          "references": 0,
+          "steps": 40,
+          "width": 1536,
+          "work_units": 9643
+        },
+        {
+          "batch_cap": 1,
+          "frames": null,
+          "height": 1536,
+          "loras": 0,
+          "n": 1,
+          "references": 0,
+          "steps": 50,
+          "width": 1536,
+          "work_units": 12054
+        }
+      ],
+      "startup_lora_warmup": {
+        "enabled": false
+      },
+      "step_slot_thresholds": [
+        {
+          "hard_reject_min_fp_1e6": 1000000,
+          "metric_name": "den_crmse_step0",
+          "pass_max_fp_1e6": 1000,
+          "slot_index": 0
+        },
+        {
+          "hard_reject_min_fp_1e6": 1000000,
+          "metric_name": "den_crmse_step1",
+          "pass_max_fp_1e6": 1000,
+          "slot_index": 1
+        }
+      ],
+      "strength_milli": 750,
+      "vae_slicing": true,
+      "vae_tiling": true,
+      "weights_path": "/models/illustrious/Illustrious-XL-v2.0.safetensors",
+      "weights_sha256": "c2a1a3eaa13d4c107dc7e00c3fe830cab427aa026362740ea094745b3422a331",
+      "worker_model": "illustrious-xl"
+    }
+  }
+}
