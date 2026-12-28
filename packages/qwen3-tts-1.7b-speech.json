@@ -1,0 +1,184 @@
+{
+ "format": 1,
+ "id": "qwen3-tts-1.7b-speech",
+ "label": "Speech, Qwen3-TTS 1.7B CustomVoice",
+ "note": "Values that are neither in a registry nor in a manifest come from https://github.com/TrueOpen/gpu-node/blob/590b07079fe40507fa5b1bd023985cef2b2cea95/deploy/onboarding/support-table.json, a pull request that is not merged.",
+ "lifecycle": {
+  "state": "testnet",
+  "state_date": "2026-12-28",
+  "retire_on": null,
+  "retire_on_none": "No end date is set.",
+  "successor": null,
+  "successor_none": "No successor is planned.",
+  "on_replacement": null,
+  "on_replacement_unknown": "Not agreed yet: how long a node on a replaced profile version may keep serving."
+ },
+ "components": [
+  {
+   "id": "tts",
+   "role": "model",
+   "repo": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+   "revision": "0c0e3051f131929182e2c023b9537f8b1c68adfe",
+   "path_prefix": "",
+   "registered_files": [
+    "*"
+   ],
+   "extra_files": [],
+   "licence": {
+    "name": "apache-2.0",
+    "text_url": "https://www.apache.org/licenses/LICENSE-2.0",
+    "status": "unverified",
+    "sources": [
+     {
+      "url": "https://raw.githubusercontent.com/TrueOpen/public-model-registry/main/models/testnet/audio-qwen3tts-pro6000s/manifest.canonical.json",
+      "says": "apache-2.0",
+      "read_on": "2026-12-28"
+     },
+     {
+      "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice/blob/0c0e3051f131929182e2c023b9537f8b1c68adfe/README.md",
+      "says": "apache-2.0",
+      "read_on": "2026-12-28"
+     }
+    ],
+    "terms": null,
+    "terms_unknown": "Nobody has read the licence text for these files yet.",
+    "check": null,
+    "check_unknown": "Nobody has checked this licence yet."
+   }
+  }
+ ],
+ "engine": {
+  "name": "speech",
+  "publisher": null,
+  "publisher_unknown": "No engine package is published, so nobody is named as its publisher yet.",
+  "packages": null,
+  "packages_none": "No engine package is published. Until there is one, nobody outside can install this model.",
+  "on_withdrawal": null,
+  "on_withdrawal_unknown": "Not agreed yet: whether nodes finish their orders or stop at once when a package is withdrawn.",
+  "connection": {
+   "protocol": "mm7-loopback",
+   "link": "mutual_tls_tunnel",
+   "credentials": [
+    "loopback",
+    "api_key"
+   ],
+   "node_data_listener": false,
+   "health": {
+    "path": "/healthz",
+    "passes": "HTTP 200 with JSON where status is ok and hung is false."
+   }
+  },
+  "licences": [
+   {
+    "covers": "the engine and checking code of TrueOpen",
+    "licence": {
+     "name": null,
+     "name_unknown": "The engine code is not published and no licence for it is stated in public.",
+     "text_url": null,
+     "text_url_unknown": "See name.",
+     "status": "unverified",
+     "sources": [
+      {
+       "url": "https://github.com/TrueOpen/gpu-node/blob/590b07079fe40507fa5b1bd023985cef2b2cea95/deploy/onboarding/engines/README.md",
+       "says": "",
+       "read_on": "2026-12-28"
+      }
+     ],
+     "terms": null,
+     "terms_unknown": "There is no licence to read.",
+     "check": null,
+     "check_unknown": "Nobody has checked this licence yet.",
+     "note": "The page describes the engine package and states no licence."
+    }
+   }
+  ]
+ },
+ "needs": {
+  "os": "linux",
+  "arch": "x86_64",
+  "driver_min": "570.26",
+  "ram_gb": 32,
+  "disk_gb": 60,
+  "ram_disk_basis": "planned"
+ },
+ "variants": [
+  {
+   "id": "qwen3-tts-1.7b-speech",
+   "label": "Speech, Qwen3-TTS 1.7B CustomVoice",
+   "profile_kind": "speech_tts_v1",
+   "task_type": "SPEECH_GENERATION",
+   "input_media_types": [
+    "text/plain"
+   ],
+   "output_media_type": "audio/wav",
+   "max_opening_bytes": 4194304,
+   "limits": {
+    "max_units": 1024,
+    "max_frames": 3112
+   },
+   "note": "The support table says 50331648 for max_opening_bytes; the manifest is followed. The node program at the commit of the support table defines only the kind llm_text_v1, whatever the medium; which kind this model should have is to be confirmed."
+  }
+ ],
+ "cards": [
+  {
+   "id": "rtx-pro-6000-server",
+   "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "vram_mib": [
+    96000,
+    99500
+   ]
+  }
+ ],
+ "support": [
+  {
+   "card": "rtx-pro-6000-server",
+   "variant": "qwen3-tts-1.7b-speech",
+   "network": "trueopen-testnet-1",
+   "profile_version": 1,
+   "chain_model_id": "218266bf929cf58ba6108f17a208851f010df647ae5a251db9a4300607e1b21c",
+   "manifest_url": "https://raw.githubusercontent.com/TrueOpen/public-model-registry/main/models/testnet/audio-qwen3tts-pro6000s/manifest.canonical.json",
+   "manifest_sha256": "57fef0bf2a2958e86172caf833e7d70030fef5ab8b7e46fc7118afc49fe93519",
+   "registry_url": "https://raw.githubusercontent.com/TrueOpen/public-model-registry/main/models/testnet/audio-qwen3tts-pro6000s/registry.json",
+   "registry_sha256": "5595559a42b1960058616b87cfa7aac89d32a45b9e1bba00aa223a24007af1a7",
+   "registry_entry": "qwen3tts-1.7b-custom-pro6000s",
+   "env_class_id": "5cd22869000fcc50bf45f62f32be74e54356fd53157ebecd8396c8fef042403e",
+   "min_price_bid": 363637,
+   "cpu_model": null,
+   "cpu_model_none": "The registration names no CPU model.",
+   "registered": true,
+   "calibrated": true,
+   "cross_host_checked": false,
+   "onboarding": "ask_first",
+   "ask_first_reason": "Speech has not been compared across hosts on this card. Contact TrueOpen for that comparison before taking orders.",
+   "free_vram_mib": 7000,
+   "share_card": null,
+   "share_card_unknown": "No measurement next to another model is published. Treat it as no.",
+   "vram_peak_mib": 5430,
+   "vram_peak_method": null,
+   "vram_peak_method_unknown": "The support table gives the number without saying how it was measured.",
+   "cold_start_s": null,
+   "cold_start_s_unknown": "No measurement is published.",
+   "longest_order_s": null,
+   "longest_order_s_unknown": "No measurement is published."
+  }
+ ],
+ "safety": {
+  "required_components": null,
+  "required_components_unknown": "No public source says which safety models an outside node must run for this model.",
+  "removal_detected_by": null,
+  "removal_detected_by_unknown": "Not decided: how the network notices a node that leaves the safety models out."
+ },
+ "privacy": {
+  "input_encrypted": false,
+  "logs_without_content": null,
+  "logs_without_content_unknown": "Cannot be shown before an engine package is published.",
+  "telemetry_off": null,
+  "telemetry_off_unknown": "Cannot be shown before an engine package is published.",
+  "telemetry_env": {
+   "ORT_DISABLE_TELEMETRY": "1"
+  },
+  "note": "The environment class includes onnxruntime 1.32.0, which can report to its maker; this variable, set before it starts, turns that off: https://github.com/microsoft/onnxruntime/blob/main/docs/Privacy.md"
+ },
+ "self_test": null,
+ "self_test_unknown": "No fixed inputs with a pass mark are published for this model."
+}
