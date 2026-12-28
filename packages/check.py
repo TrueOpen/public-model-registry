@@ -54,7 +54,7 @@ class Field(NamedTuple):
     none_ok: bool = False                # may be null because there is no such thing
 
 
-BOOL, DATE = object(), object()
+BOOL, DATE, PAST, EVIDENCE = object(), object(), object(), object()  # PAST: a date that is not in the future
 SLUG = Text(r"[a-z0-9]+([._-][a-z0-9]+)*", "a lower-case name")
 SHA = Text(r"[0-9a-f]{64}", "64 lower-case hex digits")
 COMMIT = Text(r"[0-9a-f]{40}", "a full 40-digit commit")
@@ -63,12 +63,13 @@ VERSION = Text(r"\d+(\.\d+)+", "a version such as 570.26")
 MEDIA = Text(r"[a-z]+/[a-z0-9.+-]+", "a media type")
 TEXT = Text()
 
+PINNED_URL = re.compile(r"https://\S+/[0-9a-f]{40}(/\S*)?")
 PINNED = {"path": Field(TEXT), "sha256": Field(SHA)}
 LICENCE = {
     "name": Field(TEXT, "open"),
     "text_url": Field(URL, "open"),
     "status": Field(Choice(("unverified", "verified"))),
-    "sources": Field(Many({"url": Field(URL), "says": Field(Text(r".*", "a text")), "read_on": Field(DATE)})),
+    "sources": Field(Many({"url": Field(URL), "says": Field(Text(r".*", "a text"), "open"), "read_on": Field(PAST)})),
     "terms": Field({
         "commercial_use": Field(BOOL),
         "revenue_limit_usd": Field(Number(), "draft", True),
@@ -78,7 +79,7 @@ LICENCE = {
         "use_restrictions": Field(TEXT, "draft", True),
         "pass_on_restrictions": Field(BOOL),
     }, "open"),
-    "check": Field({"by": Field(TEXT), "on": Field(DATE), "conclusion": Field(TEXT)}, "open"),
+    "check": Field({"by": Field(TEXT), "on": Field(PAST), "conclusion": Field(TEXT), "evidence": Field(EVIDENCE, "open")}, "open"),
 }
 PACKAGE = {
     "format": Field(Number()),
@@ -86,7 +87,7 @@ PACKAGE = {
     "label": Field(TEXT),
     "lifecycle": Field({
         "state": Field(Choice(("draft", "testnet", "open", "retired"))),
-        "state_date": Field(DATE),
+        "state_date": Field(PAST),
         "retire_on": Field(DATE, "open", True),
         "successor": Field(SLUG, "open", True),
         "on_replacement": Field({
@@ -111,9 +112,10 @@ PACKAGE = {
             "version": Field(TEXT),
             "url": Field(URL),
             "sha256": Field(SHA),
-            "published_on": Field(DATE),
+            "published_on": Field(PAST),
             "env_class_ids": Field(Many(SHA), "testnet", True),
-            "withdrawn": Field({"on": Field(DATE), "reason": Field(TEXT)}, "draft", True),
+            "chain_model_ids": Field(Many(SHA), "testnet", True),
+            "withdrawn": Field({"on": Field(PAST), "reason": Field(TEXT)}, "draft", True),
         }), "open", True),
         "on_withdrawal": Field(Choice(("finish_then_stop", "stop_now")), "open"),
         "connection": Field({
@@ -164,7 +166,9 @@ PACKAGE = {
         "cpu_model": Field(TEXT, "open", True),
         "registered": Field(BOOL),
         "calibrated": Field(BOOL),
+        "calibrated_evidence": Field(EVIDENCE, "open", True),
         "cross_host_checked": Field(BOOL),
+        "cross_host_evidence": Field(EVIDENCE, "open", True),
         "onboarding": Field(Choice(("open", "ask_first"))),
         "ask_first_reason": Field(TEXT, "draft", True),
         "free_vram_mib": Field(Number(), "open"),
@@ -176,13 +180,14 @@ PACKAGE = {
     })),
     "safety": Field({
         "required_components": Field(Many(SLUG), "open", True),
-        "removal_detected_by": Field(TEXT, "open", True),
+        "removal_is_detected": Field(BOOL, "open", True),
     }),
     "privacy": Field({
         "input_encrypted": Field(BOOL, "testnet"),
         "logs_without_content": Field(BOOL, "open"),
         "telemetry_off": Field(BOOL, "open"),
         "telemetry_env": Field(Mapping(TEXT)),
+        "evidence": Field(EVIDENCE, "open"),
     }),
     "self_test": Field({
         "cases": Field(Many({
@@ -195,10 +200,13 @@ PACKAGE = {
     }, "open"),
 }
 
+# Where the files of a chain lie in this repository.
+NETWORKS = {"trueopen-testnet-1": ("models/testnet/",), "trueopen-localnet-1": ("models/devnet/", "models/registered/")}
+
 # How strict a state is. A retired package may keep the gaps a testnet one may have.
 STRICT = {"draft": 0, "testnet": 1, "retired": 1, "open": 2}
 CJK = re.compile("[\u2e80-\u9fff\uac00-\ud7af\uf900-\ufaff\uff00-\uffef]")
-MACHINE = re.compile(r"(?<![\w.])/(home|root|data|srv|opt|mnt|tmp|var)/|\b\d{1,3}(\.\d{1,3}){3}\b|\blocalhost\b|\.internal\b")
+MACHINE = re.compile(r"(?<![\w.])/(home|root|data|srv|opt|mnt|tmp|var|usr|etc)/|\b[0-9a-f]{1,4}(:[0-9a-f]{1,4})*::|\b\d{1,3}(\.\d{1,3}){3}\b|\blocalhost\b|\.internal\b")
 
 
 class Wrong(ValueError):
@@ -285,12 +293,22 @@ class Package:
         elif kind is BOOL:
             if type(value) is not bool:
                 self.shape(where, "must be true or false")
-        elif kind is DATE:
+        elif kind is DATE or kind is PAST:
             try:
                 if not isinstance(value, str) or datetime.date.fromisoformat(value).isoformat() != value:
                     raise ValueError
             except ValueError:
                 self.shape(where, "must be a date, YYYY-MM-DD")
+                return
+            # One day of slack: it may already be tomorrow where the file was written.
+            if kind is PAST and value > (datetime.date.today() + datetime.timedelta(days=1)).isoformat():
+                self.problem(where, f"is in the future: {value}")
+        elif kind is EVIDENCE:
+            if isinstance(value, dict) and set(value) == {"path", "sha256"}:
+                self.fields(value, PINNED, where)
+                self.guarded(self.local, where, value["path"], value["sha256"])
+            elif not isinstance(value, dict) or set(value) != {"url"} or not isinstance(value["url"], str) or not PINNED_URL.fullmatch(value["url"]):
+                self.shape(where, "must be a file of this repository (path, sha256) or an https address (url) pinned to a full commit")
         elif not isinstance(value, str) or not re.fullmatch(kind.pattern, value):
             self.shape(where, f"must be {kind.what}")
 
@@ -373,7 +391,12 @@ class Package:
         self.guarded(self.names)
         for where, licence in self.licences():
             self.guarded(self.licence, where, licence)
+        for i, item in enumerate(d["engine"]["licences"]):
+            terms = item["licence"]["terms"] if isinstance(item["licence"], dict) else None
+            if self.state == "open" and terms and not terms["redistribution"]:
+                self.problem(f"engine.licences[{i}].licence.terms.redistribution", "an open package needs it: the engine package is handed out")
         for i, component in enumerate(d["components"]):
+            self.guarded(self.own_page, f"components[{i}].licence.sources", component)
             if bool(component["registered_files"]) == bool(component["extra_files"]):
                 self.problem(f"components[{i}]", "needs either registered_files or extra_files")
         self.guarded(self.safety)
@@ -405,10 +428,15 @@ class Package:
             self.unique("self_test.cases.id", [c["id"] for c in d["self_test"]["cases"]])
         self.unique("support (card, variant, network, profile_version, cpu_model)",
                     [(r["card"], r["variant"], r["network"], r["profile_version"], r["cpu_model"]) for r in d["support"]])
+        for key in ("version", "sha256"):
+            self.unique(f"engine.packages.{key}", [p[key] for p in d["engine"]["packages"] or []])
+        dates = d["lifecycle"]
+        if dates["state"] != "retired" and dates["retire_on"] is not None and dates["retire_on"] <= dates["state_date"]:
+            self.problem("lifecycle.retire_on", f"must be later than state_date in state {dates['state']}")
         used = {r["card"] for r in d["support"]}
         for i, card in enumerate(d["cards"]):
-            if len(card["vram_mib"]) != 2 or card["vram_mib"][0] > card["vram_mib"][1]:
-                self.problem(f"cards[{i}].vram_mib", "must be [lowest, highest]")
+            if len(card["vram_mib"]) != 2 or not card["vram_mib"][0] <= card["vram_mib"][1] <= 1.1 * card["vram_mib"][0]:
+                self.problem(f"cards[{i}].vram_mib", "must be [lowest, highest], within 10 percent")
             if card["id"] not in used:
                 self.problem(f"cards[{i}]", "is used by no support row")
 
@@ -423,7 +451,7 @@ class Package:
             yield f"engine.licences[{i}].licence", item["licence"]
 
     def licence(self, where: str, licence: Dict[str, Any]) -> None:
-        said = sorted({s["says"] for s in licence["sources"]})
+        said = sorted({s["says"] for s in licence["sources"] if s["says"] is not None})
         if len(said) > 1:
             self.conflicts.append(f"{where}: the sources disagree: " + ", ".join(repr(s) for s in said))
         if licence["name"] is not None and licence["name"] not in said:
@@ -440,12 +468,22 @@ class Package:
             if licence["terms"] and not licence["terms"]["commercial_use"]:
                 self.problem(f"{where}.terms.commercial_use", "an open package needs it: nodes are paid for their work")
 
+    def own_page(self, where: str, component: Dict[str, Any]) -> None:
+        page = re.compile(rf"https://huggingface\.co/{re.escape(component['repo'])}/(blob|raw|resolve|tree)/{component['revision']}(/\S*)?")
+        if not any(page.fullmatch(s["url"]) for s in component["licence"]["sources"]):
+            self.problem(where, f"none is the page of {component['repo']} at the pinned revision")
+
     def safety(self) -> None:
         d = self.data
         required = d["safety"]["required_components"]
         have = {c["id"] for c in d["components"] if c["role"] == "safety"}
         if required is not None or have:
             self.same("safety.required_components", sorted(required or []), sorted(have), "list of components with the role safety")
+        visual = any(v["output_media_type"].startswith(("image/", "video/")) for v in d["variants"])
+        if visual and not have and (self.state == "open" or "required_components_none" in d["safety"]):
+            self.problem("safety.required_components", "a package that makes images or video needs a component with the role safety")
+        if required and ("removal_is_detected_none" in d["safety"] or self.state == "open" and d["safety"]["removal_is_detected"] is False):
+            self.problem("safety.removal_is_detected", "must be true where safety components are required")
 
     def self_test(self) -> None:
         test, variants = self.data["self_test"], [v["id"] for v in self.data["variants"]]
@@ -457,6 +495,9 @@ class Package:
                 self.problem(f"{where}.variant", f"no such variant: {case['variant']}")
             for j, pin in enumerate([case["request"], *case["inputs"]]):
                 self.local(where + (f".inputs[{j - 1}]" if j else ".request"), pin["path"], pin["sha256"])
+            for j, test_ in enumerate(case["pass_if"]):
+                if test_["op"] == "ge" and test_["value"] == 0:
+                    self.problem(f"{where}.pass_if[{j}]", "is always true")
         for name in variants:
             if name not in [c["variant"] for c in test["cases"]]:
                 self.problem("self_test", f"no case for variant {name}")
@@ -477,8 +518,10 @@ class Package:
                 self.problem(f"support[{i}].card", "an open package needs a named card in every row")
             if not row["calibrated"]:
                 self.problem(f"support[{i}].calibrated", "an open package needs every row calibrated")
-            if not any(row["env_class_id"] is None or row["env_class_id"] in (p["env_class_ids"] or []) for p in usable):
-                self.problem(f"support[{i}].env_class_id", "no engine package in use is built for it")
+            # A row without an environment class matches only a package that names its chain model.
+            key, value = ("chain_model_id", row["chain_model_id"]) if row["env_class_id"] is None else ("env_class_id", row["env_class_id"])
+            if not any(value in (p[key + "s"] or []) for p in usable):
+                self.problem(f"support[{i}].{key}", "no engine package in use names it")
 
     # -------------------------------------- a row against manifest and registry
 
@@ -496,6 +539,15 @@ class Package:
             self.problem(f"{where}.onboarding", "open needs the row calibrated and cross_host_checked")
         if self.state in ("testnet", "open") and not row["registered"]:
             self.problem(f"{where}.registered", f"must be true in state {self.state}")
+        for claim, evidence in (("calibrated", "calibrated_evidence"), ("cross_host_checked", "cross_host_evidence")):
+            if row[claim] == (evidence + "_none" in row):
+                self.problem(f"{where}.{evidence}", f"is _none exactly when {claim} is false")
+        folders = NETWORKS.get(row["network"])
+        if folders is None:
+            self.problem(f"{where}.network", f"must be one of {', '.join(NETWORKS)}")
+        for key in ("manifest_url", "registry_url"):
+            if folders and row[key] is not None and not row[key].startswith(tuple(RAW + f for f in folders)):
+                self.problem(f"{where}.{key}", f"is not under {' or '.join(folders)}, where the files of {row['network']} are")
         free, peak = row["free_vram_mib"], row["vram_peak_mib"]
         if free and peak and free < peak:
             self.problem(f"{where}.free_vram_mib", f"{free} is less than the measured peak of {peak}")
@@ -567,12 +619,13 @@ class Package:
         self.same("privacy.input_encrypted", self.data["privacy"]["input_encrypted"], m["profile_spec"]["require_encrypted"], f"manifest of {where}")
         source = m["source"]
         self.main_repo(where, source["repo_id"], source["revision"], "manifest")
-        said = [s["says"] for c in self.data["components"] if c["repo"] == source["repo_id"]
-                for s in c["licence"]["sources"] if s["url"] == row["manifest_url"]]
-        if not said:
-            self.problem(f"{where}.manifest_url", "its license_ref is missing from the licence sources of the components it registers")
-        for words in said:
-            self.same(f"licence source {row['manifest_url']}", words, m["metadata"]["license_ref"], "manifest")
+        for c in self.data["components"]:
+            if c["repo"] == source["repo_id"] and c["registered_files"]:
+                said = [s["says"] for s in c["licence"]["sources"] if s["url"] == row["manifest_url"]]
+                if not said:
+                    self.problem(f"component {c['id']}", f"its licence sources lack the license_ref of the manifest of {where}")
+                for words in said:
+                    self.same(f"component {c['id']}: licence source {row['manifest_url']}", words, m["metadata"]["license_ref"], "manifest")
         if variant:
             name = f"variant {variant['id']}"
             if variant["task_type"] not in m["profile_spec"]["task_types"]:
@@ -596,13 +649,18 @@ class Package:
                     self.problem(f"components[{i}].extra_files", f"{pin['path']} is registered for {where}; name it in registered_files")
 
     def against_limits(self, where: str, limits: Dict[str, int], entry: Optional[Dict[str, Any]], manifest: Dict[str, Any]) -> None:
-        for key, value in limits.items():
-            if entry is not None:
-                known = [s[key] for s in entry["specs"] if s.get(key) is not None]
-                theirs = max(known) if known else None
+        """Exactly the whole-number quantities of the registration, each with its largest value."""
+        specs = entry["specs"] if entry is not None else [{"context_length": manifest["model_config_summary"]["context_length"]}]
+        largest: Dict[str, int] = {}
+        for spec in specs:
+            for key, value in spec.items():
+                if type(value) is int:
+                    largest[key] = max(value, largest.get(key, value))
+        for key in sorted({*limits, *largest}):
+            if key not in limits:
+                self.problem(f"limits.{key}", f"is missing; the registration of {where} says {largest[key]}")
             else:
-                theirs = manifest["model_config_summary"].get(key)
-            self.same(f"limits.{key}", value, theirs, f"registration of {where} (largest value)")
+                self.same(f"limits.{key}", limits[key], largest.get(key), f"registration of {where} (largest value)")
 
     # ------------------------------------------------------------------ all
 

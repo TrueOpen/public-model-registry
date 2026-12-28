@@ -2,7 +2,7 @@
  "format": 1,
  "id": "wan2.2-i2v-a14b-video",
  "label": "Video, Wan 2.2 image-to-video A14B",
- "note": "Values that are neither in a registry nor in a manifest come from https://github.com/TrueOpen/gpu-node/blob/590b07079fe40507fa5b1bd023985cef2b2cea95/deploy/onboarding/support-table.json, a pull request that is not merged.",
+ "note": "Values that are neither in a registry nor in a manifest come from https://github.com/TrueOpen/gpu-node/blob/590b07079fe40507fa5b1bd023985cef2b2cea95/deploy/onboarding/support-table.json, a pull request that is not merged. The repository Comfy-Org/Wan_2.2_ComfyUI_Repackaged has been renamed to Comfy-Org/Wan-2.2; the old name, which is the registered one, leads to the same revision and files.",
  "lifecycle": {
   "state": "testnet",
   "state_date": "2026-12-28",
@@ -11,7 +11,7 @@
   "successor": null,
   "successor_none": "No successor is planned.",
   "on_replacement": null,
-  "on_replacement_unknown": "Not agreed yet: how long a node on a replaced profile version may keep serving."
+  "on_replacement_unknown": "Not fixed yet."
  },
  "components": [
   {
@@ -48,9 +48,9 @@
      }
     ],
     "terms": null,
-    "terms_unknown": "Nobody has read the licence text for these files yet.",
+    "terms_unknown": "Not recorded yet.",
     "check": null,
-    "check_unknown": "Nobody has checked this licence yet."
+    "check_unknown": "Not checked yet."
    }
   },
   {
@@ -87,9 +87,9 @@
      }
     ],
     "terms": null,
-    "terms_unknown": "Nobody has read the licence text for these files yet.",
+    "terms_unknown": "Not recorded yet.",
     "check": null,
-    "check_unknown": "Nobody has checked this licence yet.",
+    "check_unknown": "Not checked yet.",
     "note": "The licence page of the original text encoder was not compared."
    }
   },
@@ -127,9 +127,9 @@
      }
     ],
     "terms": null,
-    "terms_unknown": "Nobody has read the licence text for these files yet.",
+    "terms_unknown": "Not recorded yet.",
     "check": null,
-    "check_unknown": "Nobody has checked this licence yet."
+    "check_unknown": "Not checked yet."
    }
   },
   {
@@ -166,9 +166,9 @@
      }
     ],
     "terms": null,
-    "terms_unknown": "Nobody has read the licence text for these files yet.",
+    "terms_unknown": "Not recorded yet.",
     "check": null,
-    "check_unknown": "Nobody has checked this licence yet.",
+    "check_unknown": "Not checked yet.",
     "note": "Made by another publisher than the model; the original page was not compared with these files."
    }
   }
@@ -180,7 +180,7 @@
   "packages": null,
   "packages_none": "No engine package is published. Until there is one, nobody outside can install this model.",
   "on_withdrawal": null,
-  "on_withdrawal_unknown": "Not agreed yet: whether nodes finish their orders or stop at once when a package is withdrawn.",
+  "on_withdrawal_unknown": "Not fixed yet.",
   "connection": {
    "protocol": "ivc-service",
    "link": "plain_loopback",
@@ -208,9 +208,9 @@
       }
      ],
      "terms": null,
-     "terms_unknown": "There is no licence to read.",
+     "terms_unknown": "See name.",
      "check": null,
-     "check_unknown": "Nobody has checked this licence yet.",
+     "check_unknown": "Not checked yet.",
      "note": "The page describes the engine package and states no licence."
     }
    },
@@ -228,9 +228,9 @@
       }
      ],
      "terms": null,
-     "terms_unknown": "Nobody has read the licence text for these files yet.",
+     "terms_unknown": "Not recorded yet.",
      "check": null,
-     "check_unknown": "Nobody has checked this licence yet.",
+     "check_unknown": "Not checked yet.",
      "note": "Matters for handing out an engine package that contains it."
     }
    }
@@ -257,11 +257,15 @@
    "output_media_type": "video/mp4",
    "max_opening_bytes": 52428800,
    "limits": {
-    "width": 832,
-    "height": 480,
-    "frames": 81,
+    "batch_cap": 1,
     "fps": 16,
-    "steps": 6
+    "frames": 81,
+    "height": 480,
+    "loras": 0,
+    "references": 1,
+    "steps": 6,
+    "width": 832,
+    "work_units": 3428
    },
    "note": "The support table says 100663296 for max_opening_bytes; the manifest is followed. The node program at the commit of the support table defines only the kind llm_text_v1, whatever the medium; which kind this model should have is to be confirmed."
   },
@@ -277,11 +281,15 @@
    "output_media_type": "video/mp4",
    "max_opening_bytes": 100663296,
    "limits": {
-    "width": 1280,
-    "height": 720,
-    "frames": 81,
+    "batch_cap": 1,
     "fps": 16,
-    "steps": 4
+    "frames": 81,
+    "height": 720,
+    "loras": 0,
+    "references": 1,
+    "steps": 4,
+    "width": 1280,
+    "work_units": 4560
    },
    "note": "The node program at the commit of the support table defines only the kind llm_text_v1, whatever the medium; which kind this model should have is to be confirmed."
   }
@@ -314,7 +322,11 @@
    "cpu_model_none": "The registration names no CPU model.",
    "registered": true,
    "calibrated": true,
+   "calibrated_evidence": null,
+   "calibrated_evidence_unknown": "No public report is linked yet.",
    "cross_host_checked": true,
+   "cross_host_evidence": null,
+   "cross_host_evidence_unknown": "No public report is linked yet.",
    "onboarding": "open",
    "ask_first_reason": null,
    "ask_first_reason_none": "The check was compared across hosts of this card.",
@@ -346,7 +358,11 @@
    "cpu_model_none": "The registration names no CPU model.",
    "registered": true,
    "calibrated": true,
+   "calibrated_evidence": null,
+   "calibrated_evidence_unknown": "No public report is linked yet.",
    "cross_host_checked": true,
+   "cross_host_evidence": null,
+   "cross_host_evidence_unknown": "No public report is linked yet.",
    "onboarding": "open",
    "ask_first_reason": null,
    "ask_first_reason_none": "The check was compared across hosts of this card.",
@@ -364,9 +380,9 @@
  ],
  "safety": {
   "required_components": null,
-  "required_components_unknown": "No public source says which safety models an outside node must run for this model.",
-  "removal_detected_by": null,
-  "removal_detected_by_unknown": "Not decided: how the network notices a node that leaves the safety models out."
+  "required_components_unknown": "Not fixed yet.",
+  "removal_is_detected": null,
+  "removal_is_detected_unknown": "Not published yet."
  },
  "privacy": {
   "input_encrypted": false,
@@ -374,7 +390,9 @@
   "logs_without_content_unknown": "Cannot be shown before an engine package is published.",
   "telemetry_off": null,
   "telemetry_off_unknown": "Cannot be shown before an engine package is published.",
-  "telemetry_env": {}
+  "telemetry_env": {},
+  "evidence": null,
+  "evidence_unknown": "No engine package is published yet."
  },
  "self_test": null,
  "self_test_unknown": "No fixed inputs with a pass mark are published for this model."

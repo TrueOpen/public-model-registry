@@ -11,7 +11,7 @@
   "successor": null,
   "successor_none": "No successor is planned.",
   "on_replacement": null,
-  "on_replacement_unknown": "Not agreed yet: how long a node on a replaced profile version may keep serving."
+  "on_replacement_unknown": "Not fixed yet."
  },
  "components": [
   {
@@ -53,9 +53,9 @@
      }
     ],
     "terms": null,
-    "terms_unknown": "Nobody has read the licence text for these files yet.",
+    "terms_unknown": "Not recorded yet.",
     "check": null,
-    "check_unknown": "Nobody has checked this licence yet.",
+    "check_unknown": "Not checked yet.",
     "note": "The one file holds the denoiser, both text encoders and the VAE."
    }
   },
@@ -82,9 +82,9 @@
      }
     ],
     "terms": null,
-    "terms_unknown": "Nobody has read the licence text for these files yet.",
+    "terms_unknown": "Not recorded yet.",
     "check": null,
-    "check_unknown": "Nobody has checked this licence yet."
+    "check_unknown": "Not checked yet."
    }
   },
   {
@@ -120,9 +120,9 @@
      }
     ],
     "terms": null,
-    "terms_unknown": "Nobody has read the licence text for these files yet.",
+    "terms_unknown": "Not recorded yet.",
     "check": null,
-    "check_unknown": "Nobody has checked this licence yet."
+    "check_unknown": "Not checked yet."
    }
   },
   {
@@ -158,9 +158,9 @@
      }
     ],
     "terms": null,
-    "terms_unknown": "Nobody has read the licence text for these files yet.",
+    "terms_unknown": "Not recorded yet.",
     "check": null,
-    "check_unknown": "Nobody has checked this licence yet."
+    "check_unknown": "Not checked yet."
    }
   },
   {
@@ -196,9 +196,9 @@
      }
     ],
     "terms": null,
-    "terms_unknown": "Nobody has read the licence text for these files yet.",
+    "terms_unknown": "Not recorded yet.",
     "check": null,
-    "check_unknown": "Nobody has checked this licence yet."
+    "check_unknown": "Not checked yet."
    }
   }
  ],
@@ -209,7 +209,7 @@
   "packages": null,
   "packages_none": "No engine package is published. Until there is one, nobody outside can install this model.",
   "on_withdrawal": null,
-  "on_withdrawal_unknown": "Not agreed yet: whether nodes finish their orders or stop at once when a package is withdrawn.",
+  "on_withdrawal_unknown": "Not fixed yet.",
   "connection": {
    "protocol": "mm7-loopback",
    "link": "mutual_tls_tunnel",
@@ -240,9 +240,9 @@
       }
      ],
      "terms": null,
-     "terms_unknown": "There is no licence to read.",
+     "terms_unknown": "See name.",
      "check": null,
-     "check_unknown": "Nobody has checked this licence yet.",
+     "check_unknown": "Not checked yet.",
      "note": "The page describes the engine package and states no licence."
     }
    }
@@ -269,9 +269,14 @@
    "output_media_type": "image/png",
    "max_opening_bytes": 50331648,
    "limits": {
-    "width": 1536,
+    "batch_cap": 1,
     "height": 1536,
-    "steps": 50
+    "loras": 0,
+    "n": 1,
+    "references": 0,
+    "steps": 50,
+    "width": 1536,
+    "work_units": 12054
    },
    "note": "The node program at the commit of the support table defines only the kind llm_text_v1, whatever the medium; which kind this model should have is to be confirmed."
   }
@@ -311,7 +316,11 @@
    "cpu_model": "AMD EPYC 7443P 24-Core Processor",
    "registered": true,
    "calibrated": true,
+   "calibrated_evidence": null,
+   "calibrated_evidence_unknown": "No public report is linked yet.",
    "cross_host_checked": false,
+   "cross_host_evidence": null,
+   "cross_host_evidence_none": "Not compared across hosts.",
    "onboarding": "ask_first",
    "ask_first_reason": "Image checking currently depends on the CPU model: sampled orders are checked by seats on the same host as the engine, and seats are added by governance. Contact TrueOpen before taking orders, or an honest result may fail its check.",
    "free_vram_mib": 13000,
@@ -342,7 +351,11 @@
    "cpu_model": "Intel(R) Xeon(R) 6960P",
    "registered": true,
    "calibrated": true,
+   "calibrated_evidence": null,
+   "calibrated_evidence_unknown": "No public report is linked yet.",
    "cross_host_checked": false,
+   "cross_host_evidence": null,
+   "cross_host_evidence_none": "Not compared across hosts.",
    "onboarding": "ask_first",
    "ask_first_reason": "Image checking currently depends on the CPU model: sampled orders are checked by seats on the same host as the engine, and seats are added by governance. Contact TrueOpen before taking orders, or an honest result may fail its check.",
    "free_vram_mib": 13000,
@@ -373,7 +386,11 @@
    "cpu_model": "AMD EPYC Processor (with IBPB)",
    "registered": true,
    "calibrated": true,
+   "calibrated_evidence": null,
+   "calibrated_evidence_unknown": "No public report is linked yet.",
    "cross_host_checked": false,
+   "cross_host_evidence": null,
+   "cross_host_evidence_none": "Not compared across hosts.",
    "onboarding": "ask_first",
    "ask_first_reason": "Image checking currently depends on the CPU model: sampled orders are checked by seats on the same host as the engine, and seats are added by governance. Contact TrueOpen before taking orders, or an honest result may fail its check.",
    "free_vram_mib": 13000,
@@ -395,8 +412,8 @@
    "age-check",
    "nsfw-check"
   ],
-  "removal_detected_by": null,
-  "removal_detected_by_unknown": "Not decided: how the network notices a node that leaves the safety models out.",
+  "removal_is_detected": null,
+  "removal_is_detected_unknown": "Not published yet.",
   "note": "The support table lists these as extra files every image node downloads; that they are the safety models is read from what they do."
  },
  "privacy": {
@@ -405,7 +422,9 @@
   "logs_without_content_unknown": "Cannot be shown before an engine package is published.",
   "telemetry_off": null,
   "telemetry_off_unknown": "Cannot be shown before an engine package is published.",
-  "telemetry_env": {}
+  "telemetry_env": {},
+  "evidence": null,
+  "evidence_unknown": "No engine package is published yet."
  },
  "self_test": null,
  "self_test_unknown": "No fixed inputs with a pass mark are published for this model."
