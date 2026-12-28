@@ -479,7 +479,9 @@ class Package:
         have = {c["id"] for c in d["components"] if c["role"] == "safety"}
         if required is not None or have:
             self.same("safety.required_components", sorted(required or []), sorted(have), "list of components with the role safety")
-        visual = any(v["output_media_type"].startswith(("image/", "video/")) for v in d["variants"])
+        # The media type is only claimed here; the task type is compared with the manifest.
+        visual = any(v["output_media_type"].startswith(("image/", "video/")) or v["task_type"].startswith(("IMAGE_", "VIDEO_"))
+                     for v in d["variants"])
         if visual and not have and (self.state == "open" or "required_components_none" in d["safety"]):
             self.problem("safety.required_components", "a package that makes images or video needs a component with the role safety")
         if required and ("removal_is_detected_none" in d["safety"] or self.state == "open" and d["safety"]["removal_is_detected"] is False):
