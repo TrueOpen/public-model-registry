@@ -1,6 +1,7 @@
 """python3 -m unittest discover -s packages/tests"""
 import contextlib
 import copy
+import datetime
 import hashlib
 import io
 import json
@@ -15,9 +16,10 @@ sys.path.insert(0, str(HERE.parent))
 import check  # noqa: E402
 
 REPO = HERE.parent.parent
-DAY = "2030-01-02"
+DAY = "2026-01-02"
 NEW = "models/testnet/dream-video/"
 CARD = "NVIDIA RTX PRO 6000 Blackwell Server Edition"
+PINNED = {"url": "https://example.org/reports/" + "a" * 40 + "/report.md"}
 
 
 def sha(raw):
@@ -37,7 +39,7 @@ def licence(name, sources):
     return {"name": name, "text_url": "https://example.org/licence", "status": "verified", "sources": sources,
             "terms": {"commercial_use": True, "revenue_limit_usd": 10000000, "forbidden_regions": ["Atlantis"], "redistribution": False,
                       "attribution": True, "use_restrictions": "No use against the law.", "pass_on_restrictions": True},
-            "check": {"by": "A. Reviewer", "on": DAY, "conclusion": "Read the text; the page and the registration agree."}}
+            "check": {"by": "A. Reviewer", "on": DAY, "conclusion": "Read the text; the page and the registration agree.", "evidence": copy_of(PINNED)}}
 
 
 def dream(entry="dream-720p", gpu=CARD, cpu=None):
@@ -62,7 +64,10 @@ def dream(entry="dream-720p", gpu=CARD, cpu=None):
 
 def package():
     """A new model with an engine and a connection that no existing package has, ready to be opened."""
-    page = {"url": "https://huggingface.co/dream-lab/Dream-3", "says": "dream-1.0", "read_on": DAY}
+    page = {"url": f"https://huggingface.co/dream-lab/Dream-3/blob/{'d' * 40}/README.md", "says": "dream-1.0", "read_on": DAY}
+    check_page = {"url": f"https://huggingface.co/dream-lab/frame-check/raw/{'e' * 40}/README.md", "says": "mit", "read_on": DAY}
+    code = {"covers": "dream-server", "licence": licence("mit", [{"url": "https://example.org/dream-server", "says": "mit", "read_on": DAY}])}
+    code["licence"]["terms"]["redistribution"] = True
     chain = {"url": check.RAW + NEW + "manifest.json", "says": "dream-1.0", "read_on": DAY}
     return copy_of({
         "format": 1, "id": "dream-3-video", "label": "Video, Dream 3",
@@ -74,31 +79,31 @@ def package():
             {"id": "text", "role": "text_encoder", "repo": "dream-lab/Dream-3", "revision": "d" * 40, "path_prefix": "", "registered_files": ["text/encoder.safetensors"], "extra_files": [],
              "licence": licence("dream-1.0", [page, chain])},
             {"id": "frame-check", "role": "safety", "repo": "dream-lab/frame-check", "revision": "e" * 40, "path_prefix": "onnx/", "registered_files": [],
-             "extra_files": [{"path": "model.onnx", "sha256": h("safety")}], "licence": licence("mit", [{**page, "says": "mit"}])}],
+             "extra_files": [{"path": "model.onnx", "sha256": h("safety")}], "licence": licence("mit", [check_page])}],
         "engine": {
             "name": "dream-server", "publisher": "Dream Lab",
             "packages": [
-                {"version": "1.0", "url": "https://example.org/dream-1.0.tar.gz", "sha256": h("engine 1.0"), "published_on": DAY, "env_class_ids": [h("env" + CARD)],
+                {"version": "1.0", "url": "https://example.org/dream-1.0.tar.gz", "sha256": h("engine 1.0"), "published_on": DAY, "env_class_ids": [h("env" + CARD)], "chain_model_ids": None, "chain_model_ids_none": "Built for an environment class.",
                  "withdrawn": {"on": DAY, "reason": "Leaked memory."}},
-                {"version": "1.1", "url": "https://example.org/dream-1.1.tar.gz", "sha256": h("engine 1.1"), "published_on": DAY, "env_class_ids": [h("env" + CARD)],
+                {"version": "1.1", "url": "https://example.org/dream-1.1.tar.gz", "sha256": h("engine 1.1"), "published_on": DAY, "env_class_ids": [h("env" + CARD)], "chain_model_ids": None, "chain_model_ids_none": "Built for an environment class.",
                  "withdrawn": None, "withdrawn_none": "In use."}],
             "on_withdrawal": "stop_now",
             "connection": {"protocol": "dream-jobs-v2", "link": "plain_loopback", "credentials": ["dream_token"], "node_data_listener": False,
                            "health": {"path": "/status?full=1", "passes": "HTTP 200 with ready true."}},
-            "licences": [{"covers": "dream-server", "licence": licence("mit", [{**page, "says": "mit"}])}]},
+            "licences": [code]},
         "needs": {"os": "linux", "arch": "x86_64", "driver_min": "580.65", "ram_gb": 64, "disk_gb": 90, "ram_disk_basis": "measured"},
         "variants": [{"id": "dream-3-720p", "label": "Dream 3, 720p", "profile_kind": "video_v9", "task_type": "VIDEO_GENERATION", "input_media_types": ["text/plain", "audio/wav"],
-                      "output_media_type": "video/webm", "max_opening_bytes": 3000, "limits": {"width": 1280, "steps": 30}}],
+                      "output_media_type": "video/webm", "max_opening_bytes": 3000, "limits": {"width": 1280, "height": 704, "frames": 121, "fps": 24, "steps": 30}}],
         "cards": [{"id": "rtx-pro-6000-server", "gpu_name": CARD, "vram_mib": [96000, 99500]}],
         "support": [{
             "card": "rtx-pro-6000-server", "variant": "dream-3-720p", "network": "trueopen-testnet-1", "profile_version": 1, "chain_model_id": h("chain" + CARD),
             "manifest_url": check.RAW + NEW + "manifest.json", "manifest_sha256": "", "registry_url": check.RAW + NEW + "registry.json", "registry_sha256": "",
             "registry_entry": "dream-720p", "env_class_id": h("env" + CARD), "min_price_bid": 5000, "cpu_model": None, "cpu_model_none": "Not bound to a CPU.",
-            "registered": True, "calibrated": True, "cross_host_checked": True, "onboarding": "open", "ask_first_reason": None, "ask_first_reason_none": "Open.",
+            "registered": True, "calibrated": True, "calibrated_evidence": {"path": "packages/evidence/dream.md", "sha256": h("report")}, "cross_host_checked": True, "cross_host_evidence": PINNED, "onboarding": "open", "ask_first_reason": None, "ask_first_reason_none": "Open.",
             "free_vram_mib": 60000, "share_card": False, "vram_peak_mib": 52000, "vram_peak_method": "nvidia-smi every 0.2 s over 20 orders of the largest size",
             "cold_start_s": 90, "longest_order_s": 400}],
-        "safety": {"required_components": ["frame-check"], "removal_detected_by": "The result carries the score of the check."},
-        "privacy": {"input_encrypted": False, "logs_without_content": True, "telemetry_off": True, "telemetry_env": {"DREAM_TELEMETRY": "0"}},
+        "safety": {"required_components": ["frame-check"], "removal_is_detected": True},
+        "privacy": {"input_encrypted": False, "logs_without_content": True, "telemetry_off": True, "telemetry_env": {"DREAM_TELEMETRY": "0"}, "evidence": PINNED},
         "self_test": {"cases": [{"id": "boat", "variant": "dream-3-720p", "request": {"path": "packages/selftest/boat.json", "sha256": h("boat")},
                                  "inputs": [{"path": "packages/selftest/sound.wav", "sha256": h("sound")}], "pass_if": [{"measure": "seconds", "op": "le", "value": 400}]}]}})
 
@@ -114,6 +119,7 @@ class Repo(unittest.TestCase):
         self.p = package()
         self.write("packages/selftest/boat.json", b"boat")
         self.write("packages/selftest/sound.wav", b"sound")
+        self.write("packages/evidence/dream.md", b"report")
 
     def write(self, name, raw):
         path = self.root / name
@@ -162,6 +168,13 @@ def get(value, path):
     return value
 
 
+def missing(holder, key, why="Because.", end="_none"):
+    """Makes a value null, with a reason."""
+    for old in ("_none", "_unknown"):
+        holder.pop(key + old, None)
+    holder.update({key: None, key + end: why})
+
+
 def objects(value, path=()):
     if isinstance(value, dict):
         yield path
@@ -184,7 +197,7 @@ class NewModels(Repo):
         self.p["support"].append(row)
         for c in self.p["components"][:2]:
             c["licence"]["sources"].append({"url": row["manifest_url"], "says": "dream-1.0", "read_on": DAY})
-        self.broken("support[1].env_class_id: no engine package in use is built for it")
+        self.broken("support[1].env_class_id: no engine package in use names it")
         self.p["engine"]["packages"][1]["env_class_ids"].append(h("env" + gpu))
         self.clean()
 
@@ -200,8 +213,8 @@ class NewModels(Repo):
         registry["env_class"]["gpu"]["name"], registry["env_class_id"] = gpu, h("max-q")
         manifest["ivc_registry"]["env_class_id"], manifest["identity"]["model_id"] = h("max-q"), "0x" + h("chain max-q")
         row = {**copy.deepcopy(p["support"][0]), "card": "rtx-pro-6000-max-q", "env_class_id": h("max-q"), "chain_model_id": h("chain max-q"),
-               "cross_host_checked": False, "onboarding": "ask_first", "ask_first_reason": "Not compared across hosts yet."}
-        del row["ask_first_reason_none"]
+               "cross_host_checked": False, "cross_host_evidence": None, "cross_host_evidence_none": "Not compared.", "onboarding": "ask_first", "ask_first_reason": "Not compared across hosts yet."}
+        del row["ask_first_reason_none"], row["cross_host_evidence_unknown"]
         self.pin(row, "models/testnet/video-max-q/", registry, manifest)
         p["cards"].append({"id": "rtx-pro-6000-max-q", "gpu_name": gpu, "vram_mib": [96000, 99500]})
         p["support"].append(row)
@@ -214,12 +227,12 @@ class NewModels(Repo):
         self.p["lifecycle"]["state"] = "draft"
         row = self.p["support"][0]
         for key in ("profile_version", "chain_model_id", "manifest_url", "manifest_sha256", "registry_url", "registry_sha256", "registry_entry", "env_class_id", "min_price_bid"):
-            row[key], row[key + "_unknown"] = None, "Not registered yet."
+            missing(row, key, end="_unknown")
         row["registered"] = False
         result = self.run_check(pin=False)
         self.clean(result)
         self.assertEqual(len(result.unknowns), 9)
-        for key, value in (("manifest_url", check.RAW + "x.json"), ("manifest_sha256", h("x"))):
+        for key, value in (("manifest_url", check.RAW + NEW + "x.json"), ("manifest_sha256", h("x"))):
             before = copy.deepcopy(self.p)
             row[key] = value
             del row[key + "_unknown"]
@@ -238,9 +251,16 @@ class NewModels(Repo):
             self.p["cards"].append({**card, "id": "other", "gpu_name": "Another card"})
             self.p["variants"][0]["limits"] = {"context_length": 0}
             for item in self.p["engine"]["packages"]:
-                item.update(env_class_ids=None, env_class_ids_none="The registration has no environment class.")
+                item.update(env_class_ids=None, env_class_ids_none="The registration has no environment class.", chain_model_ids=[row["chain_model_id"]])
+                del item["chain_model_ids_none"]
         bare()
         self.clean(self.run_check(pin=False))
+        for ids in ([h("another model")], None):
+            self.p["engine"]["packages"][1]["chain_model_ids"] = ids
+            self.p["engine"]["packages"][1].update({} if ids else {"chain_model_ids_none": "Forgotten."})
+            self.broken("support[0].chain_model_id: no engine package in use names it", "support[1].chain_model_id: no engine package", pin=False)
+        self.fresh()
+        bare()
         self.p["variants"][0]["limits"] = {"context_length": 4096}
         self.broken("limits.context_length: is 4096, but the registration of support[0] (largest value) says 0", "registration of support[1]", pin=False)
         self.fresh()
@@ -324,20 +344,24 @@ D, T, O, NEVER = "draft", "testnet", "open", None
 MAY_BE_NULL = {
     "lifecycle.retire_on": (O, True), "lifecycle.successor": (O, True), "lifecycle.on_replacement": (O, False),
     "components.0.licence.name": (O, False), "components.0.licence.text_url": (O, False), "components.0.licence.terms": (O, False), "components.0.licence.check": (O, False),
-    "components.0.licence.terms.revenue_limit_usd": (D, True), "components.0.licence.terms.use_restrictions": (D, True),
-    "engine.publisher": (O, False), "engine.packages": (O, True), "engine.packages.1.env_class_ids": (T, True), "engine.packages.1.withdrawn": (D, True),
+    "components.0.licence.check.evidence": (O, False), "components.0.licence.sources.0.says": (O, False), "components.0.licence.terms.revenue_limit_usd": (D, True), "components.0.licence.terms.use_restrictions": (D, True),
+    "engine.publisher": (O, False), "engine.packages": (O, True), "engine.packages.1.env_class_ids": (T, True), "engine.packages.1.chain_model_ids": (T, True), "engine.packages.1.withdrawn": (D, True),
     "engine.on_withdrawal": (O, False), "engine.connection.link": (O, False), "engine.connection.credentials": (O, False),
     "engine.connection.node_data_listener": (O, False), "engine.connection.health": (O, False),
     "needs.driver_min": (O, False), "needs.ram_gb": (O, False), "needs.disk_gb": (O, False), "needs.ram_disk_basis": (O, False),
     "variants.0.profile_kind": (T, False), "variants.0.max_opening_bytes": (T, False), "variants.0.limits": (O, False),
     "support.0.card": (D, True), "support.0.profile_version": (T, False), "support.0.chain_model_id": (T, False), "support.0.manifest_url": (T, False),
     "support.0.manifest_sha256": (T, False), "support.0.registry_url": (T, True), "support.0.registry_sha256": (T, True), "support.0.registry_entry": (T, True),
-    "support.0.env_class_id": (T, True), "support.0.min_price_bid": (T, False), "support.0.cpu_model": (O, True), "support.0.ask_first_reason": (D, True),
+    "support.0.env_class_id": (T, True), "support.0.min_price_bid": (T, False), "support.0.calibrated_evidence": (O, True), "support.0.cross_host_evidence": (O, True), "support.0.cpu_model": (O, True), "support.0.ask_first_reason": (D, True),
     "support.0.free_vram_mib": (O, False), "support.0.share_card": (NEVER, False), "support.0.vram_peak_mib": (O, False), "support.0.vram_peak_method": (O, False),
     "support.0.cold_start_s": (O, False), "support.0.longest_order_s": (O, False),
-    "safety.required_components": (O, True), "safety.removal_detected_by": (O, True),
-    "privacy.input_encrypted": (T, False), "privacy.logs_without_content": (O, False), "privacy.telemetry_off": (O, False), "self_test": (O, False),
+    "safety.required_components": (O, True), "safety.removal_is_detected": (O, True),
+    "privacy.input_encrypted": (T, False), "privacy.logs_without_content": (O, False), "privacy.telemetry_off": (O, False), "privacy.evidence": (O, False), "self_test": (O, False),
 }
+
+
+# Objects whose keys are not fields of the format; evidence has tests of its own.
+FREE_FORM = (("limits",), ("telemetry_env",), ("evidence",), ("calibrated_evidence",), ("cross_host_evidence",))
 
 
 class Fields(Repo):
@@ -355,7 +379,7 @@ class Fields(Repo):
     def paths(self):
         for path in list(objects(self.p)):
             for key in get(self.p, path):
-                if path[-1:] not in (("limits",), ("telemetry_env",)) and not key.endswith("_none"):
+                if path[-1:] not in FREE_FORM and not key.endswith("_none"):
                     yield path + (key,)
 
     def test_every_field_is_required(self):
@@ -368,7 +392,7 @@ class Fields(Repo):
     def test_when_a_value_may_be_unknown_or_none(self):
         order = [D, T, O]
         for path in list(self.paths()):
-            name = ".".join(map(str, path)).replace("components.1.", "components.0.").replace("components.2.", "components.0.").replace("engine.licences.0.", "components.0.").replace("packages.0.", "packages.1.")
+            name = ".".join(map(str, path)).replace("components.1.", "components.0.").replace("components.2.", "components.0.").replace("engine.licences.0.", "components.0.").replace("packages.0.", "packages.1.").replace("sources.1.", "sources.0.")
             known_from, none_ok = MAY_BE_NULL.get(name, (D, False))
             for state in (*order, "retired"):
                 strict = T if state == "retired" else state
@@ -396,7 +420,7 @@ class Fields(Repo):
 
     def test_unknown_fields(self):
         for path in list(objects(self.p)):
-            if path[-1:] in (("limits",), ("telemetry_env",)):
+            if path[-1:] in FREE_FORM:
                 continue
             before = copy.deepcopy(self.p)
             get(self.p, path)["surprise"] = 1
@@ -438,7 +462,7 @@ class Fields(Repo):
             (*c, "extra_files"): [[{"path": "a", "sha256": "0x12"}]],
             (*c, "licence", "status"): ["ok"], (*c, "licence", "text_url"): ["http://example.org", "https://"], (*c, "licence", "sources"): [[]],
             (*c, "licence", "terms", "revenue_limit_usd"): [0],
-            (*e, "packages"): [[]], (*e, "packages", 0, "url"): ["file:///x", "http://example.org/x"], (*e, "packages", 0, "sha256"): ["A" * 64], (*e, "packages", 0, "env_class_ids"): [[], ["x"]],
+            (*e, "packages"): [[]], (*e, "packages", 0, "url"): ["file:///x", "http://example.org/x"], (*e, "packages", 0, "sha256"): ["A" * 64], (*e, "packages", 0, "env_class_ids"): [[], ["x"]], (*e, "packages", 0, "chain_model_ids"): [[], ["x"]], (*c, "licence", "sources", 0, "says"): ["a\nb"],
             (*e, "on_withdrawal"): ["ignore"], (*e, "connection", "link"): ["socket"], (*e, "connection", "credentials"): [["../key"]], (*e, "connection", "health", "path"): ["status"],
             (*e, "licences"): [[]], ("needs", "os"): ["windows"], ("needs", "arch"): ["riscv"], ("needs", "driver_min"): ["580", "v580.1"], ("needs", "ram_disk_basis"): ["guess"], ("needs", "disk_gb"): [0],
             ("variants",): [[]], ("variants", 0, "task_type"): ["video"], ("variants", 0, "output_media_type"): ["mp4"], ("variants", 0, "input_media_types"): [[]],
@@ -450,6 +474,7 @@ class Fields(Repo):
                 before = copy.deepcopy(self.p)
                 self.assertNotEqual(get(self.p, path), wrong)
                 put(self.p, path, wrong)
+                get(self.p, path[:-1]).pop(path[-1] + "_none", None)
                 self.assertEqual(len(self.shape().problems), 1, (path, wrong, self.shape().problems))
                 self.p = before
 
@@ -490,6 +515,68 @@ class Fields(Repo):
             check.Package(self.root, self.root).guarded(lambda: {}["x"])
 
 
+class ReviewedCases(Repo):
+    """Ways to reach the state open that a reviewer found, and what each gives now."""
+
+    def test_refused(self):
+        def drop_safety(p):
+            p["components"] = [c for c in p["components"] if c["role"] != "safety"]
+            missing(p["safety"], "required_components", "not needed")
+            missing(p["safety"], "removal_is_detected")
+
+        def rename_safety(p):
+            p["components"][2]["role"] = "other"
+            missing(p["safety"], "required_components", "not needed")
+            missing(p["safety"], "removal_is_detected")
+
+        def past(p):
+            p["lifecycle"]["retire_on"] = "2001-01-01"
+            del p["lifecycle"]["retire_on_none"]
+
+        def without_page(p):
+            for c in p["components"][:2]:
+                c["licence"]["sources"] = [s for s in c["licence"]["sources"] if "huggingface" not in s["url"]]
+        for change, expected in (
+                (lambda p: p["variants"][0].update(limits={}), "limits.width: is missing"),
+                (lambda p: p["variants"][0].update(limits={"width": 1280}), "limits.steps: is missing"),
+                (lambda p: missing(p["safety"], "removal_is_detected", "not detected"), "safety.removal_is_detected: must be true"),
+                (drop_safety, "needs a component with the role safety"), (rename_safety, "needs a component with the role safety"),
+                (lambda p: put(p, ("engine", "licences", 0, "licence", "terms", "redistribution"), False), "redistribution: an open package needs it"),
+                (past, "lifecycle.retire_on: must be later"), (without_page, "none is the page of dream-lab/Dream-3"),
+                (lambda p: put(p, ("self_test", "cases", 0, "pass_if"), [{"measure": "seconds", "op": "ge", "value": 0}]), "is always true"),
+                (lambda p: put(p, ("support", 0, "network"), "trueopen-mainnet-1"), "support[0].network: must be one of"),
+                (lambda p: put(p, ("cards", 0, "vram_mib"), [1, 99999999]), "cards[0].vram_mib: must be"),
+                (lambda p: put(p, ("components", 0, "licence", "check", "on"), "2999-01-01"), "is in the future"),
+                (lambda p: put(p, ("engine", "packages", 0, "version"), "1.1"), "engine.packages.version: appears more than once"),
+                (lambda p: put(p, ("engine", "packages", 1, "sha256"), p["engine"]["packages"][0]["sha256"]), "engine.packages.sha256: appears more than once"),
+                (lambda p: p.update(note="works in /usr/share and /etc/ssl, fe80::1"), "looks like an address or path of a machine"),
+                (lambda p: put(p, ("engine", "packages", 1, "url"), "http://x"), "must be an https address")):
+            self.fresh()
+            change(self.p)
+            found = self.run_check().problems
+            self.assertTrue(found and all(expected in x or "limits." in x for x in found), (expected, found))
+            self.assertTrue(any(expected in x for x in found), (expected, found))
+
+    def test_accepted_and_left_to_the_review(self):
+        """The README says so: the checker cannot judge these."""
+        self.p["engine"]["licences"][0]["covers"] = "a logo"
+        self.clean()
+        self.fresh()
+        self.p["engine"]["packages"][1]["url"] = "https://example.org/latest"  # its content is fixed by the SHA-256
+        self.clean()
+        self.fresh()
+        self.p["note"] = "port 18464, price 3 USD"
+        self.clean()
+
+    def test_an_empty_licence_on_the_chain_stays_visible(self):
+        self.manifest["metadata"]["license_ref"] = ""
+        for c in self.p["components"][:2]:
+            c["licence"]["sources"][1]["says"] = ""
+        result = self.run_check()
+        self.clean(result)
+        self.assertEqual(result.conflicts, [f"components[{i}].licence: the sources disagree: '', 'dream-1.0'" for i in (0, 1)])
+
+
 class Rules(Repo):
     """Each rule broken once. Nothing but the expected problem may be reported."""
 
@@ -509,17 +596,115 @@ class Rules(Repo):
         self.broken("support (card, variant, network, profile_version, cpu_model): appears more than once")
 
     def test_cards(self):
-        self.p["cards"].append({"id": "spare", "gpu_name": "Spare", "vram_mib": [1, 2]})
+        self.p["cards"].append({"id": "spare", "gpu_name": "Spare", "vram_mib": [10, 11]})
         self.broken("cards[1]: is used by no support row")
         self.fresh()
-        self.p["cards"][0]["vram_mib"] = [96000, 97000, 99500]
-        self.broken("cards[0].vram_mib: must be [lowest, highest]")
+        for wrong in ([96000, 97000, 99500], [90910, 100002]):
+            self.p["cards"][0]["vram_mib"] = wrong
+            self.broken("cards[0].vram_mib: must be [lowest, highest], within 10 percent")
         self.registry["env_class"]["hardware"]["total_vram_mib_range"] = [97000, 97000]
         self.p["cards"][0]["vram_mib"] = [97000, 97000]
         self.clean()
         self.fresh()
         self.p["cards"][0]["vram_mib"] = [99500, 96000]
         self.broken("cards[0].vram_mib: must be [lowest, highest]", "support[0].card: has [99500, 96000] MiB")
+
+    def test_the_page_of_the_component(self):
+        """A conflict cannot be removed by removing the source that disagrees."""
+        source = self.p["components"][0]["licence"]["sources"][0]
+        for url in ("https://huggingface.co/dream-lab/Dream-3", "https://huggingface.co/dream-lab/Dream-3/blob/main/README.md", f"https://huggingface.co/dream-lab/Dream/blob/{'d' * 40}/README.md",
+                    f"https://example.org/dream-lab/Dream-3/blob/{'d' * 40}/README.md", f"https://huggingface.co/dream-lab/Dream-3/blob/{'f' * 40}/README.md", f"https://huggingface.co/dream-lab/Dream-3/blob/{'d' * 40}0"):
+            source["url"] = url
+            self.broken("components[0].licence.sources: none is the page of dream-lab/Dream-3 at the pinned revision")
+        source["url"] = f"https://huggingface.co/dream-lab/Dream-3/tree/{'d' * 40}"
+        self.clean()
+        missing(source, "says", "Not readable.", "_unknown")
+        self.broken("components[0].licence.sources[0].says: must be known in state open")
+        self.p["lifecycle"]["state"] = "testnet"
+        self.clean()
+
+    def test_evidence(self):
+        def places():
+            row, privacy = self.p["support"][0], self.p["privacy"]
+            return [("support[0].calibrated_evidence", row, "calibrated_evidence"), ("support[0].cross_host_evidence", row, "cross_host_evidence"), ("privacy.evidence", privacy, "evidence"),
+                    ("components[0].licence.check.evidence", self.p["components"][0]["licence"]["check"], "evidence")]
+        for i, (where, holder, key) in enumerate(places()):
+            self.fresh()
+            where, holder, key = places()[i]
+            missing(holder, key, "Not linked.", "_unknown")
+            self.broken(where + ": must be known in state open")
+            self.p["lifecycle"]["state"] = "testnet"
+            self.clean()
+            self.p["lifecycle"]["state"] = "open"
+            del holder[key + "_unknown"]
+            for wrong in ("see the report", {}, {"url": "https://example.org/report"}, {"url": "https://example.org/" + "a" * 39}, {"url": "https://example.org/" + "a" * 41},
+                          {"url": "http://example.org/" + "a" * 40}, {"url": 3}, {"path": "x"}, {**PINNED, "path": "x"}):
+                holder[key] = wrong
+                self.broken(where + ": must be a file of this repository (path, sha256) or an https address (url) pinned to a full commit")
+            holder[key] = {"path": "packages/evidence/none.md", "sha256": h("report")}
+            self.broken(where + ": no such file")
+            holder[key] = {"path": "packages/evidence/dream.md", "sha256": h("other")}
+            self.broken(where + ": sha256 of")
+            holder[key] = {"path": 1, "sha256": "x"}
+            self.assertIn(where + ".sha256: must be 64 lower-case hex digits", self.run_check().problems)
+        for claim, key in (("calibrated", "calibrated_evidence"), ("cross_host_checked", "cross_host_evidence")):
+            self.fresh()
+            self.p["lifecycle"]["state"] = "testnet"
+            row = self.p["support"][0]
+            missing(row, key)
+            self.broken(f"support[0].{key}: is _none exactly when {claim} is false")
+            row.update(onboarding="ask_first", ask_first_reason="Ask.", **{claim: False})
+            del row["ask_first_reason_none"]
+            self.clean()
+            del row[key + "_none"]
+            row[key] = PINNED
+            self.broken(f"support[0].{key}: is _none exactly when {claim} is false")
+
+    def test_networks_and_their_folders(self):
+        row = self.p["support"][0]
+        row["network"] = "trueopen-localnet-1"
+        self.broken("support[0].manifest_url: is not under models/devnet/ or models/registered/", "support[0].registry_url: is not under models/devnet/")
+        self.pin(row, "models/devnet/dream/", self.registry, self.manifest)
+        for c in self.p["components"][:2]:
+            c["licence"]["sources"][1]["url"] = row["manifest_url"]
+        self.clean(self.run_check(pin=False))
+
+    def test_dates(self):
+        life = self.p["lifecycle"]
+        del life["retire_on_none"]
+        for day in ("2001-01-01", DAY):
+            life["retire_on"] = day
+            self.broken("lifecycle.retire_on: must be later than state_date in state open")
+        life["retire_on"] = "2999-01-01"
+        self.clean()
+        for path in (("lifecycle", "state_date"), ("components", 0, "licence", "sources", 0, "read_on"), ("components", 0, "licence", "check", "on"), ("engine", "packages", 0, "published_on"),
+                     ("engine", "packages", 0, "withdrawn", "on")):
+            self.fresh()
+            put(self.p, path, "2999-01-01")
+            self.assertEqual([x.split(": ", 1)[1] for x in self.run_check().problems], ["is in the future: 2999-01-01"], path)
+
+        self.fresh()
+        tomorrow = datetime.date.today() + datetime.timedelta(days=1)
+        self.p["lifecycle"]["state_date"] = tomorrow.isoformat()
+        self.clean()
+        self.p["lifecycle"]["state_date"] = (tomorrow + datetime.timedelta(days=2)).isoformat()
+        self.broken("lifecycle.state_date: is in the future")
+
+    def test_engine_packages_are_never_reused(self):
+        for key in ("version", "sha256"):
+            self.fresh()
+            old, new = self.p["engine"]["packages"]
+            new[key] = old[key]
+            self.broken(f"engine.packages.{key}: appears more than once")
+
+    def test_redistribution(self):
+        self.assertFalse(self.p["components"][0]["licence"]["terms"]["redistribution"])
+        self.clean()
+        self.p["engine"]["licences"].append(copy_of(self.p["engine"]["licences"][0]))
+        self.p["engine"]["licences"][1]["licence"]["terms"]["redistribution"] = False
+        self.broken("engine.licences[1].licence.terms.redistribution: an open package needs it")
+        self.p["lifecycle"]["state"] = "testnet"
+        self.clean()
 
     def test_components(self):
         self.p["components"][2]["extra_files"] = []
@@ -561,30 +746,68 @@ class Rules(Repo):
         self.fresh()
         for c in self.p["components"][:2]:
             del c["licence"]["sources"][1]
-        self.broken("support[0].manifest_url: its license_ref is missing from the licence sources")
+        lacks = "its licence sources lack the license_ref of the manifest of support[0]"
+        self.broken("component denoiser: " + lacks, "component text: " + lacks)
+        self.fresh()
+        del self.p["components"][1]["licence"]["sources"][1]
+        self.broken("component text: " + lacks)
         self.fresh()
         self.manifest["metadata"]["license_ref"] = ""
         self.broken("is 'dream-1.0', but the manifest says ''")
 
     def test_safety(self):
+        role = "safety.required_components: a package that makes images or video needs a component with the role safety"
         for required in (["text"], ["frame-check", "text"]):
             self.p["safety"]["required_components"] = required
             self.broken("safety.required_components: is")
-        self.p["safety"].update(required_components=None, required_components_none="None needed.")
+        missing(self.p["safety"], "required_components")
         self.broken("safety.required_components: is []")
         self.fresh()
         self.p["components"][2]["role"] = "other"
-        self.broken("safety.required_components: is ['frame-check']")
+        self.broken("safety.required_components: is ['frame-check']", role)
+        for medium in ("image/png", "video/webm"):
+            self.p["variants"][0]["output_media_type"] = medium
+            for state in ("draft", "testnet", "open"):
+                self.p["lifecycle"]["state"] = state
+                missing(self.p["safety"], "required_components")
+                missing(self.p["safety"], "removal_is_detected")
+                self.broken(role)
+        self.p["lifecycle"]["state"] = "testnet"
+        missing(self.p["safety"], "required_components", end="_unknown")
+        self.clean()
+        self.p["lifecycle"]["state"] = "open"
+        self.p["variants"][0]["output_media_type"] = "audio/wav"
+        missing(self.p["safety"], "required_components", "Decided for speech.")
+        self.clean()
+
+    def test_removal_of_safety_components(self):
+        text = "safety.removal_is_detected: must be true where safety components are required"
+        missing(self.p["safety"], "removal_is_detected")
+        for state in ("testnet", "open"):
+            self.p["lifecycle"]["state"] = state
+            self.broken(text)
+        del self.p["safety"]["removal_is_detected_none"]
+        self.p["safety"]["removal_is_detected"] = False
+        self.broken(text)
+        self.p["lifecycle"]["state"] = "testnet"
+        self.clean()
+        missing(self.p["safety"], "removal_is_detected", "Not published yet.", "_unknown")
+        self.clean()
 
     def test_self_test(self):
         case = self.p["self_test"]["cases"][0]
         case["variant"] = "dream-9"
         self.broken("self_test.cases[0].variant: no such variant: dream-9", "self_test: no case for variant dream-3-720p")
         case["variant"] = "dream-3-720p"
+        case["pass_if"].append({"measure": "seconds", "op": "ge", "value": 0})
+        self.broken("self_test.cases[0].pass_if[1]: is always true")
+        for op, value in (("eq", 0), ("ge", 1)):
+            case["pass_if"][1].update(op=op, value=value)
+            self.clean()
         case["inputs"][0]["sha256"] = h("noise")
         self.broken("self_test.cases[0].inputs[0]: sha256 of packages/selftest/sound.wav is")
         case["inputs"] = []
-        for path, what in (("../secret", "leaves the repository"), ("/etc/hostname", "leaves the repository"), ("packages/../../secret", "leaves the repository"), ("packages//x", "leaves the repository"),
+        for path, what in (("../secret", "leaves the repository"), ("/hostname", "leaves the repository"), ("packages/../../secret", "leaves the repository"), ("packages//x", "leaves the repository"),
                            ("packages/./selftest/boat.json", "leaves the repository"), ("packages\\x", "leaves the repository"), ("packages/\0", "leaves the repository"),
                            ("packages/link", "leaves the repository"), ("packages/none.json", "no such file"), ("packages/selftest", "no such file")):
             secret = self.root.parent / "secret"
@@ -597,14 +820,15 @@ class Rules(Repo):
     def test_record_addresses(self):
         row = self.p["support"][0]
         self.run_check()
-        for url, what in ((check.RAW + "%2e%2e/secret", "leaves the repository"), (check.RAW + NEW + "../../../../secret", "leaves the repository"), (check.RAW, "leaves the repository"),
-                          ("https://example.org/manifest.json", "must start with"), (check.RAW + NEW + "gone.json", "no such file")):
+        elsewhere = "support[0].manifest_url: is not under models/testnet/"
+        for url, *what in ((check.RAW + "%2e%2e/secret", "leaves the repository", elsewhere), (check.RAW + NEW + "../../../../secret", "leaves the repository"),
+                           (check.RAW, "leaves the repository", elsewhere), ("https://example.org/manifest.json", "must start with", elsewhere), (check.RAW + NEW + "gone.json", "no such file")):
             row["manifest_url"] = url
-            self.broken("support[0].manifest_url: " + what, pin=False)
+            self.broken("support[0].manifest_url: " + what[0], *what[1:], pin=False)
         self.fresh()
         self.run_check()
         self.p["support"][0]["registry_url"] = check.RAW + "../registry.json"
-        self.broken("support[0].registry_url: leaves the repository", "support[0].registry_url: is", pin=False)
+        self.broken("support[0].registry_url: leaves the repository", "support[0].registry_url: is 'http", "support[0].registry_url: is not under models/testnet/", pin=False)
 
     def test_record_hashes(self):
         for what in ("manifest", "registry"):
@@ -664,7 +888,7 @@ class Rules(Repo):
                 ("registry", (*entry, "weights", "unet", "bytes"), 901, ["registered file unet/dream.safetensors of support[0], in the registry: is"]),
                 ("registry", (*entry, "specs", 1, "width"), 1920, ["limits.width: is 1280, but the registration of support[0] (largest value) says 1920"]),
                 ("manifest", ("source", "revision"), "f" * 40, ["manifest of support[0] says ['fff"]),
-                ("manifest", ("source", "repo_id"), "dream-lab/Other", ["none comes from dream-lab/Other, which the manifest of support[0] names", "its license_ref is missing"]),
+                ("manifest", ("source", "repo_id"), "dream-lab/Other", ["none comes from dream-lab/Other, which the manifest of support[0] names"]),
                 ("manifest", ("profile_spec", "require_encrypted"), True, ["privacy.input_encrypted: is False"]),
                 ("manifest", ("profile_spec", "task_types"), ["CHAT"], ["variant dream-3-720p: task_type"]),
                 ("manifest", ("ivc_registry", "entry"), "x", ["support[0].registry_entry: is 'dream-720p', but the manifest says 'x'"])):
@@ -698,7 +922,7 @@ class Rules(Repo):
     def test_unregistered_files_of_the_same_repository_have_their_own_revision(self):
         c = self.p["components"][2]
         c["repo"] = "dream-lab/Dream-3"
-        c["licence"]["sources"].append({"url": check.RAW + NEW + "manifest.json", "says": "dream-1.0", "read_on": DAY})
+        c["licence"]["sources"][0]["url"] = f"https://huggingface.co/dream-lab/Dream-3/tree/{'e' * 40}"
         self.clean()
 
     def test_variants(self):
@@ -706,8 +930,13 @@ class Rules(Repo):
         v["max_opening_bytes"] = 2000
         self.broken("variant dream-3-720p: max_opening_bytes: is 2000, but the manifest of support[0] says 3000")
         v["max_opening_bytes"] = 3000
-        v["limits"] = {"steps": 8, "colour": 3}
-        self.broken("limits.steps: is 8, but the registration of support[0] (largest value) says 30", "limits.colour: is 3")
+        v["limits"].update(steps=8, colour=3)
+        self.broken("limits.steps: is 8, but the registration of support[0] (largest value) says 30", "limits.colour: is 3, but the registration of support[0] (largest value) says None")
+        self.fresh()
+        self.registry["models"]["dream-720p"]["specs"][0].update(loras=0, references=1, tiled=True, frames=None)
+        self.broken("limits.loras: is missing; the registration of support[0] says 0", "limits.references: is missing; the registration of support[0] says 1")
+        self.p["variants"][0]["limits"].update(loras=0, references=1)
+        self.clean()
         self.fresh()
         self.p["support"][0]["variant"] = "dream-9"
         self.broken("support[0].variant: no such variant: dream-9")
@@ -727,7 +956,7 @@ class Rules(Repo):
         for c in self.p["components"][:2]:
             c["revision"] = "f" * 40
         self.p["components"][2].update(repo="dream-lab/Dream-3")
-        self.broken("registry of support[0] says", "manifest of support[0] says")
+        self.broken("registry of support[0] says", "manifest of support[0] says", *[f"components[{i}].licence.sources: none is the page of dream-lab/Dream-3 at the pinned" for i in range(3)])
 
     def test_rows(self):
         def row():
@@ -737,6 +966,7 @@ class Rules(Repo):
         for key in ("calibrated", "cross_host_checked"):
             self.fresh()
             row()[key] = False
+            missing(row(), "calibrated_evidence" if key == "calibrated" else "cross_host_evidence")
             self.broken("support[0].onboarding: open needs the row calibrated and cross_host_checked", *(["support[0].calibrated: an open package"] if key == "calibrated" else []))
         self.fresh()
         row()["onboarding"] = "ask_first"
@@ -772,6 +1002,7 @@ class Rules(Repo):
         self.broken("support: an open package needs a row with onboarding open")
         self.fresh()
         self.p["support"][0].update(onboarding="ask_first", ask_first_reason="Ask.", calibrated=False)
+        missing(self.p["support"][0], "calibrated_evidence")
         del self.p["support"][0]["ask_first_reason_none"]
         self.broken("support: an open package needs a row with onboarding open", "support[0].calibrated: an open package needs every row calibrated")
         for key in ("logs_without_content", "telemetry_off"):
@@ -783,19 +1014,19 @@ class Rules(Repo):
 
     def test_open_needs_a_published_engine_package(self):
         self.p["engine"].update(packages=None, packages_none="No engine package is published.")
-        self.broken("engine.packages: an open package needs a published engine package", "support[0].env_class_id: no engine package in use is built for it")
+        self.broken("engine.packages: an open package needs a published engine package", "support[0].env_class_id: no engine package in use names it")
         self.p["lifecycle"]["state"] = "testnet"
         self.clean()
         self.fresh()
         last = self.p["engine"]["packages"][1]
         last["withdrawn"] = {"on": DAY, "reason": "Wrong results."}
         del last["withdrawn_none"]
-        self.broken("support[0].env_class_id: no engine package in use is built for it")
+        self.broken("support[0].env_class_id: no engine package in use names it")
         self.fresh()
         self.p["engine"]["packages"][1]["env_class_ids"] = [h("another build")]
-        self.broken("support[0].env_class_id: no engine package in use is built for it")
+        self.broken("support[0].env_class_id: no engine package in use names it")
         self.p["engine"]["packages"][1].update(env_class_ids=None, env_class_ids_none="Forgotten.")
-        self.broken("support[0].env_class_id: no engine package in use is built for it")
+        self.broken("support[0].env_class_id: no engine package in use names it")
 
     def test_retired(self):
         self.p["lifecycle"]["state"] = "retired"
@@ -807,14 +1038,14 @@ class Rules(Repo):
     def test_language_and_machines(self):
         self.p["needs"]["note"] = "\u9700\u8981"
         self.broken("needs.note: this repository is English only")
-        for text in ("see /home/me/x", "/root/x", "at 10.1.2.3", "http://localhost:80", "node.example.internal"):
+        for text in ("see /home/me/x", "/usr/share/x", "/etc/ssl", "at fe80::1", "2001:db8:1::", "/root/x", "at 10.1.2.3", "http://localhost:80", "node.example.internal"):
             self.p["needs"]["note"] = text
             self.broken("needs.note: looks like an address or path of a machine")
         del self.p["needs"]["note"]
         self.p["components"][2]["licence"]["terms"]["forbidden_regions"] = ["\u706b\u661f"]
         self.broken("components[2].licence.terms.forbidden_regions[0]: this repository is English only")
         self.fresh()
-        self.p["needs"]["note"] = "https://example.org/data/x and driver 570.26"
+        self.p["needs"]["note"] = "https://example.org/data/x and driver 570.26, 12:30"
         self.clean()
         self.p["privacy"]["telemetry_env"] = {"/home/me/x": "1"}
         self.broken("privacy.telemetry_env: looks like an address or path of a machine")
@@ -832,7 +1063,7 @@ class Rules(Repo):
         def draft(p):
             p["lifecycle"]["state"] = "draft"
             for key in ("chain_model_id", "manifest_url", "manifest_sha256"):
-                p["support"][0].update({key: None, key + "_unknown": "Not registered."})
+                missing(p["support"][0], key, end="_unknown")
         other(draft)
         self.clean()
         registered = copy.deepcopy(self.p)

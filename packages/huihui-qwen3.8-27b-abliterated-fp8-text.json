@@ -11,7 +11,7 @@
   "successor": null,
   "successor_none": "No successor is planned.",
   "on_replacement": null,
-  "on_replacement_unknown": "Not agreed yet: how long a node on a replaced profile version may keep serving."
+  "on_replacement_unknown": "Not fixed yet."
  },
  "components": [
   {
@@ -35,16 +35,22 @@
       "read_on": "2026-12-28"
      },
      {
+      "url": "https://huggingface.co/huihui-ai/Huihui-Qwen3.8-27B-abliterated-FP8/blob/29e72f6e1db680016eb3eade0cb20a449c4a845d/README.md",
+      "says": null,
+      "says_unknown": "The page answered 401 without a login.",
+      "read_on": "2026-12-28"
+     },
+     {
       "url": "https://huggingface.co/huihui-ai/Huihui-Qwen3.8-27B-abliterated",
       "says": "apache-2.0",
       "read_on": "2026-12-28"
      }
     ],
     "terms": null,
-    "terms_unknown": "Nobody has read the licence text for these files yet.",
+    "terms_unknown": "Not recorded yet.",
     "check": null,
-    "check_unknown": "Nobody has checked this licence yet.",
-    "note": "The repository with the registered files answered 401 without a login, the same answer as for a repository that does not exist, so its own page could not be read; the second source is the page of the unquantized model. An outside node may not be able to download these files."
+    "check_unknown": "Not checked yet.",
+    "note": "The last source is the page of the unquantized model. The repository with the registered files could not be read without a login, so an outside node may not be able to download them."
    }
   }
  ],
@@ -55,7 +61,7 @@
   "packages": null,
   "packages_none": "No engine package is published. Until there is one, nobody outside can install this model.",
   "on_withdrawal": null,
-  "on_withdrawal_unknown": "Not agreed yet: whether nodes finish their orders or stop at once when a package is withdrawn.",
+  "on_withdrawal_unknown": "Not fixed yet.",
   "connection": {
    "protocol": "vllm-openai",
    "link": null,
@@ -84,9 +90,9 @@
       }
      ],
      "terms": null,
-     "terms_unknown": "Nobody has read the licence text for these files yet.",
+     "terms_unknown": "Not recorded yet.",
      "check": null,
-     "check_unknown": "Nobody has checked this licence yet.",
+     "check_unknown": "Not checked yet.",
      "note": "Read on the main branch; no vLLM release is fixed for an engine package."
     }
    }
@@ -144,7 +150,11 @@
    "cpu_model_none": "The registration names no CPU model.",
    "registered": true,
    "calibrated": false,
+   "calibrated_evidence": null,
+   "calibrated_evidence_none": "Not calibrated on a named card.",
    "cross_host_checked": false,
+   "cross_host_evidence": null,
+   "cross_host_evidence_none": "Not compared across hosts.",
    "onboarding": "ask_first",
    "ask_first_reason": "The registration names no card and no card is calibrated in public for this model. Contact TrueOpen before taking orders.",
    "free_vram_mib": null,
@@ -158,15 +168,14 @@
    "cold_start_s": null,
    "cold_start_s_unknown": "No measurement is published.",
    "longest_order_s": null,
-   "longest_order_s_unknown": "No measurement is published.",
-   "note": "No calibration report for this model is in this repository."
+   "longest_order_s_unknown": "No measurement is published."
   }
  ],
  "safety": {
   "required_components": null,
-  "required_components_unknown": "No public source says which safety models an outside node must run for this model.",
-  "removal_detected_by": null,
-  "removal_detected_by_unknown": "Not decided: how the network notices a node that leaves the safety models out."
+  "required_components_unknown": "Not fixed yet.",
+  "removal_is_detected": null,
+  "removal_is_detected_unknown": "Not published yet."
  },
  "privacy": {
   "input_encrypted": false,
@@ -174,7 +183,9 @@
   "logs_without_content_unknown": "Cannot be shown before an engine package is published.",
   "telemetry_off": null,
   "telemetry_off_unknown": "Cannot be shown before an engine package is published.",
-  "telemetry_env": {}
+  "telemetry_env": {},
+  "evidence": null,
+  "evidence_unknown": "No engine package is published yet."
  },
  "self_test": null,
  "self_test_unknown": "No fixed inputs with a pass mark are published for this model."

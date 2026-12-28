@@ -11,7 +11,7 @@
   "successor": null,
   "successor_none": "No successor is planned.",
   "on_replacement": null,
-  "on_replacement_unknown": "Not agreed yet: how long a node on a replaced profile version may keep serving."
+  "on_replacement_unknown": "Not fixed yet."
  },
  "components": [
   {
@@ -41,9 +41,9 @@
      }
     ],
     "terms": null,
-    "terms_unknown": "Nobody has read the licence text for these files yet.",
+    "terms_unknown": "Not recorded yet.",
     "check": null,
-    "check_unknown": "Nobody has checked this licence yet."
+    "check_unknown": "Not checked yet."
    }
   }
  ],
@@ -54,7 +54,7 @@
   "packages": null,
   "packages_none": "No engine package is published. Until there is one, nobody outside can install this model.",
   "on_withdrawal": null,
-  "on_withdrawal_unknown": "Not agreed yet: whether nodes finish their orders or stop at once when a package is withdrawn.",
+  "on_withdrawal_unknown": "Not fixed yet.",
   "connection": {
    "protocol": "mm7-loopback",
    "link": "mutual_tls_tunnel",
@@ -85,9 +85,9 @@
       }
      ],
      "terms": null,
-     "terms_unknown": "There is no licence to read.",
+     "terms_unknown": "See name.",
      "check": null,
-     "check_unknown": "Nobody has checked this licence yet.",
+     "check_unknown": "Not checked yet.",
      "note": "The page describes the engine package and states no licence."
     }
    }
@@ -113,8 +113,10 @@
    "output_media_type": "audio/wav",
    "max_opening_bytes": 4194304,
    "limits": {
+    "batch_cap": 1,
+    "max_frames": 3112,
     "max_units": 1024,
-    "max_frames": 3112
+    "work_units": 20480
    },
    "note": "The support table says 50331648 for max_opening_bytes; the manifest is followed. The node program at the commit of the support table defines only the kind llm_text_v1, whatever the medium; which kind this model should have is to be confirmed."
   }
@@ -147,7 +149,11 @@
    "cpu_model_none": "The registration names no CPU model.",
    "registered": true,
    "calibrated": true,
+   "calibrated_evidence": null,
+   "calibrated_evidence_unknown": "No public report is linked yet.",
    "cross_host_checked": false,
+   "cross_host_evidence": null,
+   "cross_host_evidence_none": "Not compared across hosts.",
    "onboarding": "ask_first",
    "ask_first_reason": "Speech has not been compared across hosts on this card. Contact TrueOpen for that comparison before taking orders.",
    "free_vram_mib": 7000,
@@ -164,9 +170,9 @@
  ],
  "safety": {
   "required_components": null,
-  "required_components_unknown": "No public source says which safety models an outside node must run for this model.",
-  "removal_detected_by": null,
-  "removal_detected_by_unknown": "Not decided: how the network notices a node that leaves the safety models out."
+  "required_components_unknown": "Not fixed yet.",
+  "removal_is_detected": null,
+  "removal_is_detected_unknown": "Not published yet."
  },
  "privacy": {
   "input_encrypted": false,
@@ -177,6 +183,8 @@
   "telemetry_env": {
    "ORT_DISABLE_TELEMETRY": "1"
   },
+  "evidence": null,
+  "evidence_unknown": "No engine package is published yet.",
   "note": "The environment class includes onnxruntime 1.32.0, which can report to its maker; this variable, set before it starts, turns that off: https://github.com/microsoft/onnxruntime/blob/main/docs/Privacy.md"
  },
  "self_test": null,
