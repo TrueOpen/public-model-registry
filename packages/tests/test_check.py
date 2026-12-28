@@ -776,9 +776,18 @@ class Rules(Repo):
         missing(self.p["safety"], "required_components", end="_unknown")
         self.clean()
         self.p["lifecycle"]["state"] = "open"
-        self.p["variants"][0]["output_media_type"] = "audio/wav"
         missing(self.p["safety"], "required_components", "Decided for speech.")
+        for medium in ("audio/wav", "application/mp4", "application/octet-stream"):
+            self.p["variants"][0]["output_media_type"] = medium
+            self.broken(role)
+        self.manifest["profile_spec"]["task_types"] = ["IMAGE_GENERATION"]
+        self.p["variants"][0]["task_type"] = "IMAGE_GENERATION"
+        self.broken(role)
+        self.manifest["profile_spec"]["task_types"] = ["SPEECH_GENERATION"]
+        self.p["variants"][0].update(task_type="SPEECH_GENERATION", output_media_type="audio/wav")
         self.clean()
+        self.p["variants"][0]["output_media_type"] = "video/mp4"
+        self.broken(role)
 
     def test_removal_of_safety_components(self):
         text = "safety.removal_is_detected: must be true where safety components are required"
