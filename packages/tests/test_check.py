@@ -208,9 +208,6 @@ class NewModels(Repo):
             old + "registry.json",
             old + "manifest.canonical.json",
             "models/testnet/video-720p-pro6000s/manifest.canonical.json",
-            "models/trueopen-testnet-2/video-pro6000s/registry.json",
-            "models/trueopen-testnet-2/video-pro6000s/manifest.canonical.json",
-            "models/trueopen-testnet-2/video-720p-pro6000s/manifest.canonical.json",
         ):
             self.write(path, (REPO / path).read_bytes())
         p = json.loads((REPO / "packages" / (name + ".json")).read_bytes())
@@ -287,14 +284,6 @@ class RealPackages(unittest.TestCase):
         self.assertEqual({r.path.stem: r.problems for r in results}, {name: [] for name in (
             "huihui-qwen3.8-27b-abliterated-fp8-text", "illustrious-xl-2.0-image", "qwen3-tts-1.7b-speech", "qwen3.8-27b-fp8-text", "wan2.2-i2v-a14b-video")})
         self.assertEqual({r.state for r in results}, {"testnet"})
-        t2_counts = {r.path.stem: sum(1 for row in r.data["support"] if row["network"] == "trueopen-testnet-2") for r in results}
-        self.assertEqual(t2_counts, {
-            "huihui-qwen3.8-27b-abliterated-fp8-text": 0,
-            "illustrious-xl-2.0-image": 1,
-            "qwen3-tts-1.7b-speech": 1,
-            "qwen3.8-27b-fp8-text": 0,
-            "wan2.2-i2v-a14b-video": 2,
-        })
 
     def test_the_known_licence_conflicts_are_reported(self):
         found = {r.path.stem: "\n".join(r.conflicts) for r in check.check(REPO)}

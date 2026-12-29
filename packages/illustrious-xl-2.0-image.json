@@ -47,11 +47,6 @@
       "read_on": "2026-12-28"
      },
      {
-      "url": "https://raw.githubusercontent.com/TrueOpen/public-model-registry/main/models/trueopen-testnet-2/image-prodspec-rtx4090/manifest.canonical.json",
-      "says": "fair-ai-public-license-1.0-sd",
-      "read_on": "2026-12-29"
-     },
-     {
       "url": "https://huggingface.co/OnomaAIResearch/Illustrious-XL-v2.0/blob/69459c1fe6f46db41ab31e6114f05acc0e06bcaa/README.md",
       "says": "creativeml-openrail-m",
       "read_on": "2026-12-28"
@@ -252,7 +247,7 @@
     }
    }
   ],
-  "note": "The RTX 4090 registration names another code hash than the two RTX PRO 6000 ones, so one engine package may not serve all rows."
+  "note": "The RTX 4090 registration names another code hash than the two RTX PRO 6000 ones, so one engine package may not serve all three rows."
  },
  "needs": {
   "os": "linux",
@@ -389,41 +384,6 @@
    "env_class_id": "7301323f7e98b359855dd752ec766e89371fce5191aaa8bd7a01f0ec4fce46b0",
    "min_price_bid": 757750,
    "cpu_model": "AMD EPYC Processor (with IBPB)",
-   "registered": true,
-   "calibrated": true,
-   "calibrated_evidence": null,
-   "calibrated_evidence_unknown": "No public report is linked yet.",
-   "cross_host_checked": false,
-   "cross_host_evidence": null,
-   "cross_host_evidence_none": "Not compared across hosts.",
-   "onboarding": "ask_first",
-   "ask_first_reason": "Image checking currently depends on the CPU model: sampled orders are checked by seats on the same host as the engine, and seats are added by governance. Contact TrueOpen before taking orders, or an honest result may fail its check.",
-   "free_vram_mib": 13000,
-   "share_card": null,
-   "share_card_unknown": "No measurement next to another model is published. Treat it as no.",
-   "vram_peak_mib": null,
-   "vram_peak_mib_unknown": "The support table gives 11122 MiB for the model without saying on which of its cards.",
-   "vram_peak_method": null,
-   "vram_peak_method_unknown": "There is no measurement to describe.",
-   "cold_start_s": null,
-   "cold_start_s_unknown": "No measurement is published.",
-   "longest_order_s": null,
-   "longest_order_s_unknown": "No measurement is published."
-  },
-  {
-   "card": "rtx-4090",
-   "variant": "illustrious-xl-2.0-image",
-   "network": "trueopen-testnet-2",
-   "profile_version": 1,
-   "chain_model_id": "19b21f3e6e42cbf175d9e619d0d254eaeee6128957f79b306f8666999f724d05",
-   "manifest_url": "https://raw.githubusercontent.com/TrueOpen/public-model-registry/main/models/trueopen-testnet-2/image-prodspec-rtx4090/manifest.canonical.json",
-   "manifest_sha256": "3bbc47328895f79d9a318a63cffc04e3d66c60a5d780d3694fc97dead2416f18",
-   "registry_url": "https://raw.githubusercontent.com/TrueOpen/public-model-registry/main/models/trueopen-testnet-2/image-prodspec-rtx4090/registry.json",
-   "registry_sha256": "ef4ec1a8d1c99c13d00147bd573666101f35067d792d49a937d1a937853271ee",
-   "registry_entry": "illustrious-xl",
-   "env_class_id": "6dcdcff5971e5e9368733cc68b5052da3f69a59b9c2ed928759524cc07c049e8",
-   "min_price_bid": 757750,
-   "cpu_model": "AMD EPYC 7443P 24-Core Processor",
    "registered": true,
    "calibrated": true,
    "calibrated_evidence": null,
