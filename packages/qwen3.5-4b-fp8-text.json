@@ -36,8 +36,7 @@
      },
      {
       "url": "https://huggingface.co/RedHatAI/Qwen3.5-4B-FP8-dynamic/blob/397b7ba47a99b3221ebfc0cfc5a279118cb733ad/README.md",
-      "says": null,
-      "says_unknown": "Model card licence text at the pinned revision has not been audited yet.",
+      "says": "apache-2.0",
       "read_on": "2026-12-29"
      }
     ],
@@ -91,7 +90,7 @@
     }
    }
   ],
-  "note": "The testnet-1 manifest recommends vllm 0.8.x (unchecked) with tool parser qwen3_coder and reasoning parser qwen3; for trueopen-testnet-2 re-registration the target runtime is vllm 0.31.0."
+  "note": "The manifest recommends vllm 0.8.x and names tool parser qwen3_coder and reasoning parser qwen3; whether that release runs this model was not checked."
  },
  "needs": {
   "os": "linux",
