@@ -1,0 +1,399 @@
+{
+ "format": 1,
+ "id": "wan2.2-i2v-a14b-video",
+ "label": "Video, Wan 2.2 image-to-video A14B",
+ "note": "Values that are neither in a registry nor in a manifest come from https://github.com/TrueOpen/gpu-node/blob/590b07079fe40507fa5b1bd023985cef2b2cea95/deploy/onboarding/support-table.json, a pull request that is not merged. The repository Comfy-Org/Wan_2.2_ComfyUI_Repackaged has been renamed to Comfy-Org/Wan-2.2; the old name, which is the registered one, leads to the same revision and files.",
+ "lifecycle": {
+  "state": "testnet",
+  "state_date": "2026-12-28",
+  "retire_on": null,
+  "retire_on_none": "No end date is set.",
+  "successor": null,
+  "successor_none": "No successor is planned.",
+  "on_replacement": null,
+  "on_replacement_unknown": "Not fixed yet."
+ },
+ "components": [
+  {
+   "id": "denoiser",
+   "role": "model",
+   "repo": "Comfy-Org/Wan_2.2_ComfyUI_Repackaged",
+   "revision": "5df3a4a3ed0628002308022198249dbbbd045d09",
+   "path_prefix": "split_files/",
+   "registered_files": [
+    "diffusion_models/*"
+   ],
+   "extra_files": [],
+   "licence": {
+    "name": null,
+    "name_unknown": "The registrations leave the licence empty; the page of the repackaged files names one.",
+    "text_url": null,
+    "text_url_unknown": "Depends on which licence applies.",
+    "status": "unverified",
+    "sources": [
+     {
+      "url": "https://raw.githubusercontent.com/TrueOpen/public-model-registry/main/models/testnet/video-pro6000s/v2/manifest.canonical.json",
+      "says": "",
+      "read_on": "2026-12-28"
+     },
+     {
+      "url": "https://raw.githubusercontent.com/TrueOpen/public-model-registry/main/models/testnet/video-720p-pro6000s/manifest.canonical.json",
+      "says": "",
+      "read_on": "2026-12-28"
+     },
+     {
+      "url": "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/blob/5df3a4a3ed0628002308022198249dbbbd045d09/README.md",
+      "says": "apache-2.0",
+      "read_on": "2026-12-28"
+     }
+    ],
+    "terms": null,
+    "terms_unknown": "Not recorded yet.",
+    "check": null,
+    "check_unknown": "Not checked yet."
+   }
+  },
+  {
+   "id": "text-encoder",
+   "role": "text_encoder",
+   "repo": "Comfy-Org/Wan_2.2_ComfyUI_Repackaged",
+   "revision": "5df3a4a3ed0628002308022198249dbbbd045d09",
+   "path_prefix": "split_files/",
+   "registered_files": [
+    "text_encoders/*"
+   ],
+   "extra_files": [],
+   "licence": {
+    "name": null,
+    "name_unknown": "The registrations leave the licence empty; the page of the repackaged files names one.",
+    "text_url": null,
+    "text_url_unknown": "Depends on which licence applies.",
+    "status": "unverified",
+    "sources": [
+     {
+      "url": "https://raw.githubusercontent.com/TrueOpen/public-model-registry/main/models/testnet/video-pro6000s/v2/manifest.canonical.json",
+      "says": "",
+      "read_on": "2026-12-28"
+     },
+     {
+      "url": "https://raw.githubusercontent.com/TrueOpen/public-model-registry/main/models/testnet/video-720p-pro6000s/manifest.canonical.json",
+      "says": "",
+      "read_on": "2026-12-28"
+     },
+     {
+      "url": "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/blob/5df3a4a3ed0628002308022198249dbbbd045d09/README.md",
+      "says": "apache-2.0",
+      "read_on": "2026-12-28"
+     }
+    ],
+    "terms": null,
+    "terms_unknown": "Not recorded yet.",
+    "check": null,
+    "check_unknown": "Not checked yet.",
+    "note": "The licence page of the original text encoder was not compared."
+   }
+  },
+  {
+   "id": "vae",
+   "role": "vae",
+   "repo": "Comfy-Org/Wan_2.2_ComfyUI_Repackaged",
+   "revision": "5df3a4a3ed0628002308022198249dbbbd045d09",
+   "path_prefix": "split_files/",
+   "registered_files": [
+    "vae/*"
+   ],
+   "extra_files": [],
+   "licence": {
+    "name": null,
+    "name_unknown": "The registrations leave the licence empty; the page of the repackaged files names one.",
+    "text_url": null,
+    "text_url_unknown": "Depends on which licence applies.",
+    "status": "unverified",
+    "sources": [
+     {
+      "url": "https://raw.githubusercontent.com/TrueOpen/public-model-registry/main/models/testnet/video-pro6000s/v2/manifest.canonical.json",
+      "says": "",
+      "read_on": "2026-12-28"
+     },
+     {
+      "url": "https://raw.githubusercontent.com/TrueOpen/public-model-registry/main/models/testnet/video-720p-pro6000s/manifest.canonical.json",
+      "says": "",
+      "read_on": "2026-12-28"
+     },
+     {
+      "url": "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/blob/5df3a4a3ed0628002308022198249dbbbd045d09/README.md",
+      "says": "apache-2.0",
+      "read_on": "2026-12-28"
+     }
+    ],
+    "terms": null,
+    "terms_unknown": "Not recorded yet.",
+    "check": null,
+    "check_unknown": "Not checked yet."
+   }
+  },
+  {
+   "id": "fast-lora",
+   "role": "lora",
+   "repo": "Comfy-Org/Wan_2.2_ComfyUI_Repackaged",
+   "revision": "5df3a4a3ed0628002308022198249dbbbd045d09",
+   "path_prefix": "split_files/",
+   "registered_files": [
+    "loras/*"
+   ],
+   "extra_files": [],
+   "licence": {
+    "name": null,
+    "name_unknown": "The registrations leave the licence empty; the page of the repackaged files names one.",
+    "text_url": null,
+    "text_url_unknown": "Depends on which licence applies.",
+    "status": "unverified",
+    "sources": [
+     {
+      "url": "https://raw.githubusercontent.com/TrueOpen/public-model-registry/main/models/testnet/video-pro6000s/v2/manifest.canonical.json",
+      "says": "",
+      "read_on": "2026-12-28"
+     },
+     {
+      "url": "https://raw.githubusercontent.com/TrueOpen/public-model-registry/main/models/testnet/video-720p-pro6000s/manifest.canonical.json",
+      "says": "",
+      "read_on": "2026-12-28"
+     },
+     {
+      "url": "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/blob/5df3a4a3ed0628002308022198249dbbbd045d09/README.md",
+      "says": "apache-2.0",
+      "read_on": "2026-12-28"
+     }
+    ],
+    "terms": null,
+    "terms_unknown": "Not recorded yet.",
+    "check": null,
+    "check_unknown": "Not checked yet.",
+    "note": "Made by another publisher than the model; the original page was not compared with these files."
+   }
+  }
+ ],
+ "engine": {
+  "name": "video",
+  "publisher": null,
+  "publisher_unknown": "No engine package is published, so nobody is named as its publisher yet.",
+  "packages": null,
+  "packages_none": "No engine package is published. Until there is one, nobody outside can install this model.",
+  "on_withdrawal": null,
+  "on_withdrawal_unknown": "Not fixed yet.",
+  "connection": {
+   "protocol": "ivc-service",
+   "link": "plain_loopback",
+   "credentials": [],
+   "node_data_listener": true,
+   "health": {
+    "path": "/v1/health",
+    "passes": "HTTP 200 with JSON where ok is true."
+   }
+  },
+  "licences": [
+   {
+    "covers": "the engine and checking code of TrueOpen",
+    "licence": {
+     "name": null,
+     "name_unknown": "The engine code is not published and no licence for it is stated in public.",
+     "text_url": null,
+     "text_url_unknown": "See name.",
+     "status": "unverified",
+     "sources": [
+      {
+       "url": "https://github.com/TrueOpen/gpu-node/blob/590b07079fe40507fa5b1bd023985cef2b2cea95/deploy/onboarding/engines/README.md",
+       "says": "",
+       "read_on": "2026-12-28"
+      }
+     ],
+     "terms": null,
+     "terms_unknown": "See name.",
+     "check": null,
+     "check_unknown": "Not checked yet.",
+     "note": "The page describes the engine package and states no licence."
+    }
+   },
+   {
+    "covers": "ComfyUI, at the commit the environment class names",
+    "licence": {
+     "name": "GPL-3.0",
+     "text_url": "https://github.com/Comfy-Org/ComfyUI/blob/4bfb6f835adb046b3759a8cf7d1049f1bd07eb66/LICENSE",
+     "status": "unverified",
+     "sources": [
+      {
+       "url": "https://github.com/Comfy-Org/ComfyUI/blob/4bfb6f835adb046b3759a8cf7d1049f1bd07eb66/LICENSE",
+       "says": "GPL-3.0",
+       "read_on": "2026-12-28"
+      }
+     ],
+     "terms": null,
+     "terms_unknown": "Not recorded yet.",
+     "check": null,
+     "check_unknown": "Not checked yet.",
+     "note": "Matters for handing out an engine package that contains it."
+    }
+   }
+  ]
+ },
+ "needs": {
+  "os": "linux",
+  "arch": "x86_64",
+  "driver_min": "580.0",
+  "ram_gb": 64,
+  "disk_gb": 100,
+  "ram_disk_basis": "planned"
+ },
+ "variants": [
+  {
+   "id": "wan2.2-i2v-480p-video",
+   "label": "Video, Wan 2.2 image-to-video 480p",
+   "profile_kind": "llm_text_v1",
+   "task_type": "VIDEO_GENERATION",
+   "input_media_types": [
+    "text/plain",
+    "image/png"
+   ],
+   "output_media_type": "video/mp4",
+   "max_opening_bytes": 52428800,
+   "limits": {
+    "batch_cap": 1,
+    "fps": 16,
+    "frames": 81,
+    "height": 480,
+    "loras": 0,
+    "references": 1,
+    "steps": 6,
+    "width": 832,
+    "work_units": 3428
+   },
+   "note": "The support table says 100663296 for max_opening_bytes; the manifest is followed. The node program at the commit of the support table defines only the kind llm_text_v1, whatever the medium; which kind this model should have is to be confirmed."
+  },
+  {
+   "id": "wan2.2-i2v-720p-video",
+   "label": "Video, Wan 2.2 image-to-video 720p",
+   "profile_kind": "llm_text_v1",
+   "task_type": "VIDEO_GENERATION",
+   "input_media_types": [
+    "text/plain",
+    "image/png"
+   ],
+   "output_media_type": "video/mp4",
+   "max_opening_bytes": 100663296,
+   "limits": {
+    "batch_cap": 1,
+    "fps": 16,
+    "frames": 81,
+    "height": 720,
+    "loras": 0,
+    "references": 1,
+    "steps": 4,
+    "width": 1280,
+    "work_units": 4560
+   },
+   "note": "The node program at the commit of the support table defines only the kind llm_text_v1, whatever the medium; which kind this model should have is to be confirmed."
+  }
+ ],
+ "cards": [
+  {
+   "id": "rtx-pro-6000-server",
+   "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "vram_mib": [
+    96000,
+    99500
+   ]
+  }
+ ],
+ "support": [
+  {
+   "card": "rtx-pro-6000-server",
+   "variant": "wan2.2-i2v-480p-video",
+   "network": "trueopen-testnet-1",
+   "profile_version": 2,
+   "chain_model_id": "09e827718f959ef1f272457413e1fd78bedaeb03657325ecc6e8c92a9d1b1ffd",
+   "manifest_url": "https://raw.githubusercontent.com/TrueOpen/public-model-registry/main/models/testnet/video-pro6000s/v2/manifest.canonical.json",
+   "manifest_sha256": "1fd38e280e3a4cf301ece9f8641344b27ef92b9bfd0027856af375bfcf8258ac",
+   "registry_url": "https://raw.githubusercontent.com/TrueOpen/public-model-registry/main/models/testnet/video-pro6000s/v2/registry.json",
+   "registry_sha256": "2f24d3dda204647cdd799febaf274a631b9af5c7f8d0fd9d852339231a2e6834",
+   "registry_entry": "wan22-i2v-a14b",
+   "env_class_id": "df8b488f7b0a1a05bfbdd5770f8bdcb175e10f9671adffa4bdaf728044386095",
+   "min_price_bid": 6928601,
+   "cpu_model": null,
+   "cpu_model_none": "The registration names no CPU model.",
+   "registered": true,
+   "calibrated": true,
+   "calibrated_evidence": null,
+   "calibrated_evidence_unknown": "No public report is linked yet.",
+   "cross_host_checked": true,
+   "cross_host_evidence": null,
+   "cross_host_evidence_unknown": "No public report is linked yet.",
+   "onboarding": "open",
+   "ask_first_reason": null,
+   "ask_first_reason_none": "The check was compared across hosts of this card.",
+   "free_vram_mib": 90000,
+   "share_card": null,
+   "share_card_unknown": "No measurement next to another model is published. Treat it as no.",
+   "vram_peak_mib": 88900,
+   "vram_peak_method": null,
+   "vram_peak_method_unknown": "The support table gives the number without saying how it was measured.",
+   "cold_start_s": null,
+   "cold_start_s_unknown": "No measurement is published.",
+   "longest_order_s": null,
+   "longest_order_s_unknown": "No measurement is published."
+  },
+  {
+   "card": "rtx-pro-6000-server",
+   "variant": "wan2.2-i2v-720p-video",
+   "network": "trueopen-testnet-1",
+   "profile_version": 1,
+   "chain_model_id": "896c8983457c4560e53f299f17c5b171f68331830ace87c43bee2aabe0f5e78d",
+   "manifest_url": "https://raw.githubusercontent.com/TrueOpen/public-model-registry/main/models/testnet/video-720p-pro6000s/manifest.canonical.json",
+   "manifest_sha256": "4b35e382d6ae9e553e1c20016b2775e738ae92aeaac885ab6316ee3caa15ba00",
+   "registry_url": "https://raw.githubusercontent.com/TrueOpen/public-model-registry/main/models/testnet/video-pro6000s/v2/registry.json",
+   "registry_sha256": "2f24d3dda204647cdd799febaf274a631b9af5c7f8d0fd9d852339231a2e6834",
+   "registry_entry": "wan22-i2v-a14b-720p",
+   "env_class_id": "df8b488f7b0a1a05bfbdd5770f8bdcb175e10f9671adffa4bdaf728044386095",
+   "min_price_bid": 8970615,
+   "cpu_model": null,
+   "cpu_model_none": "The registration names no CPU model.",
+   "registered": true,
+   "calibrated": true,
+   "calibrated_evidence": null,
+   "calibrated_evidence_unknown": "No public report is linked yet.",
+   "cross_host_checked": true,
+   "cross_host_evidence": null,
+   "cross_host_evidence_unknown": "No public report is linked yet.",
+   "onboarding": "open",
+   "ask_first_reason": null,
+   "ask_first_reason_none": "The check was compared across hosts of this card.",
+   "free_vram_mib": 90000,
+   "share_card": null,
+   "share_card_unknown": "No measurement next to another model is published. Treat it as no.",
+   "vram_peak_mib": 88900,
+   "vram_peak_method": null,
+   "vram_peak_method_unknown": "The support table gives the number without saying how it was measured.",
+   "cold_start_s": null,
+   "cold_start_s_unknown": "No measurement is published.",
+   "longest_order_s": null,
+   "longest_order_s_unknown": "No measurement is published."
+  }
+ ],
+ "safety": {
+  "required_components": null,
+  "required_components_unknown": "Not fixed yet.",
+  "removal_is_detected": null,
+  "removal_is_detected_unknown": "Not published yet."
+ },
+ "privacy": {
+  "input_encrypted": false,
+  "logs_without_content": null,
+  "logs_without_content_unknown": "Cannot be shown before an engine package is published.",
+  "telemetry_off": null,
+  "telemetry_off_unknown": "Cannot be shown before an engine package is published.",
+  "telemetry_env": {},
+  "evidence": null,
+  "evidence_unknown": "No engine package is published yet."
+ },
+ "self_test": null,
+ "self_test_unknown": "No fixed inputs with a pass mark are published for this model."
+}

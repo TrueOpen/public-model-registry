@@ -1,0 +1,192 @@
+{
+ "format": 1,
+ "id": "huihui-qwen3.8-27b-abliterated-fp8-text",
+ "label": "Text, Huihui Qwen3.8 27B abliterated FP8",
+ "note": "Everything here comes from the manifest, the model page or the node program; the installer's support table has no text model.",
+ "lifecycle": {
+  "state": "testnet",
+  "state_date": "2026-12-28",
+  "retire_on": null,
+  "retire_on_none": "No end date is set.",
+  "successor": null,
+  "successor_none": "No successor is planned.",
+  "on_replacement": null,
+  "on_replacement_unknown": "Not fixed yet."
+ },
+ "components": [
+  {
+   "id": "model",
+   "role": "model",
+   "repo": "huihui-ai/Huihui-Qwen3.8-27B-abliterated-FP8",
+   "revision": "29e72f6e1db680016eb3eade0cb20a449c4a845d",
+   "path_prefix": "",
+   "registered_files": [
+    "*"
+   ],
+   "extra_files": [],
+   "licence": {
+    "name": "apache-2.0",
+    "text_url": "https://www.apache.org/licenses/LICENSE-2.0",
+    "status": "unverified",
+    "sources": [
+     {
+      "url": "https://raw.githubusercontent.com/TrueOpen/public-model-registry/main/models/testnet/registered/2-huihui-ai%3AHuihui-Qwen3.8-27B-abliterated-FP8/manifest.canonical.json",
+      "says": "apache-2.0",
+      "read_on": "2026-12-28"
+     },
+     {
+      "url": "https://huggingface.co/huihui-ai/Huihui-Qwen3.8-27B-abliterated-FP8/blob/29e72f6e1db680016eb3eade0cb20a449c4a845d/README.md",
+      "says": null,
+      "says_unknown": "The page answered 401 without a login.",
+      "read_on": "2026-12-28"
+     },
+     {
+      "url": "https://huggingface.co/huihui-ai/Huihui-Qwen3.8-27B-abliterated",
+      "says": "apache-2.0",
+      "read_on": "2026-12-28"
+     }
+    ],
+    "terms": null,
+    "terms_unknown": "Not recorded yet.",
+    "check": null,
+    "check_unknown": "Not checked yet.",
+    "note": "The last source is the page of the unquantized model. The repository with the registered files could not be read without a login, so an outside node may not be able to download them."
+   }
+  }
+ ],
+ "engine": {
+  "name": "text",
+  "publisher": null,
+  "publisher_unknown": "No engine package is published, so nobody is named as its publisher yet.",
+  "packages": null,
+  "packages_none": "No engine package is published. Until there is one, nobody outside can install this model.",
+  "on_withdrawal": null,
+  "on_withdrawal_unknown": "Not fixed yet.",
+  "connection": {
+   "protocol": "vllm-openai",
+   "link": null,
+   "link_unknown": "The installer has no text engine yet, so this is not fixed.",
+   "credentials": null,
+   "credentials_unknown": "The installer has no text engine yet, so this is not fixed.",
+   "node_data_listener": null,
+   "node_data_listener_unknown": "The installer has no text engine yet, so this is not fixed.",
+   "health": {
+    "path": "/health",
+    "passes": "HTTP 200."
+   }
+  },
+  "licences": [
+   {
+    "covers": "vLLM",
+    "licence": {
+     "name": "Apache-2.0",
+     "text_url": "https://github.com/vllm-project/vllm/blob/main/LICENSE",
+     "status": "unverified",
+     "sources": [
+      {
+       "url": "https://github.com/vllm-project/vllm/blob/main/LICENSE",
+       "says": "Apache-2.0",
+       "read_on": "2026-12-28"
+      }
+     ],
+     "terms": null,
+     "terms_unknown": "Not recorded yet.",
+     "check": null,
+     "check_unknown": "Not checked yet.",
+     "note": "Read on the main branch; no vLLM release is fixed for an engine package."
+    }
+   }
+  ],
+  "note": "The manifest recommends vllm 0.8.x; whether that release runs this model was not checked."
+ },
+ "needs": {
+  "os": "linux",
+  "arch": "x86_64",
+  "driver_min": null,
+  "driver_min_unknown": "The installer's support table has no text model, and no other source states it.",
+  "ram_gb": null,
+  "ram_gb_unknown": "The installer's support table has no text model, and no other source states it.",
+  "disk_gb": null,
+  "disk_gb_unknown": "The installer's support table has no text model, and no other source states it.",
+  "ram_disk_basis": null,
+  "ram_disk_basis_unknown": "The installer's support table has no text model, and no other source states it."
+ },
+ "variants": [
+  {
+   "id": "huihui-qwen3.8-27b-abliterated-fp8-text",
+   "label": "Text, Huihui Qwen3.8 27B abliterated FP8",
+   "profile_kind": "llm_text_v1",
+   "task_type": "TEXT_GENERATION",
+   "input_media_types": [
+    "text/plain"
+   ],
+   "output_media_type": "text/plain",
+   "max_opening_bytes": 1073741824,
+   "limits": null,
+   "limits_unknown": "The manifest gives context_length 0, which states no limit."
+  }
+ ],
+ "cards": [],
+ "support": [
+  {
+   "card": null,
+   "card_none": "The registration names no card.",
+   "variant": "huihui-qwen3.8-27b-abliterated-fp8-text",
+   "network": "trueopen-testnet-1",
+   "profile_version": 2,
+   "chain_model_id": "c5bc2c539fcee13d6050a807b8b15cc75a8109e6cde99dd1dba7ab0bf178c8ea",
+   "manifest_url": "https://raw.githubusercontent.com/TrueOpen/public-model-registry/main/models/testnet/registered/2-huihui-ai%3AHuihui-Qwen3.8-27B-abliterated-FP8/manifest.canonical.json",
+   "manifest_sha256": "f77594d254c61a3f22055478c772b700123bf0dd91c0fbe42ba2cb17456e7e2a",
+   "registry_url": null,
+   "registry_url_none": "The manifest names no registry; a text model is registered by its manifest alone.",
+   "registry_sha256": null,
+   "registry_sha256_none": "The manifest names no registry; a text model is registered by its manifest alone.",
+   "registry_entry": null,
+   "registry_entry_none": "The manifest names no registry; a text model is registered by its manifest alone.",
+   "env_class_id": null,
+   "env_class_id_none": "The manifest names no registry; a text model is registered by its manifest alone.",
+   "min_price_bid": 10,
+   "cpu_model": null,
+   "cpu_model_none": "The registration names no CPU model.",
+   "registered": true,
+   "calibrated": false,
+   "calibrated_evidence": null,
+   "calibrated_evidence_none": "Not calibrated on a named card.",
+   "cross_host_checked": false,
+   "cross_host_evidence": null,
+   "cross_host_evidence_none": "Not compared across hosts.",
+   "onboarding": "ask_first",
+   "ask_first_reason": "The registration names no card and no card is calibrated in public for this model. Contact TrueOpen before taking orders.",
+   "free_vram_mib": null,
+   "free_vram_mib_unknown": "No source states it.",
+   "share_card": null,
+   "share_card_unknown": "No measurement next to another model is published. Treat it as no.",
+   "vram_peak_mib": null,
+   "vram_peak_mib_unknown": "No measurement is published.",
+   "vram_peak_method": null,
+   "vram_peak_method_unknown": "There is no measurement to describe.",
+   "cold_start_s": null,
+   "cold_start_s_unknown": "No measurement is published.",
+   "longest_order_s": null,
+   "longest_order_s_unknown": "No measurement is published."
+  }
+ ],
+ "safety": {
+  "required_components": null,
+  "required_components_unknown": "Not fixed yet.",
+  "removal_is_detected": null,
+  "removal_is_detected_unknown": "Not published yet."
+ },
+ "privacy": {
+  "input_encrypted": false,
+  "logs_without_content": null,
+  "logs_without_content_unknown": "Cannot be shown before an engine package is published.",
+  "telemetry_off": null,
+  "telemetry_off_unknown": "Cannot be shown before an engine package is published.",
+  "telemetry_env": {},
+  "evidence": null,
+  "evidence_unknown": "No engine package is published yet."
+ },
+ "self_test": null,
+ "self_test_unknown": "No fixed inputs with a pass mark are published for this model."
+}
