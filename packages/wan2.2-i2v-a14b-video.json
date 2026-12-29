@@ -42,6 +42,16 @@
       "read_on": "2026-12-28"
      },
      {
+      "url": "https://raw.githubusercontent.com/TrueOpen/public-model-registry/main/models/trueopen-testnet-2/video-pro6000s/manifest.canonical.json",
+      "says": "",
+      "read_on": "2026-12-29"
+     },
+     {
+      "url": "https://raw.githubusercontent.com/TrueOpen/public-model-registry/main/models/trueopen-testnet-2/video-720p-pro6000s/manifest.canonical.json",
+      "says": "",
+      "read_on": "2026-12-29"
+     },
+     {
       "url": "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/blob/5df3a4a3ed0628002308022198249dbbbd045d09/README.md",
       "says": "apache-2.0",
       "read_on": "2026-12-28"
@@ -79,6 +89,16 @@
       "url": "https://raw.githubusercontent.com/TrueOpen/public-model-registry/main/models/testnet/video-720p-pro6000s/manifest.canonical.json",
       "says": "",
       "read_on": "2026-12-28"
+     },
+     {
+      "url": "https://raw.githubusercontent.com/TrueOpen/public-model-registry/main/models/trueopen-testnet-2/video-pro6000s/manifest.canonical.json",
+      "says": "",
+      "read_on": "2026-12-29"
+     },
+     {
+      "url": "https://raw.githubusercontent.com/TrueOpen/public-model-registry/main/models/trueopen-testnet-2/video-720p-pro6000s/manifest.canonical.json",
+      "says": "",
+      "read_on": "2026-12-29"
      },
      {
       "url": "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/blob/5df3a4a3ed0628002308022198249dbbbd045d09/README.md",
@@ -121,6 +141,16 @@
       "read_on": "2026-12-28"
      },
      {
+      "url": "https://raw.githubusercontent.com/TrueOpen/public-model-registry/main/models/trueopen-testnet-2/video-pro6000s/manifest.canonical.json",
+      "says": "",
+      "read_on": "2026-12-29"
+     },
+     {
+      "url": "https://raw.githubusercontent.com/TrueOpen/public-model-registry/main/models/trueopen-testnet-2/video-720p-pro6000s/manifest.canonical.json",
+      "says": "",
+      "read_on": "2026-12-29"
+     },
+     {
       "url": "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/blob/5df3a4a3ed0628002308022198249dbbbd045d09/README.md",
       "says": "apache-2.0",
       "read_on": "2026-12-28"
@@ -158,6 +188,16 @@
       "url": "https://raw.githubusercontent.com/TrueOpen/public-model-registry/main/models/testnet/video-720p-pro6000s/manifest.canonical.json",
       "says": "",
       "read_on": "2026-12-28"
+     },
+     {
+      "url": "https://raw.githubusercontent.com/TrueOpen/public-model-registry/main/models/trueopen-testnet-2/video-pro6000s/manifest.canonical.json",
+      "says": "",
+      "read_on": "2026-12-29"
+     },
+     {
+      "url": "https://raw.githubusercontent.com/TrueOpen/public-model-registry/main/models/trueopen-testnet-2/video-720p-pro6000s/manifest.canonical.json",
+      "says": "",
+      "read_on": "2026-12-29"
      },
      {
       "url": "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/blob/5df3a4a3ed0628002308022198249dbbbd045d09/README.md",
@@ -350,6 +390,78 @@
    "manifest_url": "https://raw.githubusercontent.com/TrueOpen/public-model-registry/main/models/testnet/video-720p-pro6000s/manifest.canonical.json",
    "manifest_sha256": "4b35e382d6ae9e553e1c20016b2775e738ae92aeaac885ab6316ee3caa15ba00",
    "registry_url": "https://raw.githubusercontent.com/TrueOpen/public-model-registry/main/models/testnet/video-pro6000s/v2/registry.json",
+   "registry_sha256": "2f24d3dda204647cdd799febaf274a631b9af5c7f8d0fd9d852339231a2e6834",
+   "registry_entry": "wan22-i2v-a14b-720p",
+   "env_class_id": "df8b488f7b0a1a05bfbdd5770f8bdcb175e10f9671adffa4bdaf728044386095",
+   "min_price_bid": 8970615,
+   "cpu_model": null,
+   "cpu_model_none": "The registration names no CPU model.",
+   "registered": true,
+   "calibrated": true,
+   "calibrated_evidence": null,
+   "calibrated_evidence_unknown": "No public report is linked yet.",
+   "cross_host_checked": true,
+   "cross_host_evidence": null,
+   "cross_host_evidence_unknown": "No public report is linked yet.",
+   "onboarding": "open",
+   "ask_first_reason": null,
+   "ask_first_reason_none": "The check was compared across hosts of this card.",
+   "free_vram_mib": 90000,
+   "share_card": null,
+   "share_card_unknown": "No measurement next to another model is published. Treat it as no.",
+   "vram_peak_mib": 88900,
+   "vram_peak_method": null,
+   "vram_peak_method_unknown": "The support table gives the number without saying how it was measured.",
+   "cold_start_s": null,
+   "cold_start_s_unknown": "No measurement is published.",
+   "longest_order_s": null,
+   "longest_order_s_unknown": "No measurement is published."
+  },
+  {
+   "card": "rtx-pro-6000-server",
+   "variant": "wan2.2-i2v-480p-video",
+   "network": "trueopen-testnet-2",
+   "profile_version": 1,
+   "chain_model_id": "e57033aef805232cf05aad3802d81beeb5d410fd0691e7d02104336f9cdebcab",
+   "manifest_url": "https://raw.githubusercontent.com/TrueOpen/public-model-registry/main/models/trueopen-testnet-2/video-pro6000s/manifest.canonical.json",
+   "manifest_sha256": "7796112d69d07614487ca2c7b79d5aa7162ad1da118ab2d270b26309984647e8",
+   "registry_url": "https://raw.githubusercontent.com/TrueOpen/public-model-registry/main/models/trueopen-testnet-2/video-pro6000s/registry.json",
+   "registry_sha256": "2f24d3dda204647cdd799febaf274a631b9af5c7f8d0fd9d852339231a2e6834",
+   "registry_entry": "wan22-i2v-a14b",
+   "env_class_id": "df8b488f7b0a1a05bfbdd5770f8bdcb175e10f9671adffa4bdaf728044386095",
+   "min_price_bid": 6928601,
+   "cpu_model": null,
+   "cpu_model_none": "The registration names no CPU model.",
+   "registered": true,
+   "calibrated": true,
+   "calibrated_evidence": null,
+   "calibrated_evidence_unknown": "No public report is linked yet.",
+   "cross_host_checked": true,
+   "cross_host_evidence": null,
+   "cross_host_evidence_unknown": "No public report is linked yet.",
+   "onboarding": "open",
+   "ask_first_reason": null,
+   "ask_first_reason_none": "The check was compared across hosts of this card.",
+   "free_vram_mib": 90000,
+   "share_card": null,
+   "share_card_unknown": "No measurement next to another model is published. Treat it as no.",
+   "vram_peak_mib": 88900,
+   "vram_peak_method": null,
+   "vram_peak_method_unknown": "The support table gives the number without saying how it was measured.",
+   "cold_start_s": null,
+   "cold_start_s_unknown": "No measurement is published.",
+   "longest_order_s": null,
+   "longest_order_s_unknown": "No measurement is published."
+  },
+  {
+   "card": "rtx-pro-6000-server",
+   "variant": "wan2.2-i2v-720p-video",
+   "network": "trueopen-testnet-2",
+   "profile_version": 1,
+   "chain_model_id": "e178c2ba475d2bb93d0455fa3d3cdb7baf9cb09f4e33826fb1a97b9eca6667e1",
+   "manifest_url": "https://raw.githubusercontent.com/TrueOpen/public-model-registry/main/models/trueopen-testnet-2/video-720p-pro6000s/manifest.canonical.json",
+   "manifest_sha256": "6833e3d3c7709d13e7f5c79b245d31150440896a84c4288484b5e03a5b330652",
+   "registry_url": "https://raw.githubusercontent.com/TrueOpen/public-model-registry/main/models/trueopen-testnet-2/video-pro6000s/registry.json",
    "registry_sha256": "2f24d3dda204647cdd799febaf274a631b9af5c7f8d0fd9d852339231a2e6834",
    "registry_entry": "wan22-i2v-a14b-720p",
    "env_class_id": "df8b488f7b0a1a05bfbdd5770f8bdcb175e10f9671adffa4bdaf728044386095",
