@@ -56,7 +56,7 @@
   "on_withdrawal": null,
   "on_withdrawal_unknown": "Not fixed yet.",
   "connection": {
-   "protocol": "vllm-openai",
+   "protocol": "openai-local",
    "link": null,
    "link_unknown": "The installer has no text engine yet, so this is not fixed.",
    "credentials": null,
@@ -90,7 +90,7 @@
     }
    }
   ],
-  "note": "The manifest recommends vllm 0.8.x; whether that release runs this model was not checked."
+  "note": "The testnet-1 manifest recommends vllm 0.8.x (unchecked); for trueopen-testnet-2 re-registration the target runtime is vllm 0.31.0 with tool parser qwen3_xml and reasoning parser qwen3."
  },
  "needs": {
   "os": "linux",
