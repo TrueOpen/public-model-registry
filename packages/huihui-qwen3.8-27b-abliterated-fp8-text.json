@@ -63,7 +63,7 @@
   "on_withdrawal": null,
   "on_withdrawal_unknown": "Not fixed yet.",
   "connection": {
-   "protocol": "vllm-openai",
+   "protocol": "openai-local",
    "link": null,
    "link_unknown": "The installer has no text engine yet, so this is not fixed.",
    "credentials": null,

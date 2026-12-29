@@ -285,15 +285,26 @@ class RealPackages(unittest.TestCase):
     def test_all_pass_and_none_is_open(self):
         results = check.check(REPO)
         self.assertEqual({r.path.stem: r.problems for r in results}, {name: [] for name in (
-            "huihui-qwen3.8-27b-abliterated-fp8-text", "illustrious-xl-2.0-image", "qwen3-tts-1.7b-speech", "qwen3.8-27b-fp8-text", "wan2.2-i2v-a14b-video")})
+            "huihui-qwen3.8-27b-abliterated-fp8-text", "illustrious-xl-2.0-image", "qwen3-tts-1.7b-speech", "qwen3.5-4b-fp8-text", "qwen3.8-27b-fp8-text", "wan2.2-i2v-a14b-video")})
         self.assertEqual({r.state for r in results}, {"testnet"})
         t2_counts = {r.path.stem: sum(1 for row in r.data["support"] if row["network"] == "trueopen-testnet-2") for r in results}
         self.assertEqual(t2_counts, {
             "huihui-qwen3.8-27b-abliterated-fp8-text": 0,
             "illustrious-xl-2.0-image": 1,
             "qwen3-tts-1.7b-speech": 1,
+            "qwen3.5-4b-fp8-text": 0,
             "qwen3.8-27b-fp8-text": 0,
             "wan2.2-i2v-a14b-video": 2,
+        })
+        text_protocols = {
+            r.path.stem: r.data["engine"]["connection"]["protocol"]
+            for r in results
+            if r.data["engine"]["name"] == "text"
+        }
+        self.assertEqual(text_protocols, {
+            "huihui-qwen3.8-27b-abliterated-fp8-text": "openai-local",
+            "qwen3.5-4b-fp8-text": "openai-local",
+            "qwen3.8-27b-fp8-text": "openai-local",
         })
 
     def test_the_known_licence_conflicts_are_reported(self):
@@ -318,7 +329,7 @@ class RealPackages(unittest.TestCase):
         with contextlib.redirect_stdout(out):
             self.assertEqual(check.main([]), 0)
             self.assertEqual(check.main([str(REPO / "packages/qwen3-tts-1.7b-speech.json")]), 0)
-        self.assertIn("0 problem(s) in 5 package(s)", out.getvalue())
+        self.assertIn("0 problem(s) in 6 package(s)", out.getvalue())
         self.assertIn("0 problem(s) in 1 package(s)", out.getvalue())
         self.assertIn("  unknown  self_test: No fixed inputs", out.getvalue())
         self.assertIn("  conflict  components[0].licence: the sources disagree", out.getvalue())
