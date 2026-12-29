@@ -201,7 +201,11 @@ PACKAGE = {
 }
 
 # Where the files of a chain lie in this repository.
-NETWORKS = {"trueopen-testnet-1": ("models/testnet/",), "trueopen-localnet-1": ("models/devnet/", "models/registered/")}
+NETWORKS = {
+    "trueopen-testnet-1": ("models/testnet/",),
+    "trueopen-testnet-2": ("models/trueopen-testnet-2/",),
+    "trueopen-localnet-1": ("models/devnet/", "models/registered/"),
+}
 
 # How strict a state is. A retired package may keep the gaps a testnet one may have.
 STRICT = {"draft": 0, "testnet": 1, "retired": 1, "open": 2}
