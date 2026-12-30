@@ -59,16 +59,16 @@
    {
     "version": "0.1.0-testnet",
     "url": "https://github.com/TrueOpen/public-model-registry/releases/download/engines-media-v0.1.0-testnet/speech-engine.tar.gz",
-    "sha256": "bc8f73513f39c91975ac651ae835b8c209cc9cafbd4a94defb041417fffe15e4",
+    "sha256": "1c3e911de40de931381a7625713b27754499c660b2b5e8ed2a318fba466331e8",
     "published_on": "2026-12-30",
     "env_class_ids": [
-     "576b53613f5a50b507e73f013bedeee4c024f366bd0dcc78d5b27788f0e212c9"
+     "7a17ff252ab4db82c528afbbfbe90c9cdcbe731bc4ca8fd8806fc4dccaf5b4ba"
     ],
     "chain_model_ids": null,
     "chain_model_ids_none": "This model is matched by its environment class id.",
     "withdrawn": null,
     "withdrawn_none": "Not withdrawn.",
-    "note": "Clean public standalone testnet engine package (qwen3tts-public-standalone-v1: greedy single-shot qwen_tts, max_new_tokens=220, max_input_chars=160, HTTP 422 on frame-cap truncation, uncalibrated full-waveform PCM replay check); does not target the legacy private-worker env_class_id listed in support[] and ships an empty selftest-reference.json until cross-host calibration completes. Exact release tarball live-GPU execution is pending."
+    "note": "Clean public standalone testnet engine package (qwen3tts-public-standalone-v1: greedy single-shot qwen_tts 0.1.1, max_new_tokens=220 yielding up to 219 frames, HTTP 422 on >=219 frames so usable specs stay <=218 frames, max_input_chars=160, language allowlist [Auto] mapped to English, uncalibrated full-waveform PCM replay check); does not target the legacy private-worker env_class_id listed in support[] and ships an empty selftest-reference.json until cross-host calibration completes. Exact release tarball live-GPU execution is pending."
    }
   ],
   "on_withdrawal": null,

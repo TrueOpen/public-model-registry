@@ -332,13 +332,13 @@ class RealPackages(unittest.TestCase):
         expected = {
             "illustrious-xl-2.0-image": (
                 "https://github.com/TrueOpen/public-model-registry/releases/download/engines-media-v0.1.0-testnet/image-engine.tar.gz",
-                "e9466e2dd2eca12447184f2089a6ea5fa87a19a37a47cf837d22d4c5b35a1267",
-                ["376d050d54ed10567ae95d4e36338b02c4fea0667bfb7fd87f9a51c76a7988f1"],
+                "567838a20ea97d304c250b6a1acdd629e01668d541be72e34248bbdb89977ba8",
+                ["b23e1e3f4992890399f7877367fa07eae734d3708124aff956e9edd741efa134"],
             ),
             "qwen3-tts-1.7b-speech": (
                 "https://github.com/TrueOpen/public-model-registry/releases/download/engines-media-v0.1.0-testnet/speech-engine.tar.gz",
-                "bc8f73513f39c91975ac651ae835b8c209cc9cafbd4a94defb041417fffe15e4",
-                ["576b53613f5a50b507e73f013bedeee4c024f366bd0dcc78d5b27788f0e212c9"],
+                "1c3e911de40de931381a7625713b27754499c660b2b5e8ed2a318fba466331e8",
+                ["7a17ff252ab4db82c528afbbfbe90c9cdcbe731bc4ca8fd8806fc4dccaf5b4ba"],
             ),
         }
         for stem, (url, sha256, env_ids) in expected.items():
