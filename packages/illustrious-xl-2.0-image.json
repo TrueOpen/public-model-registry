@@ -209,10 +209,23 @@
  ],
  "engine": {
   "name": "image",
-  "publisher": null,
-  "publisher_unknown": "No engine package is published, so nobody is named as its publisher yet.",
-  "packages": null,
-  "packages_none": "No engine package is published. Until there is one, nobody outside can install this model.",
+  "publisher": "TrueOpen",
+  "packages": [
+   {
+    "version": "0.1.0-testnet",
+    "url": "https://github.com/TrueOpen/public-model-registry/releases/download/engines-media-v0.1.0-testnet/image-engine.tar.gz",
+    "sha256": "54ac778a194e8d9391dcbaac8fecd9cd32a055b937e6de87422994339a2fa6a6",
+    "published_on": "2026-12-29",
+    "env_class_ids": [
+     "91c29b606198917705659b61805e50776a9785ea574e1f9cc7a78564b6e785f6"
+    ],
+    "chain_model_ids": null,
+    "chain_model_ids_none": "This model is matched by its environment class id.",
+    "withdrawn": null,
+    "withdrawn_none": "Not withdrawn.",
+    "note": "Clean public standalone testnet engine package (clean-v2 frozen-scheduler class); does not target the legacy private-worker env_class_ids listed in support[] and ships an empty selftest-reference.json until cross-host calibration completes."
+   }
+  ],
   "on_withdrawal": null,
   "on_withdrawal_unknown": "Not fixed yet.",
   "connection": {
@@ -459,12 +472,12 @@
  "privacy": {
   "input_encrypted": false,
   "logs_without_content": null,
-  "logs_without_content_unknown": "Cannot be shown before an engine package is published.",
+  "logs_without_content_unknown": "Not independently evidenced in public yet.",
   "telemetry_off": null,
-  "telemetry_off_unknown": "Cannot be shown before an engine package is published.",
+  "telemetry_off_unknown": "Not independently evidenced in public yet.",
   "telemetry_env": {},
   "evidence": null,
-  "evidence_unknown": "No engine package is published yet."
+  "evidence_unknown": "No public privacy audit report is linked yet."
  },
  "self_test": null,
  "self_test_unknown": "No fixed inputs with a pass mark are published for this model."

@@ -321,8 +321,37 @@ class RealPackages(unittest.TestCase):
                 copy_path.write_text(json.dumps(data))
                 p = check.Package(REPO, copy_path).check()
             text = "\n".join(p.problems)
-            self.assertIn("an open package needs a published engine package", text)
+            if data["engine"]["packages"] is None:
+                self.assertIn("an open package needs a published engine package", text)
+            else:
+                self.assertIn("no engine package in use names it", text)
             self.assertIn("an open package needs every licence verified", text)
+
+    def test_published_media_engine_packages(self):
+        results = {r.path.stem: r.data for r in check.check(REPO)}
+        expected = {
+            "illustrious-xl-2.0-image": (
+                "https://github.com/TrueOpen/public-model-registry/releases/download/engines-media-v0.1.0-testnet/image-engine.tar.gz",
+                "54ac778a194e8d9391dcbaac8fecd9cd32a055b937e6de87422994339a2fa6a6",
+                ["91c29b606198917705659b61805e50776a9785ea574e1f9cc7a78564b6e785f6"],
+            ),
+            "qwen3-tts-1.7b-speech": (
+                "https://github.com/TrueOpen/public-model-registry/releases/download/engines-media-v0.1.0-testnet/speech-engine.tar.gz",
+                "ec01a101dc387b00d95cfc6c6a110afc41dbc7a26fd19034e9ff24e5d5e9380b",
+                ["6421ec5c4227aca6d0e9ab0fb30a149728f9a86c6dcef065df0ca3188be189c4"],
+            ),
+        }
+        for stem, (url, sha256, env_ids) in expected.items():
+            pkg = results[stem]
+            self.assertEqual(pkg["lifecycle"]["state"], "testnet")
+            self.assertEqual(pkg["engine"]["publisher"], "TrueOpen")
+            self.assertEqual(len(pkg["engine"]["packages"]), 1)
+            entry = pkg["engine"]["packages"][0]
+            self.assertEqual(entry["version"], "0.1.0-testnet")
+            self.assertEqual(entry["url"], url)
+            self.assertEqual(entry["sha256"], sha256)
+            self.assertEqual(entry["env_class_ids"], env_ids)
+            self.assertIsNone(entry["withdrawn"])
 
     def test_command_line(self):
         out = io.StringIO()
