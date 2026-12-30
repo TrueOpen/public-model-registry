@@ -321,8 +321,48 @@ class RealPackages(unittest.TestCase):
                 copy_path.write_text(json.dumps(data))
                 p = check.Package(REPO, copy_path).check()
             text = "\n".join(p.problems)
-            self.assertIn("an open package needs a published engine package", text)
+            if data["engine"]["packages"] is None:
+                self.assertIn("an open package needs a published engine package", text)
+            else:
+                self.assertIn("no engine package in use names it", text)
             self.assertIn("an open package needs every licence verified", text)
+
+    def test_published_media_engine_packages(self):
+        results = {r.path.stem: r.data for r in check.check(REPO)}
+        expected = {
+            "illustrious-xl-2.0-image": (
+                "https://github.com/TrueOpen/public-model-registry/releases/download/engines-media-v0.1.0-testnet/image-engine.tar.gz",
+                "1de156f8b679c4990261fd899c4c7f70c0a4161d696b3f291ecdd592cc302718",
+                ["5cb1214ac18e8f8728e0b530269f8df58699822fe2a4f527f7d6c7f65ea3f729"],
+            ),
+            "qwen3-tts-1.7b-speech": (
+                "https://github.com/TrueOpen/public-model-registry/releases/download/engines-media-v0.1.0-testnet/speech-engine.tar.gz",
+                "8d04878d55d11f107a77a5a482ca37bf99223d76073a2af73c8194358690b9d4",
+                ["a1b62843c07618844ca3edc3f60cb2ed06bc1c367fe471b5315ca1606ef4ee1c"],
+            ),
+        }
+        for stem, (url, sha256, env_ids) in expected.items():
+            pkg = results[stem]
+            self.assertEqual(pkg["lifecycle"]["state"], "testnet")
+            self.assertEqual(pkg["engine"]["publisher"], "TrueOpen")
+            self.assertEqual(len(pkg["engine"]["packages"]), 1)
+            entry = pkg["engine"]["packages"][0]
+            self.assertEqual(entry["version"], "0.1.0-testnet")
+            self.assertEqual(entry["published_on"], "2026-12-30")
+            self.assertEqual(entry["url"], url)
+            self.assertEqual(entry["sha256"], sha256)
+            self.assertEqual(entry["env_class_ids"], env_ids)
+            self.assertIsNone(entry["withdrawn"])
+            self.assertIn("must not register for the verifier role", entry["note"])
+            self.assertIn("stake for verification", entry["note"])
+            self.assertIn("model weights and pip-installed third-party packages remain under their own respective licenses", entry["note"])
+            lic = pkg["engine"]["licences"][0]["licence"]
+            self.assertEqual(lic["name"], "apache-2.0")
+            self.assertEqual(lic["text_url"], "https://www.apache.org/licenses/LICENSE-2.0")
+            self.assertEqual(lic["status"], "unverified")
+            self.assertEqual(lic["sources"][0]["url"], url)
+            self.assertEqual(lic["sources"][0]["says"], "apache-2.0")
+            self.assertIn("model weights and pip-installed third-party packages remain under their own respective licenses", lic["note"])
 
     def test_command_line(self):
         out = io.StringIO()

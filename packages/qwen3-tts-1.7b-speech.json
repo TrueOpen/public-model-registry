@@ -54,10 +54,23 @@
  ],
  "engine": {
   "name": "speech",
-  "publisher": null,
-  "publisher_unknown": "No engine package is published, so nobody is named as its publisher yet.",
-  "packages": null,
-  "packages_none": "No engine package is published. Until there is one, nobody outside can install this model.",
+  "publisher": "TrueOpen",
+  "packages": [
+   {
+    "version": "0.1.0-testnet",
+    "url": "https://github.com/TrueOpen/public-model-registry/releases/download/engines-media-v0.1.0-testnet/speech-engine.tar.gz",
+    "sha256": "8d04878d55d11f107a77a5a482ca37bf99223d76073a2af73c8194358690b9d4",
+    "published_on": "2026-12-30",
+    "env_class_ids": [
+     "a1b62843c07618844ca3edc3f60cb2ed06bc1c367fe471b5315ca1606ef4ee1c"
+    ],
+    "chain_model_ids": null,
+    "chain_model_ids_none": "This model is matched by its environment class id.",
+    "withdrawn": null,
+    "withdrawn_none": "Not withdrawn.",
+    "note": "Clean public standalone testnet engine package (qwen3tts-public-standalone-v1: greedy single-shot qwen_tts 0.1.1, max_new_tokens=220 yielding up to 219 frames, HTTP 422 on >=219 frames so usable specs stay <=218 frames, max_input_chars=160, language allowlist [Auto] mapped to English, uncalibrated full-waveform PCM replay check); does not target the legacy private-worker env_class_id listed in support[] and ships an empty selftest-reference.json until cross-host calibration completes. Before cross-machine calibration completes, operators must not register for the verifier role or stake for verification (provisional thresholds and exact waveform length matching can reject honest cross-machine results). Verified end-to-end on two distinct RTX PRO 6000 Blackwell Server Edition hosts (5/5 honest orders passed bin/verify with 0.0 measured delta); formal cross-host calibration is still pending. Apache-2.0 covers only TrueOpen engine and wrapper code in this archive; model weights and pip-installed third-party packages remain under their own respective licenses."
+   }
+  ],
   "on_withdrawal": null,
   "on_withdrawal_unknown": "Not fixed yet.",
   "connection": {
@@ -77,23 +90,21 @@
    {
     "covers": "the engine and checking code of TrueOpen",
     "licence": {
-     "name": null,
-     "name_unknown": "The engine code is not published and no licence for it is stated in public.",
-     "text_url": null,
-     "text_url_unknown": "See name.",
+     "name": "apache-2.0",
+     "text_url": "https://www.apache.org/licenses/LICENSE-2.0",
      "status": "unverified",
      "sources": [
       {
-       "url": "https://github.com/TrueOpen/gpu-node/blob/590b07079fe40507fa5b1bd023985cef2b2cea95/deploy/onboarding/engines/README.md",
-       "says": "",
-       "read_on": "2026-12-28"
+       "url": "https://github.com/TrueOpen/public-model-registry/releases/download/engines-media-v0.1.0-testnet/speech-engine.tar.gz",
+       "says": "apache-2.0",
+       "read_on": "2026-12-30"
       }
      ],
      "terms": null,
-     "terms_unknown": "See name.",
+     "terms_unknown": "Not recorded yet.",
      "check": null,
      "check_unknown": "Not checked yet.",
-     "note": "The page describes the engine package and states no licence."
+     "note": "Apache-2.0 covers only TrueOpen engine and wrapper code in the published testnet archive (bin/, engine/, src/); model weights and pip-installed third-party packages remain under their own respective licenses."
     }
    }
   ]
@@ -217,14 +228,14 @@
  "privacy": {
   "input_encrypted": false,
   "logs_without_content": null,
-  "logs_without_content_unknown": "Cannot be shown before an engine package is published.",
+  "logs_without_content_unknown": "Not independently evidenced in public yet.",
   "telemetry_off": null,
-  "telemetry_off_unknown": "Cannot be shown before an engine package is published.",
+  "telemetry_off_unknown": "Not independently evidenced in public yet.",
   "telemetry_env": {
    "ORT_DISABLE_TELEMETRY": "1"
   },
   "evidence": null,
-  "evidence_unknown": "No engine package is published yet.",
+  "evidence_unknown": "No public privacy audit report is linked yet.",
   "note": "The environment class includes onnxruntime 1.32.0, which can report to its maker; this variable, set before it starts, turns that off: https://github.com/microsoft/onnxruntime/blob/main/docs/Privacy.md"
  },
  "self_test": null,
