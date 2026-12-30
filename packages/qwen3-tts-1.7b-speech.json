@@ -59,16 +59,16 @@
    {
     "version": "0.1.0-testnet",
     "url": "https://github.com/TrueOpen/public-model-registry/releases/download/engines-media-v0.1.0-testnet/speech-engine.tar.gz",
-    "sha256": "422488820de8ff08176eba7036fcb4b4bc3d1869a5a91771d29fd617a8ff73a9",
+    "sha256": "63f344d039340cb09afffda04a3b52984a923b9e557436c1d932487d307694ca",
     "published_on": "2026-12-30",
     "env_class_ids": [
-     "9380d6ddb40cb5ebdf86bbd60036b4dc3494e506f85142d75fb570f66b79db12"
+     "b52caf4438de921be02cd796a2fe7a68ada5538f6ef0d73253b78397cc15e14d"
     ],
     "chain_model_ids": null,
     "chain_model_ids_none": "This model is matched by its environment class id.",
     "withdrawn": null,
     "withdrawn_none": "Not withdrawn.",
-    "note": "Clean public standalone testnet engine package (qwen3tts-public-standalone-v1: greedy single-shot qwen_tts 0.1.1, max_new_tokens=220 yielding up to 219 frames, HTTP 422 on >=219 frames so usable specs stay <=218 frames, max_input_chars=160, language allowlist [Auto] mapped to English, uncalibrated full-waveform PCM replay check); does not target the legacy private-worker env_class_id listed in support[] and ships an empty selftest-reference.json until cross-host calibration completes. Exact release tarball live-GPU execution is pending."
+    "note": "Clean public standalone testnet engine package (qwen3tts-public-standalone-v1: greedy single-shot qwen_tts 0.1.1, max_new_tokens=220 yielding up to 219 frames, HTTP 422 on >=219 frames so usable specs stay <=218 frames, max_input_chars=160, language allowlist [Auto] mapped to English, uncalibrated full-waveform PCM replay check); does not target the legacy private-worker env_class_id listed in support[] and ships an empty selftest-reference.json until cross-host calibration completes. Before cross-machine calibration completes, operators must not register for the verifier role or stake for verification (provisional thresholds and exact waveform length matching can reject honest cross-machine results). Exact release tarball live-GPU execution is pending."
    }
   ],
   "on_withdrawal": null,

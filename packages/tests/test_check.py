@@ -332,13 +332,13 @@ class RealPackages(unittest.TestCase):
         expected = {
             "illustrious-xl-2.0-image": (
                 "https://github.com/TrueOpen/public-model-registry/releases/download/engines-media-v0.1.0-testnet/image-engine.tar.gz",
-                "d31a13ba4d82e0120315feaf013662ed14aade464d0362e47080b48bce6f21b6",
-                ["4d3af6ce5392437694f04c9be5453bbcd2d55d13e5de8ec3edd354feb8ddfe8f"],
+                "1b3683e9d48c7817a1adfef664766bdf57352d6e73aef89fe81c2a85380615fb",
+                ["5cb1214ac18e8f8728e0b530269f8df58699822fe2a4f527f7d6c7f65ea3f729"],
             ),
             "qwen3-tts-1.7b-speech": (
                 "https://github.com/TrueOpen/public-model-registry/releases/download/engines-media-v0.1.0-testnet/speech-engine.tar.gz",
-                "422488820de8ff08176eba7036fcb4b4bc3d1869a5a91771d29fd617a8ff73a9",
-                ["9380d6ddb40cb5ebdf86bbd60036b4dc3494e506f85142d75fb570f66b79db12"],
+                "63f344d039340cb09afffda04a3b52984a923b9e557436c1d932487d307694ca",
+                ["b52caf4438de921be02cd796a2fe7a68ada5538f6ef0d73253b78397cc15e14d"],
             ),
         }
         for stem, (url, sha256, env_ids) in expected.items():
@@ -353,6 +353,8 @@ class RealPackages(unittest.TestCase):
             self.assertEqual(entry["sha256"], sha256)
             self.assertEqual(entry["env_class_ids"], env_ids)
             self.assertIsNone(entry["withdrawn"])
+            self.assertIn("must not register for the verifier role", entry["note"])
+            self.assertIn("stake for verification", entry["note"])
             self.assertNotIn("not published", pkg["engine"]["licences"][0]["licence"]["name_unknown"])
 
     def test_command_line(self):

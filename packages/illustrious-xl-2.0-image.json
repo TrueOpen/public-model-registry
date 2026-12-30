@@ -214,16 +214,16 @@
    {
     "version": "0.1.0-testnet",
     "url": "https://github.com/TrueOpen/public-model-registry/releases/download/engines-media-v0.1.0-testnet/image-engine.tar.gz",
-    "sha256": "d31a13ba4d82e0120315feaf013662ed14aade464d0362e47080b48bce6f21b6",
+    "sha256": "1b3683e9d48c7817a1adfef664766bdf57352d6e73aef89fe81c2a85380615fb",
     "published_on": "2026-12-30",
     "env_class_ids": [
-     "4d3af6ce5392437694f04c9be5453bbcd2d55d13e5de8ec3edd354feb8ddfe8f"
+     "5cb1214ac18e8f8728e0b530269f8df58699822fe2a4f527f7d6c7f65ea3f729"
     ],
     "chain_model_ids": null,
     "chain_model_ids_none": "This model is matched by its environment class id.",
     "withdrawn": null,
     "withdrawn_none": "Not withdrawn.",
-    "note": "Clean public standalone testnet engine package (clean-v2 frozen-scheduler class); does not target the legacy private-worker env_class_ids listed in support[] and ships an empty selftest-reference.json until cross-host calibration completes. Preflight checks the 9 safety classifier files on disk only and does not execute runtime output safety screening (including minor and NSFW content); testnet-only, must not serve real end users. Exact release tarball live-GPU execution is pending."
+    "note": "Clean public standalone testnet engine package (clean-v2 frozen-scheduler class); does not target the legacy private-worker env_class_ids listed in support[] and ships an empty selftest-reference.json until cross-host calibration completes. Before cross-machine calibration completes, operators must not register for the verifier role or stake for verification (provisional thresholds can reject honest cross-machine results). Preflight checks the 9 safety classifier files on disk only and does not execute runtime output safety screening (including minor and NSFW content); testnet-only, must not serve real end users. Exact release tarball live-GPU execution is pending."
    }
   ],
   "on_withdrawal": null,
