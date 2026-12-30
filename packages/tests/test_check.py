@@ -332,13 +332,13 @@ class RealPackages(unittest.TestCase):
         expected = {
             "illustrious-xl-2.0-image": (
                 "https://github.com/TrueOpen/public-model-registry/releases/download/engines-media-v0.1.0-testnet/image-engine.tar.gz",
-                "1b3683e9d48c7817a1adfef664766bdf57352d6e73aef89fe81c2a85380615fb",
+                "1de156f8b679c4990261fd899c4c7f70c0a4161d696b3f291ecdd592cc302718",
                 ["5cb1214ac18e8f8728e0b530269f8df58699822fe2a4f527f7d6c7f65ea3f729"],
             ),
             "qwen3-tts-1.7b-speech": (
                 "https://github.com/TrueOpen/public-model-registry/releases/download/engines-media-v0.1.0-testnet/speech-engine.tar.gz",
-                "63f344d039340cb09afffda04a3b52984a923b9e557436c1d932487d307694ca",
-                ["b52caf4438de921be02cd796a2fe7a68ada5538f6ef0d73253b78397cc15e14d"],
+                "8d04878d55d11f107a77a5a482ca37bf99223d76073a2af73c8194358690b9d4",
+                ["a1b62843c07618844ca3edc3f60cb2ed06bc1c367fe471b5315ca1606ef4ee1c"],
             ),
         }
         for stem, (url, sha256, env_ids) in expected.items():
@@ -355,7 +355,14 @@ class RealPackages(unittest.TestCase):
             self.assertIsNone(entry["withdrawn"])
             self.assertIn("must not register for the verifier role", entry["note"])
             self.assertIn("stake for verification", entry["note"])
-            self.assertNotIn("not published", pkg["engine"]["licences"][0]["licence"]["name_unknown"])
+            self.assertIn("model weights and pip-installed third-party packages remain under their own respective licenses", entry["note"])
+            lic = pkg["engine"]["licences"][0]["licence"]
+            self.assertEqual(lic["name"], "apache-2.0")
+            self.assertEqual(lic["text_url"], "https://www.apache.org/licenses/LICENSE-2.0")
+            self.assertEqual(lic["status"], "unverified")
+            self.assertEqual(lic["sources"][0]["url"], url)
+            self.assertEqual(lic["sources"][0]["says"], "apache-2.0")
+            self.assertIn("model weights and pip-installed third-party packages remain under their own respective licenses", lic["note"])
 
     def test_command_line(self):
         out = io.StringIO()

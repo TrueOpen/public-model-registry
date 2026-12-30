@@ -214,7 +214,7 @@
    {
     "version": "0.1.0-testnet",
     "url": "https://github.com/TrueOpen/public-model-registry/releases/download/engines-media-v0.1.0-testnet/image-engine.tar.gz",
-    "sha256": "1b3683e9d48c7817a1adfef664766bdf57352d6e73aef89fe81c2a85380615fb",
+    "sha256": "1de156f8b679c4990261fd899c4c7f70c0a4161d696b3f291ecdd592cc302718",
     "published_on": "2026-12-30",
     "env_class_ids": [
      "5cb1214ac18e8f8728e0b530269f8df58699822fe2a4f527f7d6c7f65ea3f729"
@@ -223,7 +223,7 @@
     "chain_model_ids_none": "This model is matched by its environment class id.",
     "withdrawn": null,
     "withdrawn_none": "Not withdrawn.",
-    "note": "Clean public standalone testnet engine package (clean-v2 frozen-scheduler class); does not target the legacy private-worker env_class_ids listed in support[] and ships an empty selftest-reference.json until cross-host calibration completes. Before cross-machine calibration completes, operators must not register for the verifier role or stake for verification (provisional thresholds can reject honest cross-machine results). Preflight checks the 9 safety classifier files on disk only and does not execute runtime output safety screening (including minor and NSFW content); testnet-only, must not serve real end users. Exact release tarball live-GPU execution is pending."
+    "note": "Clean public standalone testnet engine package (clean-v2 frozen-scheduler class); does not target the legacy private-worker env_class_ids listed in support[] and ships an empty selftest-reference.json until cross-host calibration completes. Before cross-machine calibration completes, operators must not register for the verifier role or stake for verification (provisional thresholds can reject honest cross-machine results). Preflight checks the 9 safety classifier files on disk only and does not execute runtime output safety screening (including minor and NSFW content); testnet-only, must not serve real end users. Verified end-to-end on two distinct RTX PRO 6000 Blackwell Server Edition hosts (5/5 honest orders passed bin/verify with 0.0 measured delta); formal cross-host calibration is still pending. Apache-2.0 covers only TrueOpen engine and wrapper code in this archive; model weights and pip-installed third-party packages remain under their own respective licenses."
    }
   ],
   "on_withdrawal": null,
@@ -245,23 +245,21 @@
    {
     "covers": "the engine and checking code of TrueOpen",
     "licence": {
-     "name": null,
-     "name_unknown": "A testnet engine package is prepared for release, but no licence for its code is stated in the package or public documentation yet.",
-     "text_url": null,
-     "text_url_unknown": "See name.",
+     "name": "apache-2.0",
+     "text_url": "https://www.apache.org/licenses/LICENSE-2.0",
      "status": "unverified",
      "sources": [
       {
-       "url": "https://github.com/TrueOpen/gpu-node/blob/590b07079fe40507fa5b1bd023985cef2b2cea95/deploy/onboarding/engines/README.md",
-       "says": "",
-       "read_on": "2026-12-28"
+       "url": "https://github.com/TrueOpen/public-model-registry/releases/download/engines-media-v0.1.0-testnet/image-engine.tar.gz",
+       "says": "apache-2.0",
+       "read_on": "2026-12-30"
       }
      ],
      "terms": null,
-     "terms_unknown": "See name.",
+     "terms_unknown": "Not recorded yet.",
      "check": null,
      "check_unknown": "Not checked yet.",
-     "note": "The page describes the engine package and states no licence."
+     "note": "Apache-2.0 covers only TrueOpen engine and wrapper code in the published testnet archive (bin/, engine/, src/); model weights and pip-installed third-party packages remain under their own respective licenses."
     }
    }
   ],
