@@ -59,16 +59,16 @@
    {
     "version": "0.1.0-testnet",
     "url": "https://github.com/TrueOpen/public-model-registry/releases/download/engines-media-v0.1.0-testnet/speech-engine.tar.gz",
-    "sha256": "ec01a101dc387b00d95cfc6c6a110afc41dbc7a26fd19034e9ff24e5d5e9380b",
-    "published_on": "2026-12-29",
+    "sha256": "bc8f73513f39c91975ac651ae835b8c209cc9cafbd4a94defb041417fffe15e4",
+    "published_on": "2026-12-30",
     "env_class_ids": [
-     "6421ec5c4227aca6d0e9ab0fb30a149728f9a86c6dcef065df0ca3188be189c4"
+     "576b53613f5a50b507e73f013bedeee4c024f366bd0dcc78d5b27788f0e212c9"
     ],
     "chain_model_ids": null,
     "chain_model_ids_none": "This model is matched by its environment class id.",
     "withdrawn": null,
     "withdrawn_none": "Not withdrawn.",
-    "note": "Clean public standalone testnet engine package (qwen3tts-fg1 class); does not target the legacy private-worker env_class_id listed in support[] and ships an empty selftest-reference.json until cross-host calibration completes."
+    "note": "Clean public standalone testnet engine package (qwen3tts-public-standalone-v1: greedy single-shot qwen_tts, max_new_tokens=220, max_input_chars=160, HTTP 422 on frame-cap truncation, uncalibrated full-waveform PCM replay check); does not target the legacy private-worker env_class_id listed in support[] and ships an empty selftest-reference.json until cross-host calibration completes. Exact release tarball live-GPU execution is pending."
    }
   ],
   "on_withdrawal": null,
@@ -91,7 +91,7 @@
     "covers": "the engine and checking code of TrueOpen",
     "licence": {
      "name": null,
-     "name_unknown": "The engine code is not published and no licence for it is stated in public.",
+     "name_unknown": "A testnet engine package is prepared for release, but no licence for its code is stated in the package or public documentation yet.",
      "text_url": null,
      "text_url_unknown": "See name.",
      "status": "unverified",

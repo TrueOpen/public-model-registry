@@ -214,16 +214,16 @@
    {
     "version": "0.1.0-testnet",
     "url": "https://github.com/TrueOpen/public-model-registry/releases/download/engines-media-v0.1.0-testnet/image-engine.tar.gz",
-    "sha256": "54ac778a194e8d9391dcbaac8fecd9cd32a055b937e6de87422994339a2fa6a6",
-    "published_on": "2026-12-29",
+    "sha256": "e9466e2dd2eca12447184f2089a6ea5fa87a19a37a47cf837d22d4c5b35a1267",
+    "published_on": "2026-12-30",
     "env_class_ids": [
-     "91c29b606198917705659b61805e50776a9785ea574e1f9cc7a78564b6e785f6"
+     "376d050d54ed10567ae95d4e36338b02c4fea0667bfb7fd87f9a51c76a7988f1"
     ],
     "chain_model_ids": null,
     "chain_model_ids_none": "This model is matched by its environment class id.",
     "withdrawn": null,
     "withdrawn_none": "Not withdrawn.",
-    "note": "Clean public standalone testnet engine package (clean-v2 frozen-scheduler class); does not target the legacy private-worker env_class_ids listed in support[] and ships an empty selftest-reference.json until cross-host calibration completes."
+    "note": "Clean public standalone testnet engine package (clean-v2 frozen-scheduler class); does not target the legacy private-worker env_class_ids listed in support[] and ships an empty selftest-reference.json until cross-host calibration completes. Preflight checks the 9 safety classifier files on disk only and does not execute runtime output safety screening (including minor and NSFW content); testnet-only, must not serve real end users. Exact release tarball live-GPU execution is pending."
    }
   ],
   "on_withdrawal": null,
@@ -246,7 +246,7 @@
     "covers": "the engine and checking code of TrueOpen",
     "licence": {
      "name": null,
-     "name_unknown": "The engine code is not published and no licence for it is stated in public.",
+     "name_unknown": "A testnet engine package is prepared for release, but no licence for its code is stated in the package or public documentation yet.",
      "text_url": null,
      "text_url_unknown": "See name.",
      "status": "unverified",
