@@ -214,10 +214,10 @@
    {
     "version": "0.1.0-testnet",
     "url": "https://github.com/TrueOpen/public-model-registry/releases/download/engines-media-v0.1.0-testnet/image-engine.tar.gz",
-    "sha256": "567838a20ea97d304c250b6a1acdd629e01668d541be72e34248bbdb89977ba8",
+    "sha256": "4046410c0cbf42d857e2e1ef9545717422bcd32c6fbeec56085d4ab89a4f4eae",
     "published_on": "2026-12-30",
     "env_class_ids": [
-     "b23e1e3f4992890399f7877367fa07eae734d3708124aff956e9edd741efa134"
+     "0a5ddbedbdb03222399c5a35637bf2643cfb1f7009287e5e4372e44d3a0429d1"
     ],
     "chain_model_ids": null,
     "chain_model_ids_none": "This model is matched by its environment class id.",

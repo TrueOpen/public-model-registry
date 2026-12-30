@@ -59,10 +59,10 @@
    {
     "version": "0.1.0-testnet",
     "url": "https://github.com/TrueOpen/public-model-registry/releases/download/engines-media-v0.1.0-testnet/speech-engine.tar.gz",
-    "sha256": "1c3e911de40de931381a7625713b27754499c660b2b5e8ed2a318fba466331e8",
+    "sha256": "88c74d7e56b2f517435a894865e20dd7a2e86a6729902eee0844345893cf909e",
     "published_on": "2026-12-30",
     "env_class_ids": [
-     "7a17ff252ab4db82c528afbbfbe90c9cdcbe731bc4ca8fd8806fc4dccaf5b4ba"
+     "7b40a68deb259a4fd7349525cda2e5d5a42260b542d48e6da55c4bba9e1824c3"
     ],
     "chain_model_ids": null,
     "chain_model_ids_none": "This model is matched by its environment class id.",
