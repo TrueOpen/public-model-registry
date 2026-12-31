@@ -364,6 +364,69 @@ class RealPackages(unittest.TestCase):
             self.assertEqual(lic["sources"][0]["says"], "apache-2.0")
             self.assertIn("model weights and pip-installed third-party packages remain under their own respective licenses", lic["note"])
 
+    def test_published_video_engine_package(self):
+        results = {r.path.stem: r.data for r in check.check(REPO)}
+        pkg = results["wan2.2-i2v-a14b-video"]
+        url = "https://github.com/TrueOpen/public-model-registry/releases/download/engines-video-v0.1.0-testnet/video-engine.tar.gz"
+        self.assertEqual(pkg["lifecycle"]["state"], "testnet")
+        self.assertEqual(pkg["engine"]["publisher"], "TrueOpen")
+        self.assertEqual(len(pkg["engine"]["packages"]), 1)
+        entry = pkg["engine"]["packages"][0]
+        self.assertEqual(entry["version"], "0.1.0-testnet")
+        self.assertEqual(entry["published_on"], "2026-12-31")
+        self.assertEqual(entry["url"], url)
+        self.assertEqual(entry["sha256"], "8dce6f9a7e4bbcb06a55a6ed41fc5d210d3cd4472bc77a5eeabce700d46e8df9")
+        self.assertEqual(entry["env_class_ids"], ["b28291fec75d514245f5b554420558d955cb9ebb52fbbf78ca19247cb2272572"])
+        self.assertIsNone(entry["withdrawn"])
+        self.assertIn("must not register for the verifier role", entry["note"])
+        self.assertIn("stake for verification", entry["note"])
+        self.assertIn("no runtime output safety screening", entry["note"])
+        self.assertIn("model weights and pip-installed third-party packages remain under their own respective licenses", entry["note"])
+        self.assertIn("4bfb6f835adb046b3759a8cf7d1049f1bd07eb66", entry["note"])
+        conn = pkg["engine"]["connection"]
+        self.assertEqual(conn["protocol"], "ivc-service")
+        self.assertEqual(conn["link"], "plain_loopback")
+        self.assertEqual(conn["credentials"], [])
+        self.assertIs(conn["node_data_listener"], True)
+        self.assertEqual(conn["health"]["path"], "/v1/health")
+        lic0 = pkg["engine"]["licences"][0]["licence"]
+        self.assertEqual(lic0["name"], "apache-2.0")
+        self.assertEqual(lic0["text_url"], "https://www.apache.org/licenses/LICENSE-2.0")
+        self.assertEqual(lic0["status"], "unverified")
+        self.assertEqual(lic0["sources"][0]["url"], url)
+        self.assertEqual(lic0["sources"][0]["says"], "apache-2.0")
+        self.assertIn("model weights and pip-installed third-party packages remain under their own respective licenses", lic0["note"])
+        lic1 = pkg["engine"]["licences"][1]["licence"]
+        self.assertEqual(lic1["name"], "GPL-3.0")
+        self.assertIn("4bfb6f835adb046b3759a8cf7d1049f1bd07eb66", lic1["text_url"])
+        self.assertNotIn("before an engine package is published", pkg["privacy"]["logs_without_content_unknown"])
+        self.assertNotIn("No engine package is published", pkg["privacy"]["evidence_unknown"])
+
+    def test_text_openai_local_metadata(self):
+        results = {r.path.stem: r.data for r in check.check(REPO)}
+        expected_needs = {
+            "qwen3.5-4b-fp8-text": (32, 60),
+            "qwen3.8-27b-fp8-text": (64, 100),
+            "huihui-qwen3.8-27b-abliterated-fp8-text": (64, 100),
+        }
+        for stem, (ram_gb, disk_gb) in expected_needs.items():
+            pkg = results[stem]
+            conn = pkg["engine"]["connection"]
+            self.assertEqual(conn["protocol"], "openai-local")
+            self.assertEqual(conn["link"], "plain_loopback")
+            self.assertEqual(conn["credentials"], ["api_key"])
+            self.assertIs(conn["node_data_listener"], False)
+            self.assertEqual(conn["health"]["path"], "/health")
+            self.assertEqual(pkg["privacy"]["telemetry_env"], {
+                "DO_NOT_TRACK": "1",
+                "HF_HUB_DISABLE_TELEMETRY": "1",
+                "VLLM_NO_USAGE_STATS": "1",
+            })
+            self.assertIsNone(pkg["needs"]["driver_min"])
+            self.assertEqual(pkg["needs"]["ram_gb"], ram_gb)
+            self.assertEqual(pkg["needs"]["disk_gb"], disk_gb)
+            self.assertEqual(pkg["needs"]["ram_disk_basis"], "planned")
+
     def test_command_line(self):
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
