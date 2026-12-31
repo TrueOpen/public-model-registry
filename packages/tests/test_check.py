@@ -375,7 +375,7 @@ class RealPackages(unittest.TestCase):
         self.assertEqual(entry["version"], "0.1.0-testnet")
         self.assertEqual(entry["published_on"], "2026-12-31")
         self.assertEqual(entry["url"], url)
-        self.assertEqual(entry["sha256"], "095aac98db80bc1855a8c8588779b7cfdc7594b5775b6d3d08840efeb2bee40d")
+        self.assertEqual(entry["sha256"], "8dce6f9a7e4bbcb06a55a6ed41fc5d210d3cd4472bc77a5eeabce700d46e8df9")
         self.assertEqual(entry["env_class_ids"], ["b28291fec75d514245f5b554420558d955cb9ebb52fbbf78ca19247cb2272572"])
         self.assertIsNone(entry["withdrawn"])
         self.assertIn("must not register for the verifier role", entry["note"])

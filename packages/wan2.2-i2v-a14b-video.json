@@ -220,7 +220,7 @@
    {
     "version": "0.1.0-testnet",
     "url": "https://github.com/TrueOpen/public-model-registry/releases/download/engines-video-v0.1.0-testnet/video-engine.tar.gz",
-    "sha256": "095aac98db80bc1855a8c8588779b7cfdc7594b5775b6d3d08840efeb2bee40d",
+    "sha256": "8dce6f9a7e4bbcb06a55a6ed41fc5d210d3cd4472bc77a5eeabce700d46e8df9",
     "published_on": "2026-12-31",
     "env_class_ids": [
      "b28291fec75d514245f5b554420558d955cb9ebb52fbbf78ca19247cb2272572"
