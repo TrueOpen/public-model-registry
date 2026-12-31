@@ -215,10 +215,23 @@
  ],
  "engine": {
   "name": "video",
-  "publisher": null,
-  "publisher_unknown": "No engine package is published, so nobody is named as its publisher yet.",
-  "packages": null,
-  "packages_none": "No engine package is published. Until there is one, nobody outside can install this model.",
+  "publisher": "TrueOpen",
+  "packages": [
+   {
+    "version": "0.1.0-testnet",
+    "url": "https://github.com/TrueOpen/public-model-registry/releases/download/engines-video-v0.1.0-testnet/video-engine.tar.gz",
+    "sha256": "095aac98db80bc1855a8c8588779b7cfdc7594b5775b6d3d08840efeb2bee40d",
+    "published_on": "2026-12-31",
+    "env_class_ids": [
+     "b28291fec75d514245f5b554420558d955cb9ebb52fbbf78ca19247cb2272572"
+    ],
+    "chain_model_ids": null,
+    "chain_model_ids_none": "This model is matched by its environment class id.",
+    "withdrawn": null,
+    "withdrawn_none": "Not withdrawn.",
+    "note": "Clean public standalone testnet engine package (ivcw-env-2, CUDA 13.0, comfy-kitchen CUDA kernels, --disable-metadata, bin/verify CLI, populated 3-spec selftest-reference.json); does not target the legacy env_class_id listed in support[]. Testnet-only; no runtime output safety screening; must not serve real end users. Before cross-machine calibration completes and chain registration is updated to this env_class_id, operators must not register for the verifier role or stake for verification. Verified end-to-end across three distinct RTX PRO 6000 Blackwell Server Edition hosts (3/3 bit-identical selftest specs, 5/5 honest cross-machine orders passed bin/verify with 0.0 rel_l2 / 0.0 max_abs, 6/6 cheat/negative cases matched expected verdicts). Apache-2.0 covers only TrueOpen engine and wrapper code in this archive; ComfyUI (pinned commit 4bfb6f835adb046b3759a8cf7d1049f1bd07eb66) is fetched separately at install time under GPL-3.0 (src/ivcw/comfy_node/ivc_trace loads inside ComfyUI's process); model weights and pip-installed third-party packages remain under their own respective licenses."
+   }
+  ],
   "on_withdrawal": null,
   "on_withdrawal_unknown": "Not fixed yet.",
   "connection": {
@@ -235,23 +248,21 @@
    {
     "covers": "the engine and checking code of TrueOpen",
     "licence": {
-     "name": null,
-     "name_unknown": "The engine code is not published and no licence for it is stated in public.",
-     "text_url": null,
-     "text_url_unknown": "See name.",
+     "name": "apache-2.0",
+     "text_url": "https://www.apache.org/licenses/LICENSE-2.0",
      "status": "unverified",
      "sources": [
       {
-       "url": "https://github.com/TrueOpen/gpu-node/blob/590b07079fe40507fa5b1bd023985cef2b2cea95/deploy/onboarding/engines/README.md",
-       "says": "",
-       "read_on": "2026-12-28"
+       "url": "https://github.com/TrueOpen/public-model-registry/releases/download/engines-video-v0.1.0-testnet/video-engine.tar.gz",
+       "says": "apache-2.0",
+       "read_on": "2026-12-31"
       }
      ],
      "terms": null,
-     "terms_unknown": "See name.",
+     "terms_unknown": "Not recorded yet.",
      "check": null,
      "check_unknown": "Not checked yet.",
-     "note": "The page describes the engine package and states no licence."
+     "note": "Apache-2.0 covers only TrueOpen engine and wrapper code in the published testnet archive (bin/, engine/, src/); ComfyUI (pinned commit 4bfb6f835adb046b3759a8cf7d1049f1bd07eb66) is fetched separately at install time under GPL-3.0 (src/ivcw/comfy_node/ivc_trace loads inside ComfyUI's process); model weights and pip-installed third-party packages remain under their own respective licenses."
     }
    },
    {
@@ -271,7 +282,7 @@
      "terms_unknown": "Not recorded yet.",
      "check": null,
      "check_unknown": "Not checked yet.",
-     "note": "Matters for handing out an engine package that contains it."
+     "note": "Not bundled in the engine archive; fetched separately by bin/install at commit 4bfb6f835adb046b3759a8cf7d1049f1bd07eb66. Matters because src/ivcw/comfy_node/ivc_trace loads inside ComfyUI's process."
     }
    }
   ]
@@ -499,12 +510,12 @@
  "privacy": {
   "input_encrypted": false,
   "logs_without_content": null,
-  "logs_without_content_unknown": "Cannot be shown before an engine package is published.",
+  "logs_without_content_unknown": "Not independently evidenced in public yet.",
   "telemetry_off": null,
-  "telemetry_off_unknown": "Cannot be shown before an engine package is published.",
+  "telemetry_off_unknown": "Not independently evidenced in public yet.",
   "telemetry_env": {},
   "evidence": null,
-  "evidence_unknown": "No engine package is published yet."
+  "evidence_unknown": "No public privacy audit report is linked yet."
  },
  "self_test": null,
  "self_test_unknown": "No fixed inputs with a pass mark are published for this model."
