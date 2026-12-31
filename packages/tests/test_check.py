@@ -364,6 +364,31 @@ class RealPackages(unittest.TestCase):
             self.assertEqual(lic["sources"][0]["says"], "apache-2.0")
             self.assertIn("model weights and pip-installed third-party packages remain under their own respective licenses", lic["note"])
 
+    def test_text_openai_local_metadata(self):
+        results = {r.path.stem: r.data for r in check.check(REPO)}
+        expected_needs = {
+            "qwen3.5-4b-fp8-text": (32, 60),
+            "qwen3.8-27b-fp8-text": (64, 100),
+            "huihui-qwen3.8-27b-abliterated-fp8-text": (64, 100),
+        }
+        for stem, (ram_gb, disk_gb) in expected_needs.items():
+            pkg = results[stem]
+            conn = pkg["engine"]["connection"]
+            self.assertEqual(conn["protocol"], "openai-local")
+            self.assertEqual(conn["link"], "plain_loopback")
+            self.assertEqual(conn["credentials"], ["api_key"])
+            self.assertIs(conn["node_data_listener"], False)
+            self.assertEqual(conn["health"]["path"], "/health")
+            self.assertEqual(pkg["privacy"]["telemetry_env"], {
+                "DO_NOT_TRACK": "1",
+                "HF_HUB_DISABLE_TELEMETRY": "1",
+                "VLLM_NO_USAGE_STATS": "1",
+            })
+            self.assertIsNone(pkg["needs"]["driver_min"])
+            self.assertEqual(pkg["needs"]["ram_gb"], ram_gb)
+            self.assertEqual(pkg["needs"]["disk_gb"], disk_gb)
+            self.assertEqual(pkg["needs"]["ram_disk_basis"], "planned")
+
     def test_command_line(self):
         out = io.StringIO()
         with contextlib.redirect_stdout(out):

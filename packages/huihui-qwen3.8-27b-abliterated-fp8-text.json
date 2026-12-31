@@ -2,7 +2,7 @@
  "format": 1,
  "id": "huihui-qwen3.8-27b-abliterated-fp8-text",
  "label": "Text, Huihui Qwen3.8 27B abliterated FP8",
- "note": "Everything here comes from the manifest, the model page or the node program; the installer's support table has no text model.",
+ "note": "Connection settings match the openai-local protocol in TrueOpen/gpu-node; ram_gb and disk_gb are planned budgets derived from registered weight sizes plus node headroom, and all other values come from the manifest or model page.",
  "lifecycle": {
   "state": "testnet",
   "state_date": "2026-12-28",
@@ -64,12 +64,11 @@
   "on_withdrawal_unknown": "Not fixed yet.",
   "connection": {
    "protocol": "openai-local",
-   "link": null,
-   "link_unknown": "The installer has no text engine yet, so this is not fixed.",
-   "credentials": null,
-   "credentials_unknown": "The installer has no text engine yet, so this is not fixed.",
-   "node_data_listener": null,
-   "node_data_listener_unknown": "The installer has no text engine yet, so this is not fixed.",
+   "link": "plain_loopback",
+   "credentials": [
+    "api_key"
+   ],
+   "node_data_listener": false,
    "health": {
     "path": "/health",
     "passes": "HTTP 200."
@@ -103,13 +102,11 @@
   "os": "linux",
   "arch": "x86_64",
   "driver_min": null,
-  "driver_min_unknown": "The installer's support table has no text model, and no other source states it.",
-  "ram_gb": null,
-  "ram_gb_unknown": "The installer's support table has no text model, and no other source states it.",
-  "disk_gb": null,
-  "disk_gb_unknown": "The installer's support table has no text model, and no other source states it.",
-  "ram_disk_basis": null,
-  "ram_disk_basis_unknown": "The installer's support table has no text model, and no other source states it."
+  "driver_min_unknown": "No text engine package is published yet, so the CUDA driver minimum is not fixed.",
+  "ram_gb": 64,
+  "disk_gb": 100,
+  "ram_disk_basis": "planned",
+  "note": "Planned budget covering 30.89 GB registered weights, 25 GB node running disk headroom, and container/cache space; not yet measured."
  },
  "variants": [
   {
@@ -183,9 +180,14 @@
   "logs_without_content_unknown": "Cannot be shown before an engine package is published.",
   "telemetry_off": null,
   "telemetry_off_unknown": "Cannot be shown before an engine package is published.",
-  "telemetry_env": {},
+  "telemetry_env": {
+   "DO_NOT_TRACK": "1",
+   "HF_HUB_DISABLE_TELEMETRY": "1",
+   "VLLM_NO_USAGE_STATS": "1"
+  },
   "evidence": null,
-  "evidence_unknown": "No engine package is published yet."
+  "evidence_unknown": "No engine package is published yet.",
+  "note": "Variables passed to the openai-local engine to disable vLLM usage stats and Hugging Face Hub telemetry."
  },
  "self_test": null,
  "self_test_unknown": "No fixed inputs with a pass mark are published for this model."
