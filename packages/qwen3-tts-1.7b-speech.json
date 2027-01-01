@@ -40,6 +40,11 @@
       "read_on": "2026-12-29"
      },
      {
+      "url": "https://raw.githubusercontent.com/TrueOpen/public-model-registry/main/models/trueopen-testnet-2/public-audio-qwen3tts-pro6000s/manifest.canonical.json",
+      "says": "apache-2.0",
+      "read_on": "2026-12-31"
+     },
+     {
       "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice/blob/0c0e3051f131929182e2c023b9537f8b1c68adfe/README.md",
       "says": "apache-2.0",
       "read_on": "2026-12-28"
@@ -68,7 +73,7 @@
     "chain_model_ids_none": "This model is matched by its environment class id.",
     "withdrawn": null,
     "withdrawn_none": "Not withdrawn.",
-    "note": "Clean public standalone testnet engine package (qwen3tts-public-standalone-v1: greedy single-shot qwen_tts 0.1.1, max_new_tokens=220 yielding up to 219 frames, HTTP 422 on >=219 frames so usable specs stay <=218 frames, max_input_chars=160, language allowlist [Auto] mapped to English, uncalibrated full-waveform PCM replay check); does not target the legacy private-worker env_class_id listed in support[] and ships an empty selftest-reference.json until cross-host calibration completes. Before cross-machine calibration completes, operators must not register for the verifier role or stake for verification (provisional thresholds and exact waveform length matching can reject honest cross-machine results). Verified end-to-end on two distinct RTX PRO 6000 Blackwell Server Edition hosts (5/5 honest orders passed bin/verify with 0.0 measured delta); formal cross-host calibration is still pending. Apache-2.0 covers only TrueOpen engine and wrapper code in this archive; model weights and pip-installed third-party packages remain under their own respective licenses."
+    "note": "Clean public standalone testnet engine package (qwen3tts-public-standalone-v1: greedy single-shot qwen_tts 0.1.1, max_new_tokens=220 yielding up to 219 frames, HTTP 422 on >=219 frames so usable specs stay <=218 frames, max_input_chars=160, language allowlist [Auto] mapped to English, uncalibrated full-waveform PCM replay check); targets the public trueopen-testnet-2 qwen3-tts-1.7b-speech-public support row rather than the legacy private-worker env_class_id, and ships an empty selftest-reference.json until cross-host calibration completes. Before cross-machine calibration completes, operators must not register for the verifier role or stake for verification (provisional thresholds and exact waveform length matching can reject honest cross-machine results). Verified end-to-end on two distinct RTX PRO 6000 Blackwell Server Edition hosts (5/5 honest orders passed bin/verify with 0.0 measured delta); formal cross-host calibration is still pending. Apache-2.0 covers only TrueOpen engine and wrapper code in this archive; model weights and pip-installed third-party packages remain under their own respective licenses."
    }
   ],
   "on_withdrawal": null,
@@ -135,6 +140,24 @@
     "work_units": 20480
    },
    "note": "The support table says 50331648 for max_opening_bytes; the manifest is followed. The node program at the commit of the support table defines only the kind llm_text_v1, whatever the medium; which kind this model should have is to be confirmed."
+  },
+  {
+   "id": "qwen3-tts-1.7b-speech-public",
+   "label": "Speech, Qwen3-TTS 1.7B CustomVoice (public standalone)",
+   "profile_kind": "speech_tts_v1",
+   "task_type": "SPEECH_GENERATION",
+   "input_media_types": [
+    "text/plain"
+   ],
+   "output_media_type": "audio/wav",
+   "max_opening_bytes": 4194304,
+   "limits": {
+    "batch_cap": 1,
+    "max_frames": 218,
+    "max_units": 60,
+    "work_units": 1200
+   },
+   "note": "Public standalone testnet speech variant (qwen3tts-public-standalone-v1, <=218 frames, <=60 units / 160 chars)."
   }
  ],
  "cards": [
@@ -207,6 +230,41 @@
    "cross_host_evidence_none": "Not compared across hosts.",
    "onboarding": "ask_first",
    "ask_first_reason": "Speech has not been compared across hosts on this card. Contact TrueOpen for that comparison before taking orders.",
+   "free_vram_mib": 7000,
+   "share_card": null,
+   "share_card_unknown": "No measurement next to another model is published. Treat it as no.",
+   "vram_peak_mib": 5430,
+   "vram_peak_method": null,
+   "vram_peak_method_unknown": "The support table gives the number without saying how it was measured.",
+   "cold_start_s": null,
+   "cold_start_s_unknown": "No measurement is published.",
+   "longest_order_s": null,
+   "longest_order_s_unknown": "No measurement is published."
+  },
+  {
+   "card": "rtx-pro-6000-server",
+   "variant": "qwen3-tts-1.7b-speech-public",
+   "network": "trueopen-testnet-2",
+   "profile_version": 1,
+   "chain_model_id": "dca8e5fa0d929da06a1909ea65abd43ee9d1ea7e0075dafc86afbf8937f9b058",
+   "manifest_url": "https://raw.githubusercontent.com/TrueOpen/public-model-registry/main/models/trueopen-testnet-2/public-audio-qwen3tts-pro6000s/manifest.canonical.json",
+   "manifest_sha256": "f28ed6feeaa235076c4180f433629107ff7377fc3c3015e4888259b401d70593",
+   "registry_url": "https://raw.githubusercontent.com/TrueOpen/public-model-registry/main/models/trueopen-testnet-2/public-audio-qwen3tts-pro6000s/registry.json",
+   "registry_sha256": "6c45a465acc8d564a5bb449d00cc2466f5ef1d34ac24cb43976d040a73914ba8",
+   "registry_entry": "qwen3tts-1.7b-custom-pro6000s",
+   "env_class_id": "a1b62843c07618844ca3edc3f60cb2ed06bc1c367fe471b5315ca1606ef4ee1c",
+   "min_price_bid": 363637,
+   "cpu_model": null,
+   "cpu_model_none": "The registration names no CPU model.",
+   "registered": true,
+   "calibrated": false,
+   "calibrated_evidence": null,
+   "calibrated_evidence_none": "Not calibrated on this card yet; registry explicitly marks calibration_status as uncalibrated with provisional PCM replay thresholds.",
+   "cross_host_checked": false,
+   "cross_host_evidence": null,
+   "cross_host_evidence_none": "Not formally compared across hosts yet (two-host honest smoke test only).",
+   "onboarding": "ask_first",
+   "ask_first_reason": "Provisional uncalibrated public standalone testnet speech profile with empty selftest reference (<=218 frames, <=160 chars). Do not register for the verifier role or stake for verification until formal cross-host calibration completes.",
    "free_vram_mib": 7000,
    "share_card": null,
    "share_card_unknown": "No measurement next to another model is published. Treat it as no.",

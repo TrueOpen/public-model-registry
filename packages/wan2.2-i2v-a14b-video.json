@@ -52,6 +52,16 @@
       "read_on": "2026-12-29"
      },
      {
+      "url": "https://raw.githubusercontent.com/TrueOpen/public-model-registry/main/models/trueopen-testnet-2/public-video-pro6000s/manifest.canonical.json",
+      "says": "",
+      "read_on": "2026-12-31"
+     },
+     {
+      "url": "https://raw.githubusercontent.com/TrueOpen/public-model-registry/main/models/trueopen-testnet-2/public-video-720p-pro6000s/manifest.canonical.json",
+      "says": "",
+      "read_on": "2026-12-31"
+     },
+     {
       "url": "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/blob/5df3a4a3ed0628002308022198249dbbbd045d09/README.md",
       "says": "apache-2.0",
       "read_on": "2026-12-28"
@@ -99,6 +109,16 @@
       "url": "https://raw.githubusercontent.com/TrueOpen/public-model-registry/main/models/trueopen-testnet-2/video-720p-pro6000s/manifest.canonical.json",
       "says": "",
       "read_on": "2026-12-29"
+     },
+     {
+      "url": "https://raw.githubusercontent.com/TrueOpen/public-model-registry/main/models/trueopen-testnet-2/public-video-pro6000s/manifest.canonical.json",
+      "says": "",
+      "read_on": "2026-12-31"
+     },
+     {
+      "url": "https://raw.githubusercontent.com/TrueOpen/public-model-registry/main/models/trueopen-testnet-2/public-video-720p-pro6000s/manifest.canonical.json",
+      "says": "",
+      "read_on": "2026-12-31"
      },
      {
       "url": "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/blob/5df3a4a3ed0628002308022198249dbbbd045d09/README.md",
@@ -151,6 +171,16 @@
       "read_on": "2026-12-29"
      },
      {
+      "url": "https://raw.githubusercontent.com/TrueOpen/public-model-registry/main/models/trueopen-testnet-2/public-video-pro6000s/manifest.canonical.json",
+      "says": "",
+      "read_on": "2026-12-31"
+     },
+     {
+      "url": "https://raw.githubusercontent.com/TrueOpen/public-model-registry/main/models/trueopen-testnet-2/public-video-720p-pro6000s/manifest.canonical.json",
+      "says": "",
+      "read_on": "2026-12-31"
+     },
+     {
       "url": "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/blob/5df3a4a3ed0628002308022198249dbbbd045d09/README.md",
       "says": "apache-2.0",
       "read_on": "2026-12-28"
@@ -200,6 +230,16 @@
       "read_on": "2026-12-29"
      },
      {
+      "url": "https://raw.githubusercontent.com/TrueOpen/public-model-registry/main/models/trueopen-testnet-2/public-video-pro6000s/manifest.canonical.json",
+      "says": "",
+      "read_on": "2026-12-31"
+     },
+     {
+      "url": "https://raw.githubusercontent.com/TrueOpen/public-model-registry/main/models/trueopen-testnet-2/public-video-720p-pro6000s/manifest.canonical.json",
+      "says": "",
+      "read_on": "2026-12-31"
+     },
+     {
       "url": "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/blob/5df3a4a3ed0628002308022198249dbbbd045d09/README.md",
       "says": "apache-2.0",
       "read_on": "2026-12-28"
@@ -229,7 +269,7 @@
     "chain_model_ids_none": "This model is matched by its environment class id.",
     "withdrawn": null,
     "withdrawn_none": "Not withdrawn.",
-    "note": "Clean public standalone testnet engine package (ivcw-env-2, CUDA 13.0, comfy-kitchen CUDA kernels, --disable-metadata, bin/verify CLI, populated 3-spec selftest-reference.json); does not target the legacy env_class_id listed in support[]. Testnet-only; no runtime output safety screening; must not serve real end users. Before cross-machine calibration completes and chain registration is updated to this env_class_id, operators must not register for the verifier role or stake for verification. Verified end-to-end across three distinct RTX PRO 6000 Blackwell Server Edition hosts (3/3 bit-identical selftest specs, 5/5 honest cross-machine orders passed bin/verify with 0.0 rel_l2 / 0.0 max_abs, 6/6 cheat/negative cases matched expected verdicts). Apache-2.0 covers only TrueOpen engine and wrapper code in this archive; ComfyUI (pinned commit 4bfb6f835adb046b3759a8cf7d1049f1bd07eb66) is fetched separately at install time under GPL-3.0 (src/ivcw/comfy_node/ivc_trace loads inside ComfyUI's process); model weights and pip-installed third-party packages remain under their own respective licenses."
+    "note": "Clean public standalone testnet engine package (ivcw-env-2, CUDA 13.0, comfy-kitchen CUDA kernels, --disable-metadata, bin/verify CLI, populated 3-spec selftest-reference.json); targets the public trueopen-testnet-2 wan2.2-i2v-480p-video-public and wan2.2-i2v-720p-video-public support rows rather than the legacy env_class_id. Testnet-only; no runtime output safety screening; must not serve real end users. Before cross-machine calibration reports are published, operators must not register for the verifier role or stake for verification. Verified end-to-end across three distinct RTX PRO 6000 Blackwell Server Edition hosts (3/3 bit-identical selftest specs, 5/5 honest cross-machine orders passed bin/verify with 0.0 rel_l2 / 0.0 max_abs, 6/6 cheat/negative cases matched expected verdicts). Apache-2.0 covers only TrueOpen engine and wrapper code in this archive; ComfyUI (pinned commit 4bfb6f835adb046b3759a8cf7d1049f1bd07eb66) is fetched separately at install time under GPL-3.0 (src/ivcw/comfy_node/ivc_trace loads inside ComfyUI's process); model weights and pip-installed third-party packages remain under their own respective licenses."
    }
   ],
   "on_withdrawal": null,
@@ -343,6 +383,54 @@
     "work_units": 4560
    },
    "note": "The node program at the commit of the support table defines only the kind llm_text_v1, whatever the medium; which kind this model should have is to be confirmed."
+  },
+  {
+   "id": "wan2.2-i2v-480p-video-public",
+   "label": "Video, Wan 2.2 image-to-video 480p (public standalone)",
+   "profile_kind": "llm_text_v1",
+   "task_type": "VIDEO_GENERATION",
+   "input_media_types": [
+    "text/plain",
+    "image/png"
+   ],
+   "output_media_type": "video/mp4",
+   "max_opening_bytes": 52428800,
+   "limits": {
+    "batch_cap": 1,
+    "fps": 16,
+    "frames": 81,
+    "height": 480,
+    "loras": 0,
+    "references": 1,
+    "steps": 6,
+    "width": 832,
+    "work_units": 3428
+   },
+   "note": "Public standalone testnet video 480p variant matching ivcw-env-2 (engines-video-v0.1.0-testnet)."
+  },
+  {
+   "id": "wan2.2-i2v-720p-video-public",
+   "label": "Video, Wan 2.2 image-to-video 720p (public standalone)",
+   "profile_kind": "llm_text_v1",
+   "task_type": "VIDEO_GENERATION",
+   "input_media_types": [
+    "text/plain",
+    "image/png"
+   ],
+   "output_media_type": "video/mp4",
+   "max_opening_bytes": 100663296,
+   "limits": {
+    "batch_cap": 1,
+    "fps": 16,
+    "frames": 81,
+    "height": 720,
+    "loras": 0,
+    "references": 1,
+    "steps": 4,
+    "width": 1280,
+    "work_units": 4560
+   },
+   "note": "Public standalone testnet video 720p variant matching ivcw-env-2 (engines-video-v0.1.0-testnet)."
   }
  ],
  "cards": [
@@ -489,6 +577,76 @@
    "onboarding": "open",
    "ask_first_reason": null,
    "ask_first_reason_none": "The check was compared across hosts of this card.",
+   "free_vram_mib": 90000,
+   "share_card": null,
+   "share_card_unknown": "No measurement next to another model is published. Treat it as no.",
+   "vram_peak_mib": 88900,
+   "vram_peak_method": null,
+   "vram_peak_method_unknown": "The support table gives the number without saying how it was measured.",
+   "cold_start_s": null,
+   "cold_start_s_unknown": "No measurement is published.",
+   "longest_order_s": null,
+   "longest_order_s_unknown": "No measurement is published."
+  },
+  {
+   "card": "rtx-pro-6000-server",
+   "variant": "wan2.2-i2v-480p-video-public",
+   "network": "trueopen-testnet-2",
+   "profile_version": 1,
+   "chain_model_id": "1218d6068d70efbf4f663137ad9b5e221e96f3cdaa06456b50c74c1bc64cafd8",
+   "manifest_url": "https://raw.githubusercontent.com/TrueOpen/public-model-registry/main/models/trueopen-testnet-2/public-video-pro6000s/manifest.canonical.json",
+   "manifest_sha256": "34d65999417f23e699b60cf6a90607be4f8877400ff2bdcacbd736ff06bb0860",
+   "registry_url": "https://raw.githubusercontent.com/TrueOpen/public-model-registry/main/models/trueopen-testnet-2/public-video-pro6000s/registry.json",
+   "registry_sha256": "ffb57528619694caf31d291dfcba6d84d557ddbc77606be6ac601b840ea3184e",
+   "registry_entry": "wan22-i2v-a14b",
+   "env_class_id": "b28291fec75d514245f5b554420558d955cb9ebb52fbbf78ca19247cb2272572",
+   "min_price_bid": 6928601,
+   "cpu_model": null,
+   "cpu_model_none": "The registration names no CPU model.",
+   "registered": true,
+   "calibrated": true,
+   "calibrated_evidence": null,
+   "calibrated_evidence_unknown": "No public report is linked yet.",
+   "cross_host_checked": true,
+   "cross_host_evidence": null,
+   "cross_host_evidence_unknown": "No public report is linked yet.",
+   "onboarding": "ask_first",
+   "ask_first_reason": "Testnet-only public standalone video profile with no runtime output safety screening; must not serve real end users. Contact TrueOpen before taking orders and do not register for the verifier role or stake for verification until formal public calibration reports are linked.",
+   "free_vram_mib": 90000,
+   "share_card": null,
+   "share_card_unknown": "No measurement next to another model is published. Treat it as no.",
+   "vram_peak_mib": 88900,
+   "vram_peak_method": null,
+   "vram_peak_method_unknown": "The support table gives the number without saying how it was measured.",
+   "cold_start_s": null,
+   "cold_start_s_unknown": "No measurement is published.",
+   "longest_order_s": null,
+   "longest_order_s_unknown": "No measurement is published."
+  },
+  {
+   "card": "rtx-pro-6000-server",
+   "variant": "wan2.2-i2v-720p-video-public",
+   "network": "trueopen-testnet-2",
+   "profile_version": 1,
+   "chain_model_id": "32ff3b0825aa84f14fdc615959d75f63dafe93957ea0a5dae163769832492358",
+   "manifest_url": "https://raw.githubusercontent.com/TrueOpen/public-model-registry/main/models/trueopen-testnet-2/public-video-720p-pro6000s/manifest.canonical.json",
+   "manifest_sha256": "2d6bdb00c4bba7e7c095a9d4122e09b92fc656c117c210ea3061a5cbbb421d5e",
+   "registry_url": "https://raw.githubusercontent.com/TrueOpen/public-model-registry/main/models/trueopen-testnet-2/public-video-pro6000s/registry.json",
+   "registry_sha256": "ffb57528619694caf31d291dfcba6d84d557ddbc77606be6ac601b840ea3184e",
+   "registry_entry": "wan22-i2v-a14b-720p",
+   "env_class_id": "b28291fec75d514245f5b554420558d955cb9ebb52fbbf78ca19247cb2272572",
+   "min_price_bid": 8970615,
+   "cpu_model": null,
+   "cpu_model_none": "The registration names no CPU model.",
+   "registered": true,
+   "calibrated": true,
+   "calibrated_evidence": null,
+   "calibrated_evidence_unknown": "No public report is linked yet.",
+   "cross_host_checked": true,
+   "cross_host_evidence": null,
+   "cross_host_evidence_unknown": "No public report is linked yet.",
+   "onboarding": "ask_first",
+   "ask_first_reason": "Testnet-only public standalone video profile with no runtime output safety screening; must not serve real end users. Contact TrueOpen before taking orders and do not register for the verifier role or stake for verification until formal public calibration reports are linked.",
    "free_vram_mib": 90000,
    "share_card": null,
    "share_card_unknown": "No measurement next to another model is published. Treat it as no.",

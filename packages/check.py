@@ -591,9 +591,16 @@ class Package:
         hardware, gpu = env.get("hardware", {}), env.get("gpu", {})
         names = {n for n in (env.get("gpu_name"), hardware.get("gpu_name"), gpu.get("name")) if n is not None}
         self.same(f"{where}.card", {card["gpu_name"]} if card else None, names, "registry's environment class")
-        low, high = hardware.get("total_vram_mib_range") or [gpu.get("total_memory_mib", gpu.get("memory_total_mib"))] * 2
-        if card and not card["vram_mib"][0] <= low <= high <= card["vram_mib"][-1]:
-            self.problem(f"{where}.card", f"has {card['vram_mib']} MiB, but the registry says {low} to {high}")
+        vram = hardware.get("total_vram_mib_range")
+        if vram is None:
+            raw_vram = gpu.get("total_memory_mib", gpu.get("memory_total_mib"))
+            vram = raw_vram if isinstance(raw_vram, list) else [raw_vram, raw_vram]
+        if not (isinstance(vram, list) and len(vram) == 2 and all(type(x) is int for x in vram)):
+            self.problem(f"{where}.registry_url", f"unexpected VRAM bounds in registry: {vram!r}")
+        else:
+            low, high = vram
+            if card and not card["vram_mib"][0] <= low <= high <= card["vram_mib"][-1]:
+                self.problem(f"{where}.card", f"has {card['vram_mib']} MiB, but the registry says {low} to {high}")
         self.same(f"{where}.cpu_model", row["cpu_model"], hardware.get("cpu_model"), "registry")
         if row["registry_entry"] not in registry["models"]:
             self.problem(f"{where}.registry_entry", f"the registry has no entry {row['registry_entry']}")

@@ -211,6 +211,9 @@ class NewModels(Repo):
             "models/trueopen-testnet-2/video-pro6000s/registry.json",
             "models/trueopen-testnet-2/video-pro6000s/manifest.canonical.json",
             "models/trueopen-testnet-2/video-720p-pro6000s/manifest.canonical.json",
+            "models/trueopen-testnet-2/public-video-pro6000s/registry.json",
+            "models/trueopen-testnet-2/public-video-pro6000s/manifest.canonical.json",
+            "models/trueopen-testnet-2/public-video-720p-pro6000s/manifest.canonical.json",
         ):
             self.write(path, (REPO / path).read_bytes())
         p = json.loads((REPO / "packages" / (name + ".json")).read_bytes())
@@ -290,11 +293,11 @@ class RealPackages(unittest.TestCase):
         t2_counts = {r.path.stem: sum(1 for row in r.data["support"] if row["network"] == "trueopen-testnet-2") for r in results}
         self.assertEqual(t2_counts, {
             "huihui-qwen3.8-27b-abliterated-fp8-text": 0,
-            "illustrious-xl-2.0-image": 1,
-            "qwen3-tts-1.7b-speech": 1,
+            "illustrious-xl-2.0-image": 2,
+            "qwen3-tts-1.7b-speech": 2,
             "qwen3.5-4b-fp8-text": 0,
             "qwen3.8-27b-fp8-text": 0,
-            "wan2.2-i2v-a14b-video": 2,
+            "wan2.2-i2v-a14b-video": 4,
         })
         text_protocols = {
             r.path.stem: r.data["engine"]["connection"]["protocol"]
@@ -401,6 +404,129 @@ class RealPackages(unittest.TestCase):
         self.assertIn("4bfb6f835adb046b3759a8cf7d1049f1bd07eb66", lic1["text_url"])
         self.assertNotIn("before an engine package is published", pkg["privacy"]["logs_without_content_unknown"])
         self.assertNotIn("No engine package is published", pkg["privacy"]["evidence_unknown"])
+
+    def test_testnet2_public_engine_support_rows_match_published_packages(self):
+        results = {r.path.stem: r.data for r in check.check(REPO)}
+        expected = [
+            (
+                "illustrious-xl-2.0-image",
+                "illustrious-xl-2.0-image",
+                "ece2d3ce0e3e2cf0fa0b5a5aa5b4b886a61b9fe8c00b76afd120f22da58e39e5",
+                "c6f891f09a7f446b4bd85b2d2a7054a6cce9a9f815795f18b5bb7931dc6b3b63",
+                "f65b94babea7668a4133d042418654845bde095ce67ac7f06ec4e94a977f7b35",
+                "5cb1214ac18e8f8728e0b530269f8df58699822fe2a4f527f7d6c7f65ea3f729",
+                False,
+                False,
+            ),
+            (
+                "qwen3-tts-1.7b-speech",
+                "qwen3-tts-1.7b-speech-public",
+                "dca8e5fa0d929da06a1909ea65abd43ee9d1ea7e0075dafc86afbf8937f9b058",
+                "f28ed6feeaa235076c4180f433629107ff7377fc3c3015e4888259b401d70593",
+                "6c45a465acc8d564a5bb449d00cc2466f5ef1d34ac24cb43976d040a73914ba8",
+                "a1b62843c07618844ca3edc3f60cb2ed06bc1c367fe471b5315ca1606ef4ee1c",
+                False,
+                False,
+            ),
+            (
+                "wan2.2-i2v-a14b-video",
+                "wan2.2-i2v-480p-video-public",
+                "1218d6068d70efbf4f663137ad9b5e221e96f3cdaa06456b50c74c1bc64cafd8",
+                "34d65999417f23e699b60cf6a90607be4f8877400ff2bdcacbd736ff06bb0860",
+                "ffb57528619694caf31d291dfcba6d84d557ddbc77606be6ac601b840ea3184e",
+                "b28291fec75d514245f5b554420558d955cb9ebb52fbbf78ca19247cb2272572",
+                True,
+                True,
+            ),
+            (
+                "wan2.2-i2v-a14b-video",
+                "wan2.2-i2v-720p-video-public",
+                "32ff3b0825aa84f14fdc615959d75f63dafe93957ea0a5dae163769832492358",
+                "2d6bdb00c4bba7e7c095a9d4122e09b92fc656c117c210ea3061a5cbbb421d5e",
+                "ffb57528619694caf31d291dfcba6d84d557ddbc77606be6ac601b840ea3184e",
+                "b28291fec75d514245f5b554420558d955cb9ebb52fbbf78ca19247cb2272572",
+                True,
+                True,
+            ),
+        ]
+        for stem, variant, chain_mid, msha, rsha, env_id, calibrated, cross_host in expected:
+            pkg = results[stem]
+            matches = [
+                row for row in pkg["support"]
+                if row["network"] == "trueopen-testnet-2"
+                and row["card"] == "rtx-pro-6000-server"
+                and row["variant"] == variant
+                and row["env_class_id"] == env_id
+            ]
+            self.assertEqual(len(matches), 1, f"{stem} {variant}")
+            row = matches[0]
+            self.assertEqual(row["chain_model_id"], chain_mid)
+            self.assertEqual(row["manifest_sha256"], msha)
+            self.assertEqual(row["registry_sha256"], rsha)
+            self.assertIsNone(row["cpu_model"])
+            self.assertIs(row["registered"], True)
+            self.assertIs(row["calibrated"], calibrated)
+            self.assertIs(row["cross_host_checked"], cross_host)
+            self.assertEqual(row["onboarding"], "ask_first")
+            published_envs = {
+                eid
+                for ep in (pkg["engine"]["packages"] or [])
+                if ep["withdrawn"] is None
+                for eid in (ep["env_class_ids"] or [])
+            }
+            self.assertIn(env_id, published_envs)
+
+    def test_registry_gpu_memory_total_mib_range_ivcw_env_2(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            registry, manifest = dream()
+            registry["env_class"] = {
+                "format": "ivcw-env-2",
+                "gpu": {"name": CARD, "memory_total_mib": [96000, 99500]},
+            }
+            p = package()
+            row = p["support"][0]
+            reg_raw = json.dumps(registry).encode()
+            (root / NEW).mkdir(parents=True, exist_ok=True)
+            (root / NEW / "registry.json").write_bytes(reg_raw)
+            row["registry_sha256"] = sha(reg_raw)
+            manifest["ivc_registry"].update(registry_sha256="0x" + row["registry_sha256"], registry_uri=row["registry_url"])
+            man_raw = json.dumps(manifest).encode()
+            (root / NEW / "manifest.json").write_bytes(man_raw)
+            row["manifest_sha256"] = sha(man_raw)
+            for name, raw in (("packages/selftest/boat.json", b"boat"), ("packages/selftest/sound.wav", b"sound"), ("packages/evidence/dream.md", b"report")):
+                path = root / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(raw)
+            pkg_path = root / "packages/dream-3-video.json"
+            pkg_path.write_text(json.dumps(p))
+            self.assertEqual(check.Package(root, pkg_path).check().problems, [])
+
+            # Out-of-range [low, high] must fail card check
+            registry["env_class"]["gpu"]["memory_total_mib"] = [96000, 99999]
+            reg_raw = json.dumps(registry).encode()
+            (root / NEW / "registry.json").write_bytes(reg_raw)
+            row["registry_sha256"] = sha(reg_raw)
+            manifest["ivc_registry"]["registry_sha256"] = "0x" + row["registry_sha256"]
+            man_raw = json.dumps(manifest).encode()
+            (root / NEW / "manifest.json").write_bytes(man_raw)
+            row["manifest_sha256"] = sha(man_raw)
+            pkg_path.write_text(json.dumps(p))
+            probs = check.Package(root, pkg_path).check().problems
+            self.assertTrue(any("96000 to 99999" in pr for pr in probs), probs)
+
+            # Malformed 3-element list must fail cleanly without TypeError
+            registry["env_class"]["gpu"]["memory_total_mib"] = [96000, 97000, 99500]
+            reg_raw = json.dumps(registry).encode()
+            (root / NEW / "registry.json").write_bytes(reg_raw)
+            row["registry_sha256"] = sha(reg_raw)
+            manifest["ivc_registry"]["registry_sha256"] = "0x" + row["registry_sha256"]
+            man_raw = json.dumps(manifest).encode()
+            (root / NEW / "manifest.json").write_bytes(man_raw)
+            row["manifest_sha256"] = sha(man_raw)
+            pkg_path.write_text(json.dumps(p))
+            probs = check.Package(root, pkg_path).check().problems
+            self.assertTrue(any("unexpected VRAM bounds" in pr for pr in probs), probs)
 
     def test_text_openai_local_metadata(self):
         results = {r.path.stem: r.data for r in check.check(REPO)}
