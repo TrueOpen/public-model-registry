@@ -52,6 +52,11 @@
       "read_on": "2026-12-29"
      },
      {
+      "url": "https://raw.githubusercontent.com/TrueOpen/public-model-registry/main/models/trueopen-testnet-2/public-image-pro6000s/manifest.canonical.json",
+      "says": "fair-ai-public-license-1.0-sd",
+      "read_on": "2026-12-31"
+     },
+     {
       "url": "https://huggingface.co/OnomaAIResearch/Illustrious-XL-v2.0/blob/69459c1fe6f46db41ab31e6114f05acc0e06bcaa/README.md",
       "says": "creativeml-openrail-m",
       "read_on": "2026-12-28"
@@ -223,7 +228,7 @@
     "chain_model_ids_none": "This model is matched by its environment class id.",
     "withdrawn": null,
     "withdrawn_none": "Not withdrawn.",
-    "note": "Clean public standalone testnet engine package (clean-v2 frozen-scheduler class); does not target the legacy private-worker env_class_ids listed in support[] and ships an empty selftest-reference.json until cross-host calibration completes. Before cross-machine calibration completes, operators must not register for the verifier role or stake for verification (provisional thresholds can reject honest cross-machine results). Preflight checks the 9 safety classifier files on disk only and does not execute runtime output safety screening (including minor and NSFW content); testnet-only, must not serve real end users. Verified end-to-end on two distinct RTX PRO 6000 Blackwell Server Edition hosts (5/5 honest orders passed bin/verify with 0.0 measured delta); formal cross-host calibration is still pending. Apache-2.0 covers only TrueOpen engine and wrapper code in this archive; model weights and pip-installed third-party packages remain under their own respective licenses."
+    "note": "Clean public standalone testnet engine package (clean-v2 frozen-scheduler class); targets the public trueopen-testnet-2 RTX PRO 6000 support row rather than the legacy private-worker env_class_ids, and ships an empty selftest-reference.json until cross-host calibration completes. Before cross-machine calibration completes, operators must not register for the verifier role or stake for verification (provisional thresholds can reject honest cross-machine results). Preflight checks the 9 safety classifier files on disk only and does not execute runtime output safety screening (including minor and NSFW content); testnet-only, must not serve real end users. Verified end-to-end on two distinct RTX PRO 6000 Blackwell Server Edition hosts (5/5 honest orders passed bin/verify with 0.0 measured delta); formal cross-host calibration is still pending. Apache-2.0 covers only TrueOpen engine and wrapper code in this archive; model weights and pip-installed third-party packages remain under their own respective licenses."
    }
   ],
   "on_withdrawal": null,
@@ -444,6 +449,42 @@
    "cross_host_evidence_none": "Not compared across hosts.",
    "onboarding": "ask_first",
    "ask_first_reason": "Image checking currently depends on the CPU model: sampled orders are checked by seats on the same host as the engine, and seats are added by governance. Contact TrueOpen before taking orders, or an honest result may fail its check.",
+   "free_vram_mib": 13000,
+   "share_card": null,
+   "share_card_unknown": "No measurement next to another model is published. Treat it as no.",
+   "vram_peak_mib": null,
+   "vram_peak_mib_unknown": "The support table gives 11122 MiB for the model without saying on which of its cards.",
+   "vram_peak_method": null,
+   "vram_peak_method_unknown": "There is no measurement to describe.",
+   "cold_start_s": null,
+   "cold_start_s_unknown": "No measurement is published.",
+   "longest_order_s": null,
+   "longest_order_s_unknown": "No measurement is published."
+  },
+  {
+   "card": "rtx-pro-6000-server",
+   "variant": "illustrious-xl-2.0-image",
+   "network": "trueopen-testnet-2",
+   "profile_version": 1,
+   "chain_model_id": "ece2d3ce0e3e2cf0fa0b5a5aa5b4b886a61b9fe8c00b76afd120f22da58e39e5",
+   "manifest_url": "https://raw.githubusercontent.com/TrueOpen/public-model-registry/main/models/trueopen-testnet-2/public-image-pro6000s/manifest.canonical.json",
+   "manifest_sha256": "c6f891f09a7f446b4bd85b2d2a7054a6cce9a9f815795f18b5bb7931dc6b3b63",
+   "registry_url": "https://raw.githubusercontent.com/TrueOpen/public-model-registry/main/models/trueopen-testnet-2/public-image-pro6000s/registry.json",
+   "registry_sha256": "f65b94babea7668a4133d042418654845bde095ce67ac7f06ec4e94a977f7b35",
+   "registry_entry": "illustrious-xl",
+   "env_class_id": "5cb1214ac18e8f8728e0b530269f8df58699822fe2a4f527f7d6c7f65ea3f729",
+   "min_price_bid": 757750,
+   "cpu_model": null,
+   "cpu_model_none": "The registration names no CPU model.",
+   "registered": true,
+   "calibrated": false,
+   "calibrated_evidence": null,
+   "calibrated_evidence_none": "Not formally calibrated on this card yet; registry uses provisional thresholds and ships an empty selftest reference.",
+   "cross_host_checked": false,
+   "cross_host_evidence": null,
+   "cross_host_evidence_none": "Not formally compared across hosts yet (two-host honest smoke test only).",
+   "onboarding": "ask_first",
+   "ask_first_reason": "Provisional uncalibrated public standalone testnet image profile with empty selftest reference and no runtime output safety screening. Testnet-only; must not serve real end users; do not register for the verifier role or stake for verification until formal calibration completes.",
    "free_vram_mib": 13000,
    "share_card": null,
    "share_card_unknown": "No measurement next to another model is published. Treat it as no.",

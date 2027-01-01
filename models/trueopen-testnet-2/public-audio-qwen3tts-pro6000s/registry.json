@@ -1,0 +1,209 @@
+{
+ "env_class": {
+  "cuda": "12.8",
+  "cudnn": 91900,
+  "flags": {
+   "batch": 1,
+   "cuda_graphs": false,
+   "cudnn_benchmark": false,
+   "float32_matmul_precision": "highest"
+  },
+  "gpu": {
+   "cc": "12.0",
+   "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "total_memory_mib": 97249
+  },
+  "pip_freeze_sha256": "318ef8efcd01b078e847c5b8e38cb751e37ec774f7d1ba49275d49ccc0403c7e",
+  "public_standalone": true,
+  "python": "3.12.13",
+  "software": {
+   "accelerate": "1.12.0",
+   "huggingface-hub": "0.36.2",
+   "librosa": "1.0.1",
+   "numpy": "2.5.5",
+   "onnxruntime": "1.32.0",
+   "qwen-tts": "0.1.1",
+   "safetensors": "0.8.0",
+   "sox": "1.4.1",
+   "tokenizers": "0.22.2",
+   "torch": "2.11.0+cu128",
+   "torchaudio": "2.11.0+cu128",
+   "transformers": "4.57.3"
+  },
+  "worker_src_scope": [
+   "common",
+   "tts_cpu_worker",
+   "tts_gpu_worker"
+  ],
+  "worker_src_sha256": "0cf331fc09165f98ff25178cb1e92e8680dd4e3359679c8879e30bf4b4ae93ea"
+ },
+ "env_class_id": "a1b62843c07618844ca3edc3f60cb2ed06bc1c367fe471b5315ca1606ef4ee1c",
+ "format": "ivc-registry-1",
+ "model_ids": {
+  "qwen3tts-1.7b-custom-pro6000s": "941a2d0e70940b0dcdbf2414f1514ce675ce843822809f1a4852853a4217ae73"
+ },
+ "models": {
+  "qwen3tts-1.7b-custom-pro6000s": {
+   "attn_implementation": "sdpa",
+   "backend": "qwen_tts",
+   "calibration_status": "uncalibrated",
+   "decoding": {
+    "do_sample": false,
+    "max_audio_frames": 218,
+    "max_new_tokens": 220,
+    "repetition_penalty_ppm": 1050000,
+    "rule": "greedy-single-shot-v1",
+    "subtalker_dosample": false,
+    "truncation_reject_frames": 219
+   },
+   "delivery": "wav-pcm16le-44",
+   "dtype": "bf16",
+   "engine": "qwen3tts-public-standalone-v1",
+   "files": {
+    "README.md": [
+     57846,
+     "64f65e809b51cc0c35f393fbbfcc2d735c0cb3fdbbc6f3fdc4a5e6ce55e9d088"
+    ],
+    "config.json": [
+     4908,
+     "17a07f527a1c25ea30b4e023a184482a23d3e279d697b1dc81b1bde498d29cf9"
+    ],
+    "generation_config.json": [
+     245,
+     "f1b90b4513f3b34c62851049e2492d7b4c5940daf1276f89c82b8ef04127f3aa"
+    ],
+    "merges.txt": [
+     1671839,
+     "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3"
+    ],
+    "model.safetensors": [
+     3833402552,
+     "38b1d5971bdbd982b561cccec982669a53b0537c3cf5e9bd4778ed07bb2f5137"
+    ],
+    "preprocessor_config.json": [
+     127,
+     "efdde1022ea9d76928bf7a9cd53139138f5ba2e466e837f08f6105ab1af1c119"
+    ],
+    "speech_tokenizer/config.json": [
+     2336,
+     "ee65bb901c876664ab8707c487157aa1a6ee57c65969b28fb5ec9dc211e68167"
+    ],
+    "speech_tokenizer/configuration.json": [
+     76,
+     "6bc26d64eb5024b4d1dab5a52371958b429256d6c9d59787f1f5294a54e0cebd"
+    ],
+    "speech_tokenizer/model.safetensors": [
+     682293092,
+     "836b7b357f5ea43e889936a3709af68dfe3751881acefe4ecf0dbd30ba571258"
+    ],
+    "speech_tokenizer/preprocessor_config.json": [
+     234,
+     "fcb3805e597e786d4067706e602f6688524640f8d3396790e2e09b5942fcbdfb"
+    ],
+    "tokenizer_config.json": [
+     7344,
+     "dc3c31c3bdaedd5016382bb3cbe07323026775ad51f5a4fb564505992ae4a670"
+    ],
+    "vocab.json": [
+     2776833,
+     "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    ]
+   },
+   "graph": {
+    "cuda_graphs": false,
+    "max_new_tokens": 220
+   },
+   "kind": "speech",
+   "replay_thresholds": {
+    "calibrated": false,
+    "note": "Provisional uncalibrated testnet PCM replay threshold; not calibrated across hosts and not derived from qwen3tts-fg1 p2_thresholds.",
+    "pcm_crmse_lsb_max_fp_1e6": 4000000,
+    "pcm_preview_sha256_match_required": false
+   },
+   "repo": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+   "revision": "0c0e3051f131929182e2c023b9537f8b1c68adfe",
+   "samples_per_frame": 1920,
+   "segmentation": {
+    "max_input_chars": 160,
+    "rule": "single-shot-no-split-v1"
+   },
+   "specs": [
+    {
+     "batch_cap": 1,
+     "max_frames": 88,
+     "max_units": 16,
+     "work_units": 320
+    },
+    {
+     "batch_cap": 1,
+     "max_frames": 100,
+     "max_units": 20,
+     "work_units": 400
+    },
+    {
+     "batch_cap": 1,
+     "max_frames": 115,
+     "max_units": 25,
+     "work_units": 500
+    },
+    {
+     "batch_cap": 1,
+     "max_frames": 136,
+     "max_units": 32,
+     "work_units": 640
+    },
+    {
+     "batch_cap": 1,
+     "max_frames": 160,
+     "max_units": 40,
+     "work_units": 800
+    },
+    {
+     "batch_cap": 1,
+     "max_frames": 190,
+     "max_units": 50,
+     "work_units": 1000
+    },
+    {
+     "batch_cap": 1,
+     "max_frames": 218,
+     "max_units": 60,
+     "work_units": 1200
+    }
+   ],
+   "speech": {
+    "channels": 1,
+    "chunk_samples": 48000,
+    "input": "qwen-custom",
+    "instruct_max_units": 200,
+    "language_mapping": {
+     "Auto": "English"
+    },
+    "languages": [
+     "Auto"
+    ],
+    "sample_rate": 24000,
+    "units": "weighted-v1",
+    "voices": [
+     "alloy",
+     "echo",
+     "fable",
+     "nova",
+     "onyx",
+     "shimmer"
+    ]
+   },
+   "variant": "custom_voice",
+   "verification_mode": "uncalibrated_pcm_replay_v1",
+   "voice_map": {
+    "alloy": "Vivian",
+    "echo": "Ryan",
+    "fable": "Aiden",
+    "nova": "Serena",
+    "onyx": "Uncle_Fu",
+    "shimmer": "Ono_Anna"
+   },
+   "worker_model": "qwen3-tts-1.7b"
+  }
+ }
+}
